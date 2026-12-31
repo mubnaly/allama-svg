@@ -210,7 +210,7 @@ def compose(plan, data_dir, ink=None, stroke=None, require_anchor=True):
             fill = fill.group(1) if fill else "none"
             if fill and fill != "none" and keep_fills:
                 # تعبئة → كلاس f، والحدّ يفضل s
-                klass = class_for_fill(fill)
+                klass = class_for_fill(fill) + " " + cls   # تعبئة + حدّ
                 fill_attr = ""
             elif fill and fill != "none":
                 klass, fill_attr = cls, ' fill="none"'
@@ -225,7 +225,7 @@ def compose(plan, data_dir, ink=None, stroke=None, require_anchor=True):
             sw = float(a.get("stroke-width", 7))
             cf = a.get("fill", "none")
             if cf and cf != "none" and keep_fills:
-                k2, fattr = class_for_fill(cf), ""
+                k2, fattr = class_for_fill(cf) + " " + cls, ""
             else:
                 k2, fattr = cls, ' fill="none"'
             shapes.append('<circle cx="%.2f" cy="%.2f" r="%.2f"%s class="%s" '

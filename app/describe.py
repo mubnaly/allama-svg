@@ -18,7 +18,17 @@ def norm(s):
 
 
 def toks(s):
-    return [t for t in norm(s).split() if t and t not in STOP and len(t) > 1]
+    out = []
+    for t in norm(s).split():
+        if not t or t in STOP or len(t) <= 1:
+            continue
+        # «وكأس» → «كأس» · «بالدورق» → «دورق» (حروف الجر والعطف الملتصقة)
+        if len(t) > 3 and t[0] in "وفبلك":
+            cand = t[1:]
+            if cand not in STOP and len(cand) > 1:
+                t = cand
+        out.append(t)
+    return out
 
 
 class LibraryMissing(Exception):

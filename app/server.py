@@ -11,6 +11,7 @@ GET  /jobs/<id>.svg        الملف
 GET  /jobs/<id>.png        المعاينة
 GET  /api/library?q=       بحث في مكتبة الأصول (assets.allama.online) + الأعداد
 POST /api/generate         JSON {"desc": "..."}  → رسمة من الوصف (بدون موديل) + الستة نقاط
+POST /api/plan           JSON {"desc":"..."} → خطة تركيب حتمية + SVG
 POST /api/compose        JSON {"parts":[{id,x,y,scale,z,anchor,mirror}]} → SVG واحد
 POST /api/gate             JSON {"svg": "...", "kind": "line|traced"} → الستة نقاط بس
 GET  /api/generated        اللي اتولّد واتحفظ
@@ -22,6 +23,7 @@ from arabic_name import arabic_for
 import gate as gate_mod
 import vs_schema
 import compose as compose_mod
+import plan as plan_mod
 import describe as describe_mod
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -315,6 +317,34 @@ class H(BaseHTTPRequestHandler):
         return self._json(200, {"received": len(recs), "kept": len(kept),
                                 "rejected": len(recs) - len(kept), "results": results})
 
+    def _do_plan(self):
+        d = self._read_json() or {}
+        desc = (d.get("desc") or "").strip()
+        if not desc:
+            return self._json(400, {"error": "no_desc"})
+        ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
+        if not allowed(ip):
+            return self._json(429, {"error": "rate_limited", "per_hour": MAX_PER_HOUR})
+        try:
+            pl = plan_mod.plan(desc, DATA)
+        except Exception as e:
+            return self._json(500, {"error": "plan_crashed", "detail": repr(e)[:200]})
+        if not pl.get("ok"):
+            return self._json(200, pl)
+        r = compose_mod.compose({"parts": pl["parts"], "size": pl.get("size", 512)}, DATA,
+                                require_anchor=False)
+        if not r.get("ok"):
+            return self._json(200, {"ok": False, "plan": pl, "error": r.get("error")})
+        g = gate_mod.check(r["svg"], "line-illustration")
+        out = {"ok": bool(g["ok"]), "plan": pl, "paths": r["paths"], "gate": g}
+        if g["ok"]:
+            gid = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+            os.makedirs(GEN, exist_ok=True)
+            with open(os.path.join(GEN, gid + ".svg"), "w", encoding="utf-8") as f:
+                f.write(r["svg"])
+            out.update(generated_id=gid, svg_url="/generated/%s.svg" % gid, svg=r["svg"])
+        return self._json(200, out)
+
     def _do_compose(self):
         d = self._read_json() or {}
         if not (d.get("parts") or []):
@@ -350,6 +380,8 @@ class H(BaseHTTPRequestHandler):
 
     def _post(self):
         u = urlparse(self.path)
+        if u.path == "/api/plan":
+            return self._do_plan()
         if u.path == "/api/compose":
             return self._do_compose()
         if u.path == "/api/vs-import":
