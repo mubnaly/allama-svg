@@ -32,7 +32,8 @@
  a.dl{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;padding:8px 18px;border-radius:9px;text-decoration:none}
  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}
  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
- .card img{width:100%;height:96px;object-fit:contain}
+ .card img{width:100%;height:96px;object-fit:contain;border-radius:8px}
+ .card img.chalk{background:#263238;padding:4px}
  .card b{display:block;font-size:12px;margin-top:6px;font-weight:600}
  .card small{font-size:10.5px;color:#6b7280}
  .ours{color:var(--teal);font-weight:700}
@@ -125,7 +126,7 @@ async function loadLib(){
     <div class="stat"><b>${f(s.licensed)}</b><span>مرخّصة (Lucide/Tabler)</span></div>
     <div class="stat"><b>${f(j.count)}</b><span>نتايج البحث</span></div>`;
   $('#libgrid').innerHTML=j.assets.map(a=>`<div class="card">
-     <img loading="lazy" src="${a.url}">
+     <img loading="lazy" class="${a.ours?'chalk':''}" src="${a.url}">
      <b class="${a.ours?'ours':''}">${a.title}</b>
      ${a.sub&&a.sub!==a.title?`<small dir="ltr">${a.sub}</small>`:''}
      <small>${a.ours?'بتاعتنا':'مرخّص'}</small></div>`).join('');
