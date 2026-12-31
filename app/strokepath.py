@@ -11,8 +11,9 @@ from skimage.filters import threshold_otsu
 SIZE = 512
 
 
-def ink_mask(img, kind="line"):
-    g = np.asarray(img.convert("L").resize((SIZE, SIZE), Image.LANCZOS), np.float32)
+def ink_mask(img, kind="line", min_obj=40, size=None):
+    S = size or SIZE
+    g = np.asarray(img.convert("L").resize((S, S), Image.LANCZOS), np.float32)
     if kind == "photo":
         # حواف + عتبة محلية: الصور مش خطوط، فبناخد الحواف
         gx = ndi.sobel(g, axis=1); gy = ndi.sobel(g, axis=0)
@@ -23,7 +24,7 @@ def ink_mask(img, kind="line"):
         dark = g < t
         m = dark if dark.mean() <= 0.5 else ~dark
     m = binary_closing(m, disk(1))
-    m = remove_small_objects(m, 40)
+    m = remove_small_objects(m, min_obj)
     return m
 
 
@@ -59,7 +60,7 @@ def prune_spurs(sk, max_len=12, rounds=6):
     return sk
 
 
-def trace_skeleton(sk):
+def trace_skeleton(sk, tol=1.6):
     """يمشي على الهيكل ويفضل مكمّل في اتجاهه عند التقاطعات (أقل تقطيع)."""
     pts = set(map(tuple, np.argwhere(sk)))
     deg = {p: len(_nbrs(p, pts)) for p in pts}
@@ -107,7 +108,7 @@ def trace_skeleton(sk):
         if len(ln) < 3:
             continue
         arr = np.array([(x, y) for y, x in ln], float)
-        simp = approximate_polygon(arr, tolerance=1.6)
+        simp = approximate_polygon(arr, tolerance=tol)
         if len(simp) >= 2:
             out.append(simp)
     return out
@@ -138,17 +139,38 @@ def raster(svg_path):
 
 
 
+
+# --------------------------------------------------------------------------
+# سلم السُمك (viewBox 512). على 1024 بيتضرب في ٢.
+# الشخصيات 8 على 1024 = 4 على 512 · الإيد/الأداة في المقدمة 20 على 1024 = 10 على 512.
+# أصولنا 4/6/8 على 512 = 8/12/16 على 1024، فـ"شخصية" بتقعد مظبوطة جنبها.
+# --------------------------------------------------------------------------
+STROKE_512 = {"icon": 4, "icon-med": 6, "icon-thick": 8,
+              "character": 4, "foreground": 10}
+STROKE_1024 = {k: v * 2 for k, v in STROKE_512.items()}
+
+
+def stroke_for(role="character", size=512):
+    v = STROKE_512.get(role, STROKE_512["character"])
+    return v if size == 512 else round(v * size / 512.0, 2)
+
+
 # --------------------------------------------------------------------------
 # الواجهة القابلة للنداء — دي اللي أي وكيل تاني بينادي عليها
 # --------------------------------------------------------------------------
-def raster_to_line_svg(image, *, size=512, ink="#1F2937", stroke="auto",
-                       cap_len=9000, cap_paths=120,
+def raster_to_line_svg(image, *, size=512, ink="#1F2937",
+                       stroke=None, role="character", kind="line-illustration",
+                       work=3, cap_len=9000, cap_paths=None,
                        min_cover=0.98, min_iou=0.35, max_spur=0.45,
-                       tol=1.6, return_png=False):
+                       tol=0.5, min_obj=8, return_png=False):
     """صورة (bytes أو مسار) → SVG خطي بعقد `line`، أو رفض برقم.
 
     image : bytes | str (مسار ملف)
-    stroke: "auto" = يجرّب 3..7 وياخد أعلى ink_iou، أو رقم ثابت
+    stroke: None = من سلم السُمك حسب role · رقم ثابت · "auto" = أعلى ink_iou
+    role  : character | foreground | icon | icon-med | icon-thick
+    kind  : line-icon (سقف ١٢ مسار) | line-illustration (سقف ٤٠٠)
+    work  : التتبع على work× الدقة ثم نقسم الإحداثيات — التفاصيل الصغيرة
+            (عين، إبهام) بترجع هنا. work=1 بيدي وش بلا عين وإيد كتلة.
     بيرجع dict:
       ok        bool
       svg       str|None      محتوى SVG (fill="none"، stroke، viewBox 0 0 512 512)
@@ -165,44 +187,49 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937", stroke="auto",
     """
     import io as _io
     from PIL import Image as _Image
-    if isinstance(image, str):
-        img = _Image.open(image).convert("RGB")
-    else:
-        img = _Image.open(_io.BytesIO(image)).convert("RGB")
-    # 1) نحافظ على النسبة داخل مربع size×size (حشو أبيض) — العقد ثابت 512
     img = _Image.open(image).convert("RGB") if isinstance(image, str) else \
         _Image.open(_io.BytesIO(image)).convert("RGB")
+    if cap_paths is None:
+        cap_paths = 12 if kind == "line-icon" else 400
+    if stroke is None:
+        stroke = stroke_for(role, size)
+    S = size * max(1, int(work))
     w0, h0 = img.size
-    sc = size / max(w0, h0)
+    sc = S / max(w0, h0)
     img = img.resize((max(1, round(w0 * sc)), max(1, round(h0 * sc))), _Image.LANCZOS)
-    sq = _Image.new("RGB", (size, size), (255, 255, 255))
-    sq.paste(img, ((size - img.size[0]) // 2, (size - img.size[1]) // 2))
+    sq = _Image.new("RGB", (S, S), (255, 255, 255))
+    sq.paste(img, ((S - img.size[0]) // 2, (S - img.size[1]) // 2))
     img = sq
-    mask = ink_mask(img, "line")
-    sk = prune_spurs(skeletonize(ndi.median_filter(mask.astype(np.uint8), size=3).astype(bool)))
-    lines = trace_skeleton(sk)
+    mask = ink_mask(img, "line", min_obj=min_obj * work, size=S)
+    sk = prune_spurs(skeletonize(ndi.median_filter(mask.astype(np.uint8), size=3).astype(bool)),
+                     max_len=12 * work)
+    lines = trace_skeleton(sk, tol=tol * work)
+    if work != 1:
+        lines = [l / float(work) for l in lines]
     out = {"ok": False, "svg": None, "rejected": None, "paths": 0, "length": 0,
            "coverage": 0.0, "ink_iou": 0.0, "spur": 1.0, "raw_paths": 0,
-           "stroke": stroke, "fill": "none", "view_box": "0 0 512 512", "png": None}
+           "stroke": stroke, "role": role, "kind": kind, "work": work,
+           "fill": "none", "view_box": "0 0 512 512", "png": None}
     if not lines:
         out["rejected"] = "no_skeleton"
         return out
 
-    def _render(svg_text):
+    def _render(svg_text, px=None):
         import tempfile, os as _os
         import resvg_py
+        px = px or size
         fd, p = tempfile.mkstemp(suffix=".svg"); _os.close(fd)
         open(p, "w", encoding="utf-8").write(svg_text)
-        b = resvg_py.svg_to_bytes(svg_path=p, width=size, height=size)
+        b = resvg_py.svg_to_bytes(svg_path=p, width=px, height=px)
         _os.unlink(p)
         im = _Image.open(_io.BytesIO(bytes(b))).convert("RGBA")
-        bg = _Image.new("RGB", (size, size), (255, 255, 255))
+        bg = _Image.new("RGB", (px, px), (255, 255, 255))
         bg.paste(im, mask=im.split()[3])
         return bg
 
     def _score(w):
         sv = to_svg(lines, w, ink=ink, size=size)
-        rr = np.asarray(_render(sv).convert("L")) < 200
+        rr = np.asarray(_render(sv, S).convert("L")) < 200
         dd = ndi.binary_dilation(rr, np.ones((3, 3)))
         cv = float(np.logical_and(dd, sk).sum()) / max(1, sk.sum())
         io_ = float(np.logical_and(rr, mask).sum()) / max(1, np.logical_or(rr, mask).sum())

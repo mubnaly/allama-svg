@@ -54,7 +54,7 @@ def score(entry, qt):
     return s, why
 
 
-def describe(text, data_dir, min_score=2, kind="line"):
+def describe(text, data_dir, min_score=2, kind="line-icon"):
     """بيرجع {ok, id, name_ar, name_en, svg, score, why, suggestions[]}"""
     qt = toks(text)
     out = {"ok": False, "reason": None, "id": None, "name_ar": None, "name_en": None,

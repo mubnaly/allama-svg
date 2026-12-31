@@ -10,16 +10,19 @@ FORBIDDEN = ("text", "image", "filter", "linearGradient", "radialGradient",
              "pattern", "transform", "use", "foreignObject")
 SHAPES = ("path", "circle", "ellipse", "rect", "line", "polyline", "polygon")
 
-# حدود العقد
-LINE_MAX_PATHS, LINE_MAX_COLORS = 12, 3
-TRACED_MAX_PATHS, TRACED_MAX_COLORS = 2000, 32
+# حدود العقد — نوعين line: أيقونة صغيرة ورسمة كاملة
+CAPS = {
+    "line-icon":         {"paths": 12,   "colors": 3},
+    "line-illustration": {"paths": 400,  "colors": 3},
+    "traced":            {"paths": 2000, "colors": 32},
+}
 
 
 def _tag(e):
     return e.tag.split("}")[-1]
 
 
-def check(svg_text, kind="line"):
+def check(svg_text, kind="line-illustration"):
     """بيرجع dict: ok + نقاط[6] كل واحدة {name, pass, value, limit}."""
     pts = []
 
@@ -48,7 +51,7 @@ def check(svg_text, kind="line"):
     add("مفيش عناصر ممنوعة", not bad, ",".join(bad) or "نضيف", "0")
 
     # ٣) سقف المسارات
-    cap = TRACED_MAX_PATHS if kind == "traced" else LINE_MAX_PATHS
+    cap = CAPS.get(kind, CAPS["line-illustration"])["paths"]
     add("سقف المسارات", 0 < len(shapes) <= cap, len(shapes), "<= %d" % cap)
 
     # ٤) الحدّ والتعبئة: line كلها stroke وfill=none، traced fill مسموح
@@ -75,7 +78,7 @@ def check(svg_text, kind="line"):
             v = e.get(a)
             if v and v not in ("none", "transparent"):
                 colors.add(v.lower())
-    ccap = TRACED_MAX_COLORS if kind == "traced" else LINE_MAX_COLORS
+    ccap = CAPS.get(kind, CAPS["line-illustration"])["colors"]
     add("سقف الألوان", len(colors) <= ccap, len(colors), "<= %d" % ccap)
 
     # ٦) كل شكل له رسم فعلي (مش مسار فاضي أو نقطة واحدة)

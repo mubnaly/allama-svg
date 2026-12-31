@@ -197,7 +197,7 @@ class H(BaseHTTPRequestHandler):
         svg = d.get("svg") or ""
         if not svg.strip():
             return self._json(400, {"error": "no_svg"})
-        return self._json(200, gate_mod.check(svg, d.get("kind") or "line"))
+        return self._json(200, gate_mod.check(svg, d.get("kind") or "line-illustration"))
 
     def _do_generate(self):
         d = self._read_json() or {}
@@ -211,10 +211,10 @@ class H(BaseHTTPRequestHandler):
         if not r.get("ok"):
             return self._json(200, {"ok": False, "reason": r.get("reason"),
                                     "suggestions": r.get("suggestions", [])})
-        g = gate_mod.check(r["svg"], "line")
+        g = gate_mod.check(r["svg"], "line-icon")
         res = {"ok": bool(g["ok"]), "id": r["id"], "name_ar": r["name_ar"],
                "name_en": r["name_en"], "score": r["score"], "why": r["why"],
-               "gate": g, "desc": desc}
+               "gate": g, "desc": desc, "kind": "line-icon"}
         if not g["ok"]:
             res["reason"] = "الرسمة رسبت في الستة نقاط"
             return self._json(200, res)
