@@ -47,7 +47,7 @@ After=network.target
 [Service]
 Type=simple
 WorkingDirectory=${WEB}
-Environment=SVG_DATA=${APP}
+Environment=SVG_DATA=${WEB}/data
 Environment=ASSETS_BASE=https://assets.allama.online
 ExecStart=${APP}/venv/bin/python ${WEB}/server.py ${PORT}
 Restart=always
@@ -75,3 +75,7 @@ fi
 echo "== تحقق"
 sleep 2
 curl -s "http://127.0.0.1:${PORT}/health" | head -c 300; echo
+echo "== المكتبة اللي الخدمة بتقراها فعلاً: ${WEB}/data"
+echo "   رسمة: $(ls "${WEB}/data/svg" 2>/dev/null | wc -l) · فهرس: $([ -f "${WEB}/data/index.json" ] && echo موجود || echo ناقص)"
+curl -s -X POST "http://127.0.0.1:${PORT}/api/generate" -H 'Content-Type: application/json' \
+  -d '{"desc":"ميكروسكوب"}' | head -c 200; echo
