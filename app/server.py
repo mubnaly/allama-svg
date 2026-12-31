@@ -541,4 +541,9 @@ if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8100
     os.makedirs(JOBS, exist_ok=True)
     print("svg.allama.online on :%d · data %s" % (port, DATA))
-    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+    # 127.0.0.1 is unreachable from the nginx container that proxies this name, and
+    # the vhost answers 502 while the service looks healthy on the box. SVG_HOST
+    # lets install.sh choose; the default is the address the proxy can actually use.
+    host = os.environ.get("SVG_HOST", "0.0.0.0")
+    print("binding %s:%d" % (host, port))
+    ThreadingHTTPServer((host, port), H).serve_forever()
