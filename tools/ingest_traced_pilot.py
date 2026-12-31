@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ingest_traced_pilot.py — يرفع أصول traced-pilot للمكتبة تحت meta.set واحد.
+"""ingest_traced_pilot.py — يرفع أصول traced-pilot على assets.allama.online.
 
-الاستخدام:
-  python3 ingest_traced_pilot.py --dir /tmp/tp/traced-pilot \
-      --base https://assets.allama.online --token-file /etc/allama-assets/token
-  ... --dry-run     # يعرض اللي هيتبعت من غير ما يرفع
+العقد (من وكيل الأصول):
+  POST /ingest · Authorization: Bearer <token> · multipart/form-data
+  جزء `file` = ملف SVG · وإجباري: type · license · source_url · author
+  الرد: 201 {id, deduped, url} — والرفع المتكرر آمن (200 deduped:true)
 
-بعد الرفع بيقارن العدد المتوقع بالفعلي وبيقفل بـexit 1 لو مش متطابق.
+التوكن: من `/etc/allama-assets/token` على الهوست. **مطبوعش ولا بيتبعت في أي رسالة.**
+
+  python3 ingest_traced_pilot.py --dir /tmp/tp/traced-pilot --dry-run
+  python3 ingest_traced_pilot.py --dir /tmp/tp/traced-pilot
 """
-import argparse, json, os, sys, urllib.request
+import argparse, json, os, sys, urllib.request, uuid
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "app"))
 try:
@@ -18,15 +21,23 @@ except Exception:
     def arabic_for(x):
         return None
 
+ACCEPTED = {"CC0-1.0", "PD", "MIT", "ISC", "Apache-2.0", "OFL-1.1",
+            "CC-BY-4.0", "CC-BY-SA-4.0", "OURS"}
 
-def post(base, token, payload):
-    req = urllib.request.Request(base.rstrip("/") + "/ingest",
-                                 data=json.dumps(payload).encode(),
-                                 headers={"Content-Type": "application/json",
-                                          "X-Token": token},
-                                 method="POST")
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode())
+
+def multipart(fields, fname, fbytes):
+    b = "----allama" + uuid.uuid4().hex
+    out = []
+    for k, v in fields.items():
+        if v is None:
+            continue
+        out.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n"
+                    % (b, k, v)).encode())
+    out.append(("--%s\r\nContent-Disposition: form-data; name=\"file\"; filename=\"%s\"\r\n"
+                "Content-Type: image/svg+xml\r\n\r\n" % (b, fname)).encode())
+    out.append(fbytes)
+    out.append(("\r\n--%s--\r\n" % b).encode())
+    return b"".join(out), "multipart/form-data; boundary=%s" % b
 
 
 def main():
@@ -34,12 +45,11 @@ def main():
     ap.add_argument("--dir", required=True)
     ap.add_argument("--base", default="https://assets.allama.online")
     ap.add_argument("--token-file", default="/etc/allama-assets/token")
-    ap.add_argument("--set", default="traced-pilot")
+    ap.add_argument("--manifest", default="manifest-traced-pilot.jsonl")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
-    man = os.path.join(a.dir, "manifest-traced-pilot.jsonl")
-    rows = [json.loads(l) for l in open(man, encoding="utf-8")]
+    rows = [json.loads(l) for l in open(os.path.join(a.dir, a.manifest), encoding="utf-8")]
     token = ""
     if not a.dry_run:
         with open(a.token_file) as f:
@@ -49,44 +59,53 @@ def main():
 
     ok = fail = 0
     for r in rows:
-        svg = open(os.path.join(a.dir, r["path"]), encoding="utf-8").read()
-        payload = {
-            "id": r["id"], "type": r.get("type", "illustrations"),
-            "kind": "traced", "animation": "fade", "usage": r.get("usage", "background"),
-            "name_en": r.get("name_en"), "name_ar": arabic_for(r.get("name_en")) or r.get("name_en"),
-            "tags_en": r.get("tags_en", []), "tags_ar": r.get("tags_ar", []),
-            "license": r.get("license"), "license_url": r.get("license_url"),
-            "source_url": r.get("source_url"), "author": r.get("author"),
-            "commercial": r.get("commercial", True),
-            "meta": dict(r.get("meta", {}), set=a.set),
-            "svg": svg,
+        lic = r.get("license")
+        if lic not in ACCEPTED:
+            print("تخطّي %s: ترخيص غير مقبول %r" % (r["id"], lic), file=sys.stderr)
+            fail += 1
+            continue
+        if not r.get("source_url") or not r.get("author"):
+            print("تخطّي %s: ناقص source_url/author" % r["id"], file=sys.stderr)
+            fail += 1
+            continue
+        fields = {
+            "type": r.get("type", "illustrations"),
+            "license": lic,
+            "source_url": r["source_url"],
+            "author": r["author"],
+            "name_en": r.get("name_en") or "",
+            "name_ar": arabic_for(r.get("name_en")) or r.get("name_en") or "",
+            "tags_en": ",".join(r.get("tags_en") or []),
+            "tags_ar": ",".join(r.get("tags_ar") or []),
+            "meta": json.dumps(dict(r.get("meta") or {}, kind="traced",
+                                    animation="fade", set=(r.get("meta") or {}).get("set", "traced-pilot")),
+                               ensure_ascii=False),
         }
         if a.dry_run:
-            print("%-28s %-6s %5d مسار · %s" % (r["id"], payload["name_ar"],
-                                                r["meta"].get("paths", 0), payload["meta"]["set"]))
+            print("%-26s %-16s %-22s %s" % (r["id"], fields["name_ar"], lic,
+                                            fields["author"][:26]))
             ok += 1
             continue
+        svg = open(os.path.join(a.dir, r["path"]), "rb").read()
+        body, ctype = multipart(fields, r["id"] + ".svg", svg)
+        req = urllib.request.Request(a.base.rstrip("/") + "/ingest", data=body,
+                                     headers={"Authorization": "Bearer " + token,
+                                              "Content-Type": ctype}, method="POST")
         try:
-            res = post(a.base, token, payload)
-            if res.get("ok") or res.get("id"):
-                ok += 1
-            else:
-                fail += 1
-                print("فشل %s: %s" % (r["id"], res), file=sys.stderr)
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                res = json.loads(resp.read().decode())
+            print("%-26s %s %s" % (r["id"], resp.status, res.get("id")))
+            ok += 1
         except Exception as e:
+            body_txt = ""
+            try:
+                body_txt = e.read().decode()[:200]
+            except Exception:
+                pass
+            print("فشل %s: %r %s" % (r["id"], e, body_txt), file=sys.stderr)
             fail += 1
-            print("فشل %s: %r" % (r["id"], e), file=sys.stderr)
 
     print("\nالمتوقع %d · نجح %d · فشل %d" % (len(rows), ok, fail))
-    if a.dry_run:
-        return 0
-    # تحقق: العدد الفعلي في المكتبة لازم يساوي المتوقع
-    try:
-        with urllib.request.urlopen(a.base.rstrip("/") + "/stats", timeout=30) as r:
-            st = json.loads(r.read().decode())
-        print("المكتبة دلوقتي: %s" % json.dumps(st, ensure_ascii=False)[:300])
-    except Exception as e:
-        print("مش قادر أقرا /stats: %r" % e, file=sys.stderr)
     return 0 if fail == 0 else 1
 
 
