@@ -10,16 +10,29 @@ GET  /api/jobs/<id>        نتيجة تحويل واحدة
 GET  /jobs/<id>.svg        الملف
 GET  /jobs/<id>.png        المعاينة
 GET  /api/library?q=       بحث في مكتبة الأصول (assets.allama.online) + الأعداد
+POST /api/generate         JSON {"desc": "..."}  → رسمة من الوصف (بدون موديل) + الستة نقاط
+POST /api/compose        JSON {"parts":[{id,x,y,scale,z,anchor,mirror}]} → SVG واحد
+POST /api/gate             JSON {"svg": "...", "kind": "line|traced"} → الستة نقاط بس
+GET  /api/generated        اللي اتولّد واتحفظ
+GET  /generated/<id>.svg   ملف رسمة متولّدة
 """
 import json, os, re, sys, threading, time, urllib.request, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arabic_name import arabic_for
+import gate as gate_mod
+import vs_schema
+import compose as compose_mod
+import describe as describe_mod
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("SVG_DATA", os.path.join(HERE, "data"))
 JOBS = os.path.join(DATA, "jobs")
+GEN = os.path.join(DATA, "generated")
+GEN_INDEX = os.path.join(DATA, "generated.json")
+VS = os.path.join(DATA, "vs")
+VS_INDEX = os.path.join(VS, "records.json")
 ASSETS = os.environ.get("ASSETS_BASE", "https://assets.allama.online")
 UA = {"User-Agent": "allama-svg-app/1.0 (+https://allama.online)"}
 PAGE = os.path.join(HERE, "index.html")
@@ -152,6 +165,20 @@ class H(BaseHTTPRequestHandler):
                 return self._json(404, {"error": "no_file"})
             ct = "image/svg+xml" if m.group(2) == "svg" else "image/png"
             return self._send(200, open(f, "rb").read(), ct)
+        if p == "/api/vs-records":
+            try:
+                with open(VS_INDEX, encoding="utf-8") as f:
+                    return self._json(200, {"items": json.load(f)})
+            except Exception:
+                return self._json(200, {"items": []})
+        if p == "/api/generated":
+            return self._json(200, {"items": self._gen_list()})
+        m = re.match(r"^/generated/([A-Za-z0-9._-]+)\.svg$", p)
+        if m:
+            fp = os.path.join(GEN, m.group(1) + ".svg")
+            if os.path.exists(fp):
+                return self._send(200, open(fp, "rb").read(), "image/svg+xml; charset=utf-8")
+            return self._json(404, {"error": "not_found"})
         if p == "/api/library":
             try:
                 return self._json(200, search_library(qs.get("q", [""])[0],
@@ -160,8 +187,149 @@ class H(BaseHTTPRequestHandler):
                 return self._json(503, {"error": "library_unreachable", "detail": repr(e)[:120]})
         return self._json(404, {"error": "not_found"})
 
+    def _gen_list(self):
+        try:
+            with open(GEN_INDEX, encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return []
+
+    def _read_json(self, maxb=400000):
+        n = int(self.headers.get("Content-Length") or 0)
+        if n <= 0 or n > maxb:
+            return None
+        try:
+            return json.loads(self.rfile.read(n).decode("utf-8"))
+        except Exception:
+            return None
+
+    def _do_gate(self):
+        d = self._read_json() or {}
+        svg = d.get("svg") or ""
+        if not svg.strip():
+            return self._json(400, {"error": "no_svg"})
+        return self._json(200, gate_mod.check(svg, d.get("kind") or "line-illustration"))
+
+    def _do_generate(self):
+        d = self._read_json() or {}
+        desc = (d.get("desc") or "").strip()
+        if not desc:
+            return self._json(400, {"error": "no_desc"})
+        ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
+        if not allowed(ip):
+            return self._json(429, {"error": "rate_limited", "per_hour": MAX_PER_HOUR})
+        r = describe_mod.describe(desc, DATA)
+        if not r.get("ok"):
+            return self._json(200, {"ok": False, "reason": r.get("reason"),
+                                    "suggestions": r.get("suggestions", [])})
+        g = gate_mod.check(r["svg"], "line-icon")
+        res = {"ok": bool(g["ok"]), "id": r["id"], "name_ar": r["name_ar"],
+               "name_en": r["name_en"], "score": r["score"], "why": r["why"],
+               "gate": g, "desc": desc, "kind": "line-icon"}
+        if not g["ok"]:
+            res["reason"] = "الرسمة رسبت في الستة نقاط"
+            return self._json(200, res)
+        gid = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+        os.makedirs(GEN, exist_ok=True)
+        with open(os.path.join(GEN, gid + ".svg"), "w", encoding="utf-8") as f:
+            f.write(r["svg"])
+        items = self._gen_list()
+        items.insert(0, {"id": gid, "asset": r["id"], "name_ar": r["name_ar"],
+                         "name_en": r["name_en"], "desc": desc,
+                         "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                         "paths": next((x["value"] for x in g["points"]
+                                        if x["name"] == "سقف المسارات"), 0)})
+        with _lock:
+            with open(GEN_INDEX, "w", encoding="utf-8") as f:
+                json.dump(items[:500], f, ensure_ascii=False, indent=1)
+        res["generated_id"] = gid
+        res["svg_url"] = "/generated/%s.svg" % gid
+        res["svg"] = r["svg"]
+        return self._json(200, res)
+
+    def _do_vs_import(self):
+        """يستقبل JSONL خام أو {"records":[...]} — يتحقق قبل أي تخزين."""
+        n = int(self.headers.get("Content-Length") or 0)
+        if n <= 0 or n > 4 * 1024 * 1024:
+            return self._json(400, {"error": "bad_size", "max_mb": 4})
+        raw = self.rfile.read(n).decode("utf-8", "replace")
+        recs = []
+        try:
+            d = json.loads(raw)
+            recs = d.get("records") if isinstance(d, dict) else d
+        except Exception:
+            for line in raw.splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    recs.append(json.loads(line))
+                except Exception:
+                    pass
+        if not isinstance(recs, list) or not recs:
+            return self._json(400, {"error": "no_records"})
+        results, kept = [], []
+        for r in recs:
+            res = vs_schema.check(r)
+            results.append({"id": res["id"], "ok": res["ok"], "family": res["family"],
+                            "failed": [{"name": p["name"], "why": p["why"]}
+                                       for p in res["points"] if p["pass"] is False],
+                            "points": res["points"]})
+            if res["ok"]:
+                kept.append(dict(r, family=res["family"]))
+        if kept:
+            os.makedirs(VS, exist_ok=True)
+            old = []
+            try:
+                with open(VS_INDEX, encoding="utf-8") as f:
+                    old = json.load(f)
+            except Exception:
+                pass
+            by_id = {x["id"]: x for x in old}
+            for k in kept:
+                by_id[k["id"]] = k
+            with _lock:
+                with open(VS_INDEX, "w", encoding="utf-8") as f:
+                    json.dump(sorted(by_id.values(), key=lambda x: x["id"]), f,
+                              ensure_ascii=False, indent=1)
+        return self._json(200, {"received": len(recs), "kept": len(kept),
+                                "rejected": len(recs) - len(kept), "results": results})
+
+    def _do_compose(self):
+        d = self._read_json() or {}
+        if not (d.get("parts") or []):
+            return self._json(400, {"error": "no_parts"})
+        ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
+        if not allowed(ip):
+            return self._json(429, {"error": "rate_limited", "per_hour": MAX_PER_HOUR})
+        r = compose_mod.compose(d, DATA)
+        if not r.get("ok"):
+            return self._json(200, {"ok": False, "error": r.get("error")})
+        g = gate_mod.check(r["svg"], "line-illustration")
+        res = {"ok": bool(g["ok"]), "parts": r["parts"], "missing": r["missing"],
+               "paths": r["paths"], "gate": g}
+        if not g["ok"]:
+            res["error"] = "الرسمة رسبت في الستة نقاط"
+            return self._json(200, res)
+        gid = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+        os.makedirs(GEN, exist_ok=True)
+        with open(os.path.join(GEN, gid + ".svg"), "w", encoding="utf-8") as f:
+            f.write(r["svg"])
+        res["generated_id"] = gid
+        res["svg_url"] = "/generated/%s.svg" % gid
+        res["svg"] = r["svg"]
+        return self._json(200, res)
+
     def do_POST(self):
         u = urlparse(self.path)
+        if u.path == "/api/compose":
+            return self._do_compose()
+        if u.path == "/api/vs-import":
+            return self._do_vs_import()
+        if u.path == "/api/gate":
+            return self._do_gate()
+        if u.path == "/api/generate":
+            return self._do_generate()
         if u.path != "/api/convert":
             return self._json(404, {"error": "not_found"})
         ctype = self.headers.get("Content-Type", "")

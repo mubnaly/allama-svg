@@ -11,8 +11,9 @@ from skimage.filters import threshold_otsu
 SIZE = 512
 
 
-def ink_mask(img, kind="line"):
-    g = np.asarray(img.convert("L").resize((SIZE, SIZE), Image.LANCZOS), np.float32)
+def ink_mask(img, kind="line", min_obj=40, size=None):
+    S = size or SIZE
+    g = np.asarray(img.convert("L").resize((S, S), Image.LANCZOS), np.float32)
     if kind == "photo":
         # حواف + عتبة محلية: الصور مش خطوط، فبناخد الحواف
         gx = ndi.sobel(g, axis=1); gy = ndi.sobel(g, axis=0)
@@ -23,7 +24,7 @@ def ink_mask(img, kind="line"):
         dark = g < t
         m = dark if dark.mean() <= 0.5 else ~dark
     m = binary_closing(m, disk(1))
-    m = remove_small_objects(m, 40)
+    m = remove_small_objects(m, min_obj)
     return m
 
 
@@ -59,7 +60,7 @@ def prune_spurs(sk, max_len=12, rounds=6):
     return sk
 
 
-def trace_skeleton(sk):
+def trace_skeleton(sk, tol=1.6):
     """يمشي على الهيكل ويفضل مكمّل في اتجاهه عند التقاطعات (أقل تقطيع)."""
     pts = set(map(tuple, np.argwhere(sk)))
     deg = {p: len(_nbrs(p, pts)) for p in pts}
@@ -107,7 +108,7 @@ def trace_skeleton(sk):
         if len(ln) < 3:
             continue
         arr = np.array([(x, y) for y, x in ln], float)
-        simp = approximate_polygon(arr, tolerance=1.6)
+        simp = approximate_polygon(arr, tolerance=tol)
         if len(simp) >= 2:
             out.append(simp)
     return out
@@ -117,15 +118,22 @@ def plen(pts):
     return float(np.hypot(np.diff(pts[:, 0]), np.diff(pts[:, 1])).sum())
 
 
-def to_svg(lines, width):
+def to_svg(lines, width, ink=None, size=512, chalk=True, cls="s1"):
+    """مسارات → مستند بستايل المكتبة: class="s1" + fill="none" + فلتر chalk.
+
+    مفيش لون ثابت في المسار: اللون من متغيرات المكتبة (--chalk).
+    """
+    import chalkstyle
     d = []
     for pts in lines:
         s = "M%.1f %.1f" % (pts[0][0], pts[0][1])
         s += "".join(" L%.1f %.1f" % (x, y) for x, y in pts[1:])
-        d.append('<path d="%s" fill="none" stroke="#1F2937" stroke-width="%s" '
-                 'stroke-linecap="round" stroke-linejoin="round"/>' % (s, width))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" '
-            'height="512">\n' + "\n".join(d) + "\n</svg>\n")
+        style = ' stroke="%s"' % ink if ink else ''
+        klass = ' class="%s"' % cls if cls else ''
+        d.append('<path d="%s" fill="none"%s%s stroke-width="%s" '
+                 'stroke-linecap="round" stroke-linejoin="round"/>'
+                 % (s, klass, style, width))
+    return chalkstyle.document(d, size=size, chalk=chalk)
 
 
 def raster(svg_path):
@@ -136,3 +144,149 @@ def raster(svg_path):
     return np.asarray(bg.convert("L")) < 200
 
 
+
+
+
+# --------------------------------------------------------------------------
+# سلم السُمك — بالعائلة مش بالكادر (مقاس على viewBox 1024).
+# شخصية ٨ · بورتريه مقرّب ١٢ · أداة/غرض ١٦ · إيد في المقدمة ١٨ (الشاذة المسمّاة).
+# ٨/١٢/١٦ على 1024 = ٤/٦/٨ على 512 = سلم أصول `line` بتاعتنا بالظبط.
+# قاعدة: رقم واحد لكل رسمة، والخط موحّد جواها.
+STROKE_1024 = {
+    "character":  (8, 8),      # جسم كامل أو نصفي
+    "portrait":   (12, 12),    # وش وكتف
+    "object":     (16, 16),    # أداة أو غرض
+    "foreground": (18, 18),    # إيد في المقدمة — استثناء مسمّى، مش جزء من السلم
+}
+STROKE_512 = {k: (a / 2.0, b / 2.0) for k, (a, b) in STROKE_1024.items()}
+# مرادفات قديمة بتتحوّل للعائلة
+_FAMILY = {"icon": "character", "icon-med": "portrait", "icon-thick": "object",
+           "body": "character", "prop": "object", "hand": "foreground"}
+
+
+def stroke_for(frame="character", size=512):
+    """سُمك واحد بالوحدات بتاعة الـviewBox، من العائلة."""
+    frame = _FAMILY.get(frame, frame)
+    lo, hi = STROKE_1024.get(frame, STROKE_1024["character"])
+    mid = (lo + hi) / 2.0
+    return round(mid if size == 1024 else mid * size / 1024.0, 1)
+
+
+def family_of_weight(w1024):
+    """سُمك مقيس على 1024 → أقرب عائلة (٨ شخصية · ١٢ بورتريه · ١٦ غرض · ١٨ إيد)."""
+    best = min(STROKE_1024.items(), key=lambda kv: abs(kv[1][0] - w1024))
+    return best[0]
+
+
+# الواجهة القابلة للنداء — دي اللي أي وكيل تاني بينادي عليها
+# --------------------------------------------------------------------------
+def raster_to_line_svg(image, *, size=512, ink="#1F2937",
+                       stroke=None, role="character", kind="line-illustration",
+                       work=3, cap_len=9000, cap_paths=None,
+                       min_cover=0.98, min_iou=0.35, max_spur=0.45,
+                       tol=0.5, min_obj=8, chalk=True, cls="s1", return_png=False):
+    """صورة (bytes أو مسار) → SVG خطي بعقد `line`، أو رفض برقم.
+
+    image : bytes | str (مسار ملف)
+    stroke: None = من سلم السُمك حسب role · رقم ثابت · "auto" = أعلى ink_iou
+    role  : character | foreground | icon | icon-med | icon-thick
+    kind  : line-icon (سقف ١٢ مسار) | line-illustration (سقف ٤٠٠)
+    work  : التتبع على work× الدقة ثم نقسم الإحداثيات — التفاصيل الصغيرة
+            (عين، إبهام) بترجع هنا. work=1 بيدي وش بلا عين وإيد كتلة.
+    بيرجع dict:
+      ok        bool
+      svg       str|None      محتوى SVG (fill="none"، stroke، viewBox 0 0 512 512)
+      rejected  str|None      no_skeleton | coverage | ink_iou | spur
+                              | too_many_paths | too_long
+      paths     int           عدد المسارات بعد السقف
+      length    int           طول الحبر الكلي بالوحدات
+      coverage  float         تغطية الهيكل  (>= min_cover)
+      ink_iou   float         تطابق الحبر   (>= min_iou)
+      spur      float         نسبة المسارات الأقصر من 25 وحدة (<= max_spur)
+      raw_paths int           قبل تطبيق السقف
+      stroke, fill, view_box  ثوابت العقد
+      png       bytes|None    معاينة على 512 لو return_png
+    """
+    import io as _io
+    from PIL import Image as _Image
+    img = _Image.open(image).convert("RGB") if isinstance(image, str) else \
+        _Image.open(_io.BytesIO(image)).convert("RGB")
+    if cap_paths is None:
+        cap_paths = 12 if kind == "line-icon" else 400
+    if stroke is None:
+        stroke = stroke_for(role, size)
+    S = size * max(1, int(work))
+    w0, h0 = img.size
+    sc = S / max(w0, h0)
+    img = img.resize((max(1, round(w0 * sc)), max(1, round(h0 * sc))), _Image.LANCZOS)
+    sq = _Image.new("RGB", (S, S), (255, 255, 255))
+    sq.paste(img, ((S - img.size[0]) // 2, (S - img.size[1]) // 2))
+    img = sq
+    mask = ink_mask(img, "line", min_obj=min_obj * work, size=S)
+    sk = prune_spurs(skeletonize(ndi.median_filter(mask.astype(np.uint8), size=3).astype(bool)),
+                     max_len=12 * work)
+    lines = trace_skeleton(sk, tol=tol * work)
+    if work != 1:
+        lines = [l / float(work) for l in lines]
+    out = {"ok": False, "svg": None, "rejected": None, "paths": 0, "length": 0,
+           "coverage": 0.0, "ink_iou": 0.0, "spur": 1.0, "raw_paths": 0,
+           "stroke": stroke, "role": role, "kind": kind, "work": work,
+           "fill": "none", "view_box": "0 0 512 512", "png": None}
+    if not lines:
+        out["rejected"] = "no_skeleton"
+        return out
+
+    def _render(svg_text, px=None):
+        import tempfile, os as _os
+        import resvg_py
+        px = px or size
+        fd, p = tempfile.mkstemp(suffix=".svg"); _os.close(fd)
+        open(p, "w", encoding="utf-8").write(svg_text)
+        b = resvg_py.svg_to_bytes(svg_path=p, width=px, height=px)
+        _os.unlink(p)
+        im = _Image.open(_io.BytesIO(bytes(b))).convert("RGBA")
+        bg = _Image.new("RGB", (px, px), (255, 255, 255))
+        bg.paste(im, mask=im.split()[3])
+        return bg
+
+    def _score(w):
+        sv = to_svg(lines, w, ink=ink or "#1F2937", size=size, chalk=False, cls=None)
+        rr = np.asarray(_render(sv, S).convert("L")) < 200
+        dd = ndi.binary_dilation(rr, np.ones((3, 3)))
+        cv = float(np.logical_and(dd, sk).sum()) / max(1, sk.sum())
+        io_ = float(np.logical_and(rr, mask).sum()) / max(1, np.logical_or(rr, mask).sum())
+        return sv, cv, io_
+
+    if stroke == "auto":
+        best = None
+        for w in (3, 4, 5, 6, 7):
+            sv, cv, io_ = _score(w)
+            if best is None or io_ > best[2]:
+                best = (w, sv, io_, cv)
+        stroke, raw_svg, iou, cover = best[0], best[1], best[2], best[3]
+    else:
+        raw_svg, cover, iou = _score(stroke)
+    lens = np.array([plen(l) for l in lines])
+    spur = float((lens < 25).sum()) / len(lens)
+    out.update(coverage=round(cover, 3), ink_iou=round(iou, 3), spur=round(spur, 3),
+               raw_paths=len(lines))
+    if cover < min_cover:
+        out["rejected"] = "coverage"; return out
+    if iou < min_iou:
+        out["rejected"] = "ink_iou"; return out
+    if spur > max_spur:
+        out["rejected"] = "spur"; return out
+    # ⚠️ ممنوع قص المسارات: القص بيمسح جزء من الرسم والمقياس يفضل "ناجح"
+    total = float(sum(plen(l) for l in lines))
+    out.update(length=int(total))
+    if len(lines) > cap_paths:
+        out["rejected"] = "too_many_paths"; return out
+    if total > cap_len:
+        out["rejected"] = "too_long"; return out
+    out.update(ok=True, svg=to_svg(lines, stroke, ink=None, size=size,
+                                   chalk=chalk, cls=cls),
+               paths=len(lines))
+    if return_png:
+        buf = _io.BytesIO(); _render(out["svg"]).save(buf, "PNG")
+        out["png"] = buf.getvalue()
+    return out
