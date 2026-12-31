@@ -180,7 +180,11 @@ def compose(plan, data_dir, ink=None, stroke=None):
             continue
         txt = open(fp, encoding="utf-8").read()
         b = part_bbox(txt)
-        ax, ay = ANCHORS.get(p.get("anchor", "bottom-center"), ANCHORS["bottom-center"])(b)
+        ap = p.get("anchor_point")
+        if ap and len(ap) == 2:
+            ax, ay = float(ap[0]), float(ap[1])   # نقطة صريحة بإحداثيات الجزء نفسه
+        else:
+            ax, ay = ANCHORS.get(p.get("anchor", "bottom-center"), ANCHORS["bottom-center"])(b)
         sc = float(p.get("scale", 1.0))
         sx = -sc if p.get("mirror") else sc
         sy = sc
