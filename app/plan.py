@@ -155,6 +155,13 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
     # دقة أهم من تغطية: جزء الوسم بيتشال إلا لو هو الشخصية
     keep = [c for c in chosen.values()
             if c["kind"] == "name" or c["entry"]["id"] == "person-standing"]
+    # وضعية واحدة بس: «قاعد» مع «واقف» في نفس الوصف → نختار اللي الوصف قاله
+    ids = {c["entry"]["id"] for c in keep}
+    if "person-seated" in ids and "person-standing" in ids:
+        low_ = D.norm(desc)
+        seated_hit = any(w in low_ for w in ("قاعد", "قاعده", "جالس", "seated", "sitting"))
+        drop = "person-standing" if seated_hit else "person-seated"
+        keep = [c for c in keep if c["entry"]["id"] != drop]
     keep.sort(key=lambda c: (c["pos"], c["entry"]["id"]))
     # وأي جزء كلماته مغطّية بالكامل بجزء تاني بيتشال («دورق مخبري» = دورق واحد)
     covered, picked = set(), []

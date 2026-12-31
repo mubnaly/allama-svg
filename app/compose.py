@@ -171,8 +171,12 @@ def compose(plan, data_dir, ink=None, stroke=None, require_anchor=True):
         sy = sc
         tx = float(p.get("x", size / 2)) - ax * sx
         ty = float(p.get("y", size)) - ay * sy
-        for m in re.finditer(r'<path\s+d="([^"]+)"([^>]*)/>', txt):
-            d, rest = m.group(1), m.group(2)
+        for m in re.finditer(r'<path\s+([^>]*?)/>', txt):
+            # ترتيب الخصائص مش مضمون: نقرا d من أي مكان في الوسم
+            am = dict(re.findall(r'(\w[\w-]*)="([^"]*)"', m.group(1)))
+            if "d" not in am:
+                continue
+            d, rest = am["d"], m.group(1)
             w = re.search(r'stroke-width="([\d.]+)"', rest)
             sw = float(w.group(1)) if w else 7.0
             fill = re.search(r'fill="([^"]+)"', rest)

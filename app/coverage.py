@@ -32,6 +32,8 @@ ELEMENTS = {
     "head":        (["بورتريه", "وش", "راس", "portrait", "head and shoulders", "close-up"], None),
     "ledge":       (["حافة", "سور", "ledge", "wall"], None),
     "fist":        (["قبضة", "fist"], None),
+    "hand":        (["إيد", "كف", "يد", "hand"], None),
+    "showing":     (["بيوري", "بيقدم", "showing", "handing"], None),
     "lab":         (["معمل", "lab"], None),
     "classroom":   (["فصل دراسي", "classroom"], None),
     # أوضاع وعلاقات

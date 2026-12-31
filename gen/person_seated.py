@@ -12,7 +12,7 @@ import json, os
 STROKE = 4
 PATHS = [
     # ١ الراس
-    "M204 160 A36 36 0 1 1 276 160 A36 36 0 1 1 204 160 Z",
+    "M204 160 a36 36 0 1 0 72 0 a36 36 0 1 0 -72 0",
     # ٣ الرقبة
     "M240 196 L240 214",
     # ٤ الجسم: ضهر + كتف + صدر + حجر
@@ -40,8 +40,9 @@ def build(out_dir):
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app"))
     import chalkstyle
-    shapes = ['<path class="s1" fill="none" stroke-width="%d" stroke-linecap="round" '
-              'stroke-linejoin="round" d="%s"/>' % (STROKE, d) for d in PATHS]
+    shapes = ['<path d="%s" fill="none" class="s1" stroke-width="%.1f" '
+              'stroke-linecap="round" stroke-linejoin="round"/>' % (d, STROKE)
+              for d in PATHS]
     svg = chalkstyle.document(shapes)
     path = os.path.join(out_dir, "person-seated.svg")
     open(path, "w", encoding="utf-8").write(svg)
