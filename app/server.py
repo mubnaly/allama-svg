@@ -23,6 +23,7 @@ from arabic_name import arabic_for
 import gate as gate_mod
 import vs_schema
 import compose as compose_mod
+import themes as themes_mod
 import plan as plan_mod
 import describe as describe_mod
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -189,6 +190,11 @@ class H(BaseHTTPRequestHandler):
                     return self._json(200, {"items": json.load(f)})
             except Exception:
                 return self._json(200, {"items": []})
+        if p == "/api/themes":
+            return self._json(200, {"themes": [{"id": k, "label_ar": v["label_ar"],
+                                                "bg": v["bg"], "chalk": v["chalk"]}
+                                               for k, v in themes_mod.THEMES.items()],
+                                    "default": themes_mod.DEFAULT})
         if p == "/api/generated":
             return self._json(200, {"items": self._gen_list()})
         m = re.match(r"^/generated/([A-Za-z0-9._-]+)\.svg$", p)
@@ -245,9 +251,14 @@ class H(BaseHTTPRequestHandler):
                                     "reason_code": r.get("reason_code"),
                                     "suggestions": r.get("suggestions", [])})
         g = gate_mod.check(r["svg"], "line-icon")
+        th = (d.get("theme") or themes_mod.DEFAULT)
+        if th not in themes_mod.names():
+            return self._json(400, {"error": "bad_theme", "themes": themes_mod.names()})
+        r["svg"] = themes_mod.apply(r["svg"], th)
         res = {"ok": bool(g["ok"]), "id": r["id"], "name_ar": r["name_ar"],
                "name_en": r["name_en"], "score": r["score"], "why": r["why"],
-               "gate": g, "desc": desc, "kind": "line-icon"}
+               "gate": g, "desc": desc, "kind": "line-icon",
+               "theme": th, "bg": themes_mod.background(th)}
         if not g["ok"]:
             res["reason"] = "الرسمة رسبت في الستة نقاط"
             return self._json(200, res)
@@ -352,12 +363,17 @@ class H(BaseHTTPRequestHandler):
         ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
         if not allowed(ip):
             return self._json(429, {"error": "rate_limited", "per_hour": MAX_PER_HOUR})
+        th = (d.get("theme") or themes_mod.DEFAULT)
+        if th not in themes_mod.names():
+            return self._json(400, {"error": "bad_theme", "themes": themes_mod.names()})
         r = compose_mod.compose(d, DATA)
         if not r.get("ok"):
             return self._json(200, {"ok": False, "error": r.get("error")})
+        r["svg"] = themes_mod.apply(r["svg"], th)
         g = gate_mod.check(r["svg"], "line-illustration")
         res = {"ok": bool(g["ok"]), "parts": r["parts"], "missing": r["missing"],
-               "paths": r["paths"], "gate": g}
+               "paths": r["paths"], "gate": g, "theme": th,
+               "bg": themes_mod.background(th)}
         if not g["ok"]:
             res["error"] = "الرسمة رسبت في الستة نقاط"
             return self._json(200, res)

@@ -113,4 +113,24 @@ def check(svg_text, kind="line-illustration"):
                 empty += 1
     add("كل شكل له رسم", empty == 0, empty, "0 مسار فاضي")
 
+    # ٧) لون واحد: الرسمة هندسة بس — اللون بييجي من الثيم وقت الاستخدام
+    hexes = set()
+    for e in shapes:
+        for a in ("stroke", "fill"):
+            v = (e.get(a) or "").strip()
+            if re.match(r"^#[0-9A-Fa-f]{3,8}$", v):
+                hexes.add(v.upper())
+    fills = {(e.get("fill") or "").strip().lower() for e in shapes} - {"none", "transparent", ""}
+    classes = set()
+    for e in shapes:
+        for tok in (e.get("class") or "").split():
+            classes.add(tok)
+    extra_cls = classes - {"s1"}
+    grads = len(re.findall(r"<(linear|radial)Gradient", svg_text))
+    one_color = (not hexes) and (not fills) and (not extra_cls) and grads == 0
+    add("لون واحد (مفيش لون مدمج)",
+        one_color,
+        "ألوان:%d · تعبئة:%d · كلاسات:%d · تدرّج:%d" % (len(hexes), len(fills), len(extra_cls), grads),
+        "0/0/0/0")
+
     return {"ok": all(p["pass"] for p in pts), "kind": kind, "points": pts}
