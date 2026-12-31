@@ -21,6 +21,10 @@ GROUND = 452          # خط الأرض
 TOP = 96              # أعلى ما يوصله أي جزء
 MAX_H = GROUND - TOP  # 356
 
+PERSON_WORDS = ("man", "woman", "person", "people", "teacher", "doctor", "student",
+                "boy", "girl", "scientist", "presenter", "child", "lady", "guy",
+                "راجل", "ست", "شخص", "معلم", "مدرس", "دكتور", "طالب", "باحث",
+                "طفل", "ولد", "بنت", "مقدم", "موظف", "مهندس")
 RIGHT_WORDS = ("يمين", "right")
 LEFT_WORDS = ("شمال", "left")
 CONNECT = ("و", "مع", "جنب", "بجانب", "أمام", "قدام", "على", "and", "with")
@@ -39,8 +43,22 @@ def _order_in_text(desc, entries):
     return [e for _, _, e in out]
 
 
+def _vocab(index):
+    v = set()
+    for e in index:
+        for t in (e.get("name_ar"), e.get("name_en")):
+            v |= set(D.norm(t or "").split())
+        for t in (e.get("tags_ar") or []):
+            v |= set(D.norm(t).split())
+    return v
+
+
 def plan(desc, data_dir, max_parts=4, min_score=2):
-    qt = D.toks(desc)
+    try:
+        _idx = D.load_index(data_dir)
+    except D.LibraryMissing:
+        _idx = []
+    qt = D.toks(desc, _vocab(_idx))
     res = {"ok": False, "reason": None, "parts": [], "desc": desc}
     if not qt:
         res["reason"] = "وصف فاضي"
@@ -54,7 +72,7 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
 
     # لكل كلمة في الوصف: أحسن جزء واحد بس (تعادل → الأبجدي)
     low = D.norm(desc)
-    chosen = {}
+    chosen, unmatched = {}, []
     for q in qt:
         best = None
         for e in index:
@@ -67,6 +85,7 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
             if best is None or key < best[0]:
                 best = (key, e, why)
         if not best:
+            unmatched.append(q)
             continue
         e, why = best[1], best[2]
         kind = "name" if any(w.startswith("اسم:") for w in why) else "tag"
@@ -79,6 +98,25 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
         if kind == "name":
             rec["kind"] = "name"
 
+    # كلمات الوصف اللي ملقيناش لها جزء — بتترجع مع النتيجة، مش بتخلي الطلب يفشل
+    skip = set(D.norm(x) for x in ("و", "مع", "جنب", "بجانب", "أمام", "قدام",
+                                   "على", "في", "من", "and", "with", "the"))
+    unmatched = [t for t in unmatched if t not in skip]
+    # للعرض بس: «وصاروخ» → «صاروخ»
+    unmatched = [t[1:] if (len(t) > 3 and t[0] == "و") else t for t in unmatched]
+    # الوصف عن شخص ومفيش جزء شخصية → نرفض، مش نرسم أيقونة عشوائية
+    wants_person = any(w in low for w in PERSON_WORDS)
+    has_person = any("شخص" in (c["entry"].get("group") or "")
+                     or "person" in c["entry"]["id"] for c in chosen.values())
+    if wants_person and not has_person:
+        res["missing"] = unmatched + ["شخصية"]
+        res["reason"] = "الوصف عن شخص، ومفيش جزء شخصية في المكتبة"
+        res["reason_code"] = "no_person_part"
+        res["ok"] = False
+        return res
+    res["missing"] = unmatched
+    if unmatched:
+        res["missing_note"] = "مش عندنا: " + "، ".join(unmatched)
     if not chosen:
         res["reason"] = "مفيش مطابقة كافية"
         res["suggestions"] = []

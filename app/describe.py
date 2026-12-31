@@ -17,15 +17,16 @@ def norm(s):
     return re.sub(r"[^\w\u0600-\u06FF]+", " ", s.lower()).strip()
 
 
-def toks(s):
+def toks(s, vocab=None):
+    """توكينز. لو فيه `vocab`، بنفكّ حرف العطف/الجر الملتصق بس لو الباقي كلمة معروفة."""
     out = []
     for t in norm(s).split():
         if not t or t in STOP or len(t) <= 1:
             continue
-        # «وكأس» → «كأس» · «بالدورق» → «دورق» (حروف الجر والعطف الملتصقة)
         if len(t) > 3 and t[0] in "وفبلك":
             cand = t[1:]
-            if cand not in STOP and len(cand) > 1:
+            # «وكأس» → كأس لو «كأس» في القاموس · «فضاء» تفضل فضاء
+            if cand not in STOP and len(cand) > 1 and (vocab is None or cand in vocab):
                 t = cand
         out.append(t)
     return out
