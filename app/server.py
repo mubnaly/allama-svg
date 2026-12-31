@@ -19,6 +19,7 @@ import json, os, re, sys, threading, time, urllib.request, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arabic_name import arabic_for
 import gate as gate_mod
+import vs_schema
 import describe as describe_mod
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -28,6 +29,8 @@ DATA = os.environ.get("SVG_DATA", os.path.join(HERE, "data"))
 JOBS = os.path.join(DATA, "jobs")
 GEN = os.path.join(DATA, "generated")
 GEN_INDEX = os.path.join(DATA, "generated.json")
+VS = os.path.join(DATA, "vs")
+VS_INDEX = os.path.join(VS, "records.json")
 ASSETS = os.environ.get("ASSETS_BASE", "https://assets.allama.online")
 UA = {"User-Agent": "allama-svg-app/1.0 (+https://allama.online)"}
 PAGE = os.path.join(HERE, "index.html")
@@ -160,6 +163,12 @@ class H(BaseHTTPRequestHandler):
                 return self._json(404, {"error": "no_file"})
             ct = "image/svg+xml" if m.group(2) == "svg" else "image/png"
             return self._send(200, open(f, "rb").read(), ct)
+        if p == "/api/vs-records":
+            try:
+                with open(VS_INDEX, encoding="utf-8") as f:
+                    return self._json(200, {"items": json.load(f)})
+            except Exception:
+                return self._json(200, {"items": []})
         if p == "/api/generated":
             return self._json(200, {"items": self._gen_list()})
         m = re.match(r"^/generated/([A-Za-z0-9._-]+)\.svg$", p)
@@ -236,8 +245,58 @@ class H(BaseHTTPRequestHandler):
         res["svg"] = r["svg"]
         return self._json(200, res)
 
+    def _do_vs_import(self):
+        """يستقبل JSONL خام أو {"records":[...]} — يتحقق قبل أي تخزين."""
+        n = int(self.headers.get("Content-Length") or 0)
+        if n <= 0 or n > 4 * 1024 * 1024:
+            return self._json(400, {"error": "bad_size", "max_mb": 4})
+        raw = self.rfile.read(n).decode("utf-8", "replace")
+        recs = []
+        try:
+            d = json.loads(raw)
+            recs = d.get("records") if isinstance(d, dict) else d
+        except Exception:
+            for line in raw.splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    recs.append(json.loads(line))
+                except Exception:
+                    pass
+        if not isinstance(recs, list) or not recs:
+            return self._json(400, {"error": "no_records"})
+        results, kept = [], []
+        for r in recs:
+            res = vs_schema.check(r)
+            results.append({"id": res["id"], "ok": res["ok"], "family": res["family"],
+                            "failed": [{"name": p["name"], "why": p["why"]}
+                                       for p in res["points"] if p["pass"] is False],
+                            "points": res["points"]})
+            if res["ok"]:
+                kept.append(dict(r, family=res["family"]))
+        if kept:
+            os.makedirs(VS, exist_ok=True)
+            old = []
+            try:
+                with open(VS_INDEX, encoding="utf-8") as f:
+                    old = json.load(f)
+            except Exception:
+                pass
+            by_id = {x["id"]: x for x in old}
+            for k in kept:
+                by_id[k["id"]] = k
+            with _lock:
+                with open(VS_INDEX, "w", encoding="utf-8") as f:
+                    json.dump(sorted(by_id.values(), key=lambda x: x["id"]), f,
+                              ensure_ascii=False, indent=1)
+        return self._json(200, {"received": len(recs), "kept": len(kept),
+                                "rejected": len(recs) - len(kept), "results": results})
+
     def do_POST(self):
         u = urlparse(self.path)
+        if u.path == "/api/vs-import":
+            return self._do_vs_import()
         if u.path == "/api/gate":
             return self._do_gate()
         if u.path == "/api/generate":
