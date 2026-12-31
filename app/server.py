@@ -27,7 +27,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.environ.get("SVG_DATA", os.path.join(HERE, "data"))
+def _data_dir():
+    """data/ جنب السكربت (النشر) أو في جذر الريبو (التشغيل من المصدر)."""
+    for c in (os.path.join(HERE, "data"), os.path.join(os.path.dirname(HERE), "data")):
+        if os.path.isdir(c):
+            return c
+    return os.path.join(HERE, "data")
+
+
+DATA = os.environ.get("SVG_DATA") or _data_dir()
 JOBS = os.path.join(DATA, "jobs")
 GEN = os.path.join(DATA, "generated")
 GEN_INDEX = os.path.join(DATA, "generated.json")
