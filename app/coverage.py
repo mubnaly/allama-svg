@@ -21,7 +21,7 @@ ELEMENTS = {
     "mug":         (["كوباية", "كوب", "فنجان", "mug", "cup"], "mug"),
     "desk":        (["مكتب", "طاولة", "desk", "table"], "desk"),
     "chair":       (["كرسي", "chair"], None),
-    "phone":       (["تليفون", "هاتف", "موبايل", "phone", "call"], None),
+    "phone":       (["تليفون", "هاتف", "موبايل", "phone", "call"], "phone"),
     "laptop":      (["لابتوب", "كمبيوتر", "laptop", "computer"], None),
     "folder":      (["ملف", "folder"], "folder"),
     "chalkboard":  (["سبورة", "لوح", "board", "chalkboard"], "chalkboard"),

@@ -2524,6 +2524,67 @@
     472.0
    ],
    "real_size_cm": 130
+  },
+  {
+   "id": "person-on-phone",
+   "name_ar": "شخصية على التليفون",
+   "name_en": "person on the phone",
+   "group": "عام",
+   "tags_ar": [
+    "على التليفون",
+    "بيتكلم في التليفون",
+    "مكالمة",
+    "on the phone",
+    "phone call",
+    "شخصية",
+    "تليفون"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 2457,
+   "paths": 11,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    69.0,
+    334.0,
+    475.0
+   ],
+   "anchor_point": [
+    256.0,
+    475.0
+   ],
+   "real_size_cm": 170
+  },
+  {
+   "id": "phone",
+   "name_ar": "تليفون",
+   "name_en": "phone",
+   "group": "عام",
+   "tags_ar": [
+    "تليفون",
+    "هاتف",
+    "موبايل",
+    "phone",
+    "mobile",
+    "call"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 1315,
+   "paths": 3,
+   "colors": 1,
+   "bbox": [
+    222.0,
+    358.0,
+    290.0,
+    472.0
+   ],
+   "anchor_point": [
+    256.0,
+    472.0
+   ],
+   "real_size_cm": 15
   }
  ]
 }

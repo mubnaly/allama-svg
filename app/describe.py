@@ -9,7 +9,11 @@ import json, os, re, sys
 TASHKEEL = re.compile(r"[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED]")
 NORM = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ئ": "ي",
                       "ؤ": "و", "ة": "ه", "ـ": ""})
-STOP = set("في من على عن مع الي اللي هو هي بي با فيه فيها الى إلى عند بين".split())
+STOP = set("في من علي على عن مع الي اللي هو هي بي با فيه فيها الى إلى عند بين "
+            "عليه عليها اللي زي كده كذلك ايضا أيضا لكن بس ثم قد كان كانت".split())
+# كلمات إنجليزية وظيفية — مش عناصر، وبتعمل مطابقات وهمية
+STOP |= set("the a an at with his her their on of to and or in for by from "
+            "is are was were be as one two three this that these those".split())
 
 
 def norm(s):

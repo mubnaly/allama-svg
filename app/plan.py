@@ -75,6 +75,8 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
 
     # لكل كلمة في الوصف: أحسن جزء واحد بس (تعادل → الأبجدي)
     low = D.norm(desc)
+    low0 = D.norm(desc)
+    wants_person0 = any(w in low0 for w in PERSON_WORDS)
     chosen, unmatched = {}, []
     person_entry = next((e for e in index if e["id"] == "person-standing"), None)
     for q in qt:
@@ -86,6 +88,9 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
             chosen[person_entry["id"]]["tokens"].add(q)
             continue
         for e in index:
+            # شخصية مش بتتنافس لو الوصف مافيهوش شخص («تليفون على المكتب»)
+            if e["id"].startswith("person-") and not wants_person0:
+                continue
             s, why = D.score(e, [q])
             if s < min_score:
                 continue
@@ -166,13 +171,20 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
         if c["kind"] == "name":
             name_tokens |= c["tokens"]
     # دقة أهم من تغطية: جزء الوسم بيتشال إلا لو هو الشخصية
+    # شخصية بتتحط بس لو الوصف فيه شخص — «تليفون على المكتب» مش شخص على التليفون
     keep = [c for c in chosen.values()
             if c["kind"] == "name" or c["entry"]["id"].startswith("person-")]
+    if not wants_person0:
+        keep = [c for c in keep if not c["entry"]["id"].startswith("person-")]
     # وضعية واحدة بس: أي وضعية محددة (قاعد/بيشاور) تشيل «واقف» الافتراضية
-    POSES = {"person-seated", "person-pointing", "person-holding", "person-thinking"}
+    POSES = {"person-seated", "person-pointing", "person-holding", "person-thinking",
+             "person-on-phone"}
     ids = {c["entry"]["id"] for c in keep}
     specific = ids & POSES
     # «ماسكة كوباية» فيها الكوباية: منحطّش كوباية تانية لوحدها
+    if "person-on-phone" in ids and "phone" in ids:
+        keep = [c for c in keep if c["entry"]["id"] != "phone"]
+        ids = {c["entry"]["id"] for c in keep}
     if "person-holding" in ids and "mug" in ids:
         keep = [c for c in keep if c["entry"]["id"] != "mug"]
         ids = {c["entry"]["id"] for c in keep}
@@ -185,7 +197,8 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
         words = {"person-seated": ("قاعد", "قاعده", "جالس", "seated", "sitting"),
                  "person-pointing": ("بيشاور", "يشاور", "بيشير", "pointing"),
                  "person-holding": ("ماسك", "بيمسك", "holding"),
-                 "person-thinking": ("بيفكر", "تفكير", "thinking", "chin on")}
+                 "person-thinking": ("بيفكر", "تفكير", "thinking", "chin on"),
+                 "person-on-phone": ("على التليفون", "بيتكلم", "مكالمة", "phone call", "on the phone")}
         PRIORITY = {"person-thinking": 4, "person-holding": 3,
                     "person-pointing": 2, "person-seated": 1}
         ranked = sorted(ids & POSES,
