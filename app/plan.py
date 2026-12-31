@@ -25,6 +25,8 @@ PERSON_WORDS = ("man", "woman", "person", "people", "teacher", "doctor", "studen
                 "boy", "girl", "scientist", "presenter", "child", "lady", "guy",
                 "راجل", "ست", "شخص", "معلم", "مدرس", "دكتور", "طالب", "باحث",
                 "طفل", "ولد", "بنت", "مقدم", "موظف", "مهندس")
+BODY_WORDS = ("hand", "hands", "head", "shoulder", "shoulders", "face", "chin",
+              "fist", "arm", "إيد", "كف", "راس", "وش", "كتف", "صابع")
 RIGHT_WORDS = ("يمين", "right")
 LEFT_WORDS = ("شمال", "left")
 CONNECT = ("و", "مع", "جنب", "بجانب", "أمام", "قدام", "على", "and", "with")
@@ -58,7 +60,8 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
         _idx = D.load_index(data_dir)
     except D.LibraryMissing:
         _idx = []
-    qt = D.toks(desc, _vocab(_idx))
+    vocab = _vocab(_idx)
+    qt = D.toks(desc, vocab)
     res = {"ok": False, "reason": None, "parts": [], "desc": desc}
     if not qt:
         res["reason"] = "وصف فاضي"
@@ -73,8 +76,15 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
     # لكل كلمة في الوصف: أحسن جزء واحد بس (تعادل → الأبجدي)
     low = D.norm(desc)
     chosen, unmatched = {}, []
+    person_entry = next((e for e in index if e["id"] == "person-standing"), None)
     for q in qt:
         best = None
+        # كلمة شخص + عندنا جزء شخصية → الشخصية، مش أيقونة تانية وسِمها «طالب»
+        if person_entry is not None and q in PERSON_WORDS:
+            chosen.setdefault(person_entry["id"], {"pos": 0, "entry": person_entry,
+                                                   "kind": "name", "tokens": set()})
+            chosen[person_entry["id"]]["tokens"].add(q)
+            continue
         for e in index:
             s, why = D.score(e, [q])
             if s < min_score:
@@ -102,12 +112,22 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
     skip = set(D.norm(x) for x in ("و", "مع", "جنب", "بجانب", "أمام", "قدام",
                                    "على", "في", "من", "and", "with", "the"))
     unmatched = [t for t in unmatched if t not in skip]
-    # للعرض بس: «وصاروخ» → «صاروخ»
-    unmatched = [t[1:] if (len(t) > 3 and t[0] == "و") else t for t in unmatched]
+    # للعرض بس: «وصاروخ» → «صاروخ» — بس مش لو الكلمة نفسها معروفة («واقف» تفضل)
+    unmatched = [t[1:] if (len(t) > 3 and t[0] == "و" and t not in vocab) else t
+                 for t in unmatched]
     # الوصف عن شخص ومفيش جزء شخصية → نرفض، مش نرسم أيقونة عشوائية
     wants_person = any(w in low for w in PERSON_WORDS)
     has_person = any("شخص" in (c["entry"].get("group") or "")
                      or "person" in c["entry"]["id"] for c in chosen.values())
+    wants_body = any(w in low for w in BODY_WORDS)
+    has_body = any("person" in c["entry"]["id"] or "hand" in c["entry"]["id"]
+                   or "head" in c["entry"]["id"] for c in chosen.values())
+    if wants_body and not has_body:
+        res["missing"] = unmatched + ["إيد/راس"]
+        res["reason"] = "الوصف عن جزء من الجسم، ومفيش جزء جسم في المكتبة"
+        res["reason_code"] = "no_body_part"
+        res["ok"] = False
+        return res
     if wants_person and not has_person:
         res["missing"] = unmatched + ["شخصية"]
         res["reason"] = "الوصف عن شخص، ومفيش جزء شخصية في المكتبة"
@@ -122,9 +142,14 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
         res["suggestions"] = []
         return res
 
-    # أجزاء الوسوم لوحدها بتتشال لو فيه جزء اتطابق باسمه
-    has_name = any(c["kind"] == "name" for c in chosen.values())
-    keep = [c for c in chosen.values() if (not has_name) or c["kind"] == "name"]
+    # جزء الوسم بيتشال بس لو كلماته مغطّية باسم جزء تاني (مش لمجرد وجود أي اسم)
+    name_tokens = set()
+    for c in chosen.values():
+        if c["kind"] == "name":
+            name_tokens |= c["tokens"]
+    # دقة أهم من تغطية: جزء الوسم بيتشال إلا لو هو الشخصية
+    keep = [c for c in chosen.values()
+            if c["kind"] == "name" or c["entry"]["id"] == "person-standing"]
     keep.sort(key=lambda c: (c["pos"], c["entry"]["id"]))
     # وأي جزء كلماته مغطّية بالكامل بجزء تاني بيتشال («دورق مخبري» = دورق واحد)
     covered, picked = set(), []

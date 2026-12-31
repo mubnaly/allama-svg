@@ -34,7 +34,9 @@ def transform_d(d, sx, sy, tx, ty):
         v = _nums(seg)
         rel = cmd.islower()
         c = cmd.upper()
-        parts = [cmd]
+        # بنحوّل كل الإحداثيات لمطلقة، فالـcommand لازم يبقى كبير —
+        # الإبقاء على الحرف الصغير مع إحداثيات مطلقة بيرسم أقواس غلط
+        parts = [c]
         k = 0
         if c == "Z":
             out.append(cmd)
@@ -90,69 +92,36 @@ def transform_d(d, sx, sy, tx, ty):
 
 
 def part_bbox(svg_text):
-    """حدود الرسمة من أرقام المسارات (تقريب كافٍ للموضع)."""
-    xs, ys = [], []
-    for m in re.finditer(r'd="([^"]+)"', svg_text):
-        v = _nums(m.group(1))
-        xs += v[0::2]; ys += v[1::2]
-    for m in re.finditer(r'<circle[^>]*cx="([\d.]+)"[^>]*cy="([\d.]+)"[^>]*r="([\d.]+)"', svg_text):
-        cx, cy, r = map(float, m.groups())
-        xs += [cx - r, cx + r]; ys += [cy - r, cy + r]
-    if not xs:
-        return (0, 0, 512, 512)
-    return (min(xs), min(ys), max(xs), max(ys))
+    """حدود الحبر الحقيقية — بالرسم مش بتخمين الأرقام.
 
-
-# بالِت المكتبة (chalkstyle) — التعبئة بتتحوّل لأقرب كلاس f1..f6 بالدرجة اللونية
-PALETTE = [
-    ("f1", "#F6F2E7"), ("f2", "#F2D06B"), ("f3", "#7FD1C1"),
-    ("f4", "#F08A8A"), ("f5", "#9BB7F0"), ("f6", "#C9A227"),
-]
-
-
-def _rgb(h):
-    h = (h or "").strip().lstrip("#")
-    if len(h) == 3:
-        h = "".join(c * 2 for c in h)
+    الأرقام في `d` مش كلها إحداثيات (نصف قطر قوس، أعلام، ...)، فالحساب
+    اليدوي بيطلع حدود غلط. بنرسم ٥١٢ وبناخد مربّع الحبر من الشفافية.
+    """
+    import io as _io
+    import resvg_py
+    from PIL import Image as _Image
+    txt = svg_text.replace('currentColor', '#000')
+    # resvg مش بيفكّ var(--x,#hex) — بنفكها عشان الحبر يترسم وحدودُه تتقاس
+    txt = re.sub(r'var\(--[a-z0-9]+,\s*(#[0-9A-Fa-f]{3,6})\)', r'\1', txt)
+    # الفلتر بيوسّع منطقة الرسم في بعض الرسّامات — بنشيله لحساب الحدود بس
+    txt = txt.replace(' filter="url(#chalk)"', '')
     try:
-        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+        b = resvg_py.svg_to_bytes(svg_path=None, svg_string=txt, width=SIZE_, height=SIZE_)
     except Exception:
-        return None
+        import tempfile, os as _os
+        fd, tmp = tempfile.mkstemp(suffix=".svg"); _os.close(fd)
+        open(tmp, "w", encoding="utf-8").write(txt)
+        b = resvg_py.svg_to_bytes(svg_path=tmp, width=SIZE_, height=SIZE_)
+        _os.unlink(tmp)
+    im = _Image.open(_io.BytesIO(bytes(b))).convert("RGBA")
+    a = im.split()[3]
+    box = a.getbbox()
+    if not box:
+        return (0, 0, SIZE_, SIZE_)
+    return tuple(float(v) for v in box)
 
 
-def _hue(rgb):
-    r, g, b = [x / 255.0 for x in rgb]
-    mx, mn = max(r, g, b), min(r, g, b)
-    d = mx - mn
-    if d == 0:
-        return None                      # رمادي/محايد
-    if mx == r:
-        h = ((g - b) / d) % 6
-    elif mx == g:
-        h = (b - r) / d + 2
-    else:
-        h = (r - g) / d + 4
-    return h * 60
-
-
-def class_for_fill(hexcol):
-    """fill ملوّن → كلاس f1..f6. المحايد/الغامق بيروح f1 (كريمي)."""
-    rgb = _rgb(hexcol)
-    if rgb is None:
-        return "f1"
-    h = _hue(rgb)
-    if h is None or max(rgb) < 90:       # رمادي أو غامق جدًا
-        return "f1"
-    best, bd = "f1", 1e9
-    for cls, hx in PALETTE:
-        ph = _hue(_rgb(hx))
-        if ph is None:
-            continue
-        d = min(abs(h - ph), 360 - abs(h - ph))
-        if d < bd:
-            best, bd = cls, d
-    return best
-
+SIZE_ = 512
 
 ANCHORS = {
     "center": lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2),
