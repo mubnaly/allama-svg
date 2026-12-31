@@ -123,3 +123,24 @@ GET  /api/library?q=     بحث + الأعداد
 `raster_to_line_svg(..., work=3, tol=0.5)` — التتبع على `work×` الدقة ثم قسمة
 الإحداثيات. `work=1` بيدي وش بلا عين وإيد كتلة؛ `work=3` بيرجّع العين والإبهام.
 `tol` مش هو الرافعة: من ٠.٣ لـ١.٦ على `work=1` نفس الـ٣٤ مسار بالظبط.
+
+## ستايل المكتبة (chalk)
+
+`app/chalkstyle.py` — نفس ستايل `assets-library/tools/chalk.py` بالحرف:
+`<style>` بكلاسات `s1..s6` (stroke) و`f1..f6` (fill) على متغيرات
+`--chalk`/`--accent*`، و`<defs><filter id="chalk">` بـ`feTurbulence`
+(fractalNoise · baseFrequency 0.9 · 3 octaves · seed 4) + `feDisplacementMap`
+(scale 2.4 · R/G). كل مسار: `class="s1"` و`fill="none"`. مفيش لون hex في المخرج.
+
+الفلتر الوحيد المسموح في العقد: `filter id="chalk"` بعنصرين دول بالظبط.
+أي id تاني أو primitive تاني → رفض.
+
+> `resvg` مش بيفكّ `var(--x,#hex)` — المعاينة السريعة لازم تفك المتغيرات الأول.
+> المتصفح بيفكها عادي.
+
+## التركيب
+
+`app/compose.py` + `POST /api/compose` — خطة أجزاء (id · x · y · scale · z ·
+anchor · mirror) → SVG واحد. التحويل في بايثون، مفيش `<g transform>`.
+`anchor`: center · bottom-center · top-center · left-center · right-center.
+`real_size` لسه مش منفّذ — محتاج مقاس حقيقي لكل جزء.

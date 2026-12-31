@@ -6,8 +6,10 @@
 import re
 import xml.etree.ElementTree as ET
 
-FORBIDDEN = ("text", "image", "filter", "linearGradient", "radialGradient",
+FORBIDDEN = ("text", "image", "linearGradient", "radialGradient",
              "pattern", "transform", "use", "foreignObject")
+# استثناء واحد مسمّى: فلتر chalk بتاع المكتبة (feTurbulence + feDisplacementMap بس)
+CHALK_OK = {"feTurbulence", "feDisplacementMap"}
 SHAPES = ("path", "circle", "ellipse", "rect", "line", "polyline", "polygon")
 
 # حدود العقد — نوعين line: أيقونة صغيرة ورسمة كاملة
@@ -53,9 +55,19 @@ def check(svg_text, kind="line-illustration"):
     tags = [_tag(e) for e in root.iter()]
     shapes = [e for e in root.iter() if _tag(e) in SHAPES]
 
-    # ٢) مفيش عناصر ممنوعة
+    # ٢) مفيش عناصر ممنوعة — مع استثناء فلتر chalk بس
     bad = [t for t in FORBIDDEN if t in tags]
-    add("مفيش عناصر ممنوعة", not bad, ",".join(bad) or "نضيف", "0")
+    filters = [e for e in root.iter() if _tag(e) == "filter"]
+    for fe in filters:
+        kids = {_tag(k) for k in fe.iter() if k is not fe}
+        if fe.get("id") != "chalk" or not kids <= CHALK_OK:
+            bad.append("filter:" + str(fe.get("id")))
+    for e in root.iter():
+        f = e.get("filter")
+        if f and f != "url(#chalk)":
+            bad.append("filter-attr:" + f)
+    add("مفيش عناصر ممنوعة (فلتر chalk مسموح)", not bad,
+        ",".join(bad) or ("نضيف + chalk" if filters else "نضيف"), "0")
 
     # ٣) سقف المسارات
     cap = CAPS.get(kind, CAPS["line-illustration"])["paths"]
@@ -73,7 +85,10 @@ def check(svg_text, kind="line-illustration"):
         for e in shapes:
             if e.get("fill") not in ("none", None) and e.get("fill") != "":
                 bad2.append("fill=" + str(e.get("fill")))
-            if not (e.get("stroke") or _tag(e) == "line"):
+            # الحدّ يجي من stroke مباشرة أو من كلاس المكتبة s1..s6
+            klass = (e.get("class") or "").split()
+            has_cls = any(c in ("s1", "s2", "s3", "s4", "s5", "s6") for c in klass)
+            if not (e.get("stroke") or has_cls or _tag(e) == "line"):
                 bad2.append("بلا stroke")
         add("الحدّ والتعبئة", not bad2, ",".join(bad2[:3]) or "stroke + fill=none",
             "stroke لكل شكل وfill=none")

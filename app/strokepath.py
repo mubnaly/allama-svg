@@ -118,15 +118,22 @@ def plen(pts):
     return float(np.hypot(np.diff(pts[:, 0]), np.diff(pts[:, 1])).sum())
 
 
-def to_svg(lines, width, ink="#1F2937", size=512):
+def to_svg(lines, width, ink=None, size=512, chalk=True, cls="s1"):
+    """مسارات → مستند بستايل المكتبة: class="s1" + fill="none" + فلتر chalk.
+
+    مفيش لون ثابت في المسار: اللون من متغيرات المكتبة (--chalk).
+    """
+    import chalkstyle
     d = []
     for pts in lines:
         s = "M%.1f %.1f" % (pts[0][0], pts[0][1])
         s += "".join(" L%.1f %.1f" % (x, y) for x, y in pts[1:])
-        d.append('<path d="%s" fill="none" stroke="%s" stroke-width="%s" '
-                 'stroke-linecap="round" stroke-linejoin="round"/>' % (s, ink, width))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" '
-            'height="%d">\n' % (size, size, size, size) + "\n".join(d) + "\n</svg>\n")
+        style = ' stroke="%s"' % ink if ink else ''
+        klass = ' class="%s"' % cls if cls else ''
+        d.append('<path d="%s" fill="none"%s%s stroke-width="%s" '
+                 'stroke-linecap="round" stroke-linejoin="round"/>'
+                 % (s, klass, style, width))
+    return chalkstyle.document(d, size=size, chalk=chalk)
 
 
 def raster(svg_path):
@@ -177,7 +184,7 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
                        stroke=None, role="character", kind="line-illustration",
                        work=3, cap_len=9000, cap_paths=None,
                        min_cover=0.98, min_iou=0.35, max_spur=0.45,
-                       tol=0.5, min_obj=8, return_png=False):
+                       tol=0.5, min_obj=8, chalk=True, cls="s1", return_png=False):
     """صورة (bytes أو مسار) → SVG خطي بعقد `line`، أو رفض برقم.
 
     image : bytes | str (مسار ملف)
@@ -243,7 +250,7 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
         return bg
 
     def _score(w):
-        sv = to_svg(lines, w, ink=ink, size=size)
+        sv = to_svg(lines, w, ink=ink or "#1F2937", size=size, chalk=False, cls=None)
         rr = np.asarray(_render(sv, S).convert("L")) < 200
         dd = ndi.binary_dilation(rr, np.ones((3, 3)))
         cv = float(np.logical_and(dd, sk).sum()) / max(1, sk.sum())
@@ -276,7 +283,8 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
         out["rejected"] = "too_many_paths"; return out
     if total > cap_len:
         out["rejected"] = "too_long"; return out
-    out.update(ok=True, svg=to_svg(lines, stroke, ink=ink, size=size),
+    out.update(ok=True, svg=to_svg(lines, stroke, ink=None, size=size,
+                                   chalk=chalk, cls=cls),
                paths=len(lines))
     if return_png:
         buf = _io.BytesIO(); _render(out["svg"]).save(buf, "PNG")

@@ -11,6 +11,7 @@ GET  /jobs/<id>.svg        الملف
 GET  /jobs/<id>.png        المعاينة
 GET  /api/library?q=       بحث في مكتبة الأصول (assets.allama.online) + الأعداد
 POST /api/generate         JSON {"desc": "..."}  → رسمة من الوصف (بدون موديل) + الستة نقاط
+POST /api/compose        JSON {"parts":[{id,x,y,scale,z,anchor,mirror}]} → SVG واحد
 POST /api/gate             JSON {"svg": "...", "kind": "line|traced"} → الستة نقاط بس
 GET  /api/generated        اللي اتولّد واتحفظ
 GET  /generated/<id>.svg   ملف رسمة متولّدة
@@ -20,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arabic_name import arabic_for
 import gate as gate_mod
 import vs_schema
+import compose as compose_mod
 import describe as describe_mod
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -293,8 +295,35 @@ class H(BaseHTTPRequestHandler):
         return self._json(200, {"received": len(recs), "kept": len(kept),
                                 "rejected": len(recs) - len(kept), "results": results})
 
+    def _do_compose(self):
+        d = self._read_json() or {}
+        if not (d.get("parts") or []):
+            return self._json(400, {"error": "no_parts"})
+        ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
+        if not allowed(ip):
+            return self._json(429, {"error": "rate_limited", "per_hour": MAX_PER_HOUR})
+        r = compose_mod.compose(d, DATA)
+        if not r.get("ok"):
+            return self._json(200, {"ok": False, "error": r.get("error")})
+        g = gate_mod.check(r["svg"], "line-illustration")
+        res = {"ok": bool(g["ok"]), "parts": r["parts"], "missing": r["missing"],
+               "paths": r["paths"], "gate": g}
+        if not g["ok"]:
+            res["error"] = "الرسمة رسبت في الستة نقاط"
+            return self._json(200, res)
+        gid = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+        os.makedirs(GEN, exist_ok=True)
+        with open(os.path.join(GEN, gid + ".svg"), "w", encoding="utf-8") as f:
+            f.write(r["svg"])
+        res["generated_id"] = gid
+        res["svg_url"] = "/generated/%s.svg" % gid
+        res["svg"] = r["svg"]
+        return self._json(200, res)
+
     def do_POST(self):
         u = urlparse(self.path)
+        if u.path == "/api/compose":
+            return self._do_compose()
         if u.path == "/api/vs-import":
             return self._do_vs_import()
         if u.path == "/api/gate":
