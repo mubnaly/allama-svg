@@ -16,116 +16,43 @@
   "min_feature": 12,
   "wobble": 1.4
  },
- "count": 100,
+ "count": 137,
  "by_kind": {
   "line": 100,
-  "traced": 0
+  "line-icon": 8,
+  "traced": 29
  },
  "by_group": {
+  "traced": 29,
   "رياضيات": 31,
-  "عام": 26,
+  "عام": 34,
   "علوم": 43
  },
  "assets": [
   {
-   "id": "laboratory-flask",
-   "name_ar": "دورق مخبري",
-   "name_en": "laboratory flask",
-   "group": "علوم",
+   "id": "angle",
+   "name_ar": "زاوية",
+   "name_en": "angle",
+   "group": "رياضيات",
    "tags_ar": [
-    "دورق",
-    "مخبر",
-    "كيمياء"
+    "زاوية",
+    "هندسة",
+    "قياس"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 9099,
-   "paths": 8,
+   "bytes": 3317,
+   "paths": 3,
    "colors": 1,
    "bbox": [
-    151.1,
-    94.6,
-    361.2,
-    475.6
+    120.0,
+    170.0,
+    400.0,
+    381.4
    ],
    "issues": [],
    "level": "icon",
-   "concept": "laboratory-flask"
-  },
-  {
-   "id": "test-tube",
-   "name_ar": "أنبوبة اختبار",
-   "name_en": "test tube",
-   "group": "علوم",
-   "tags_ar": [
-    "أنبوبة",
-    "مخبر",
-    "كيمياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5835,
-   "paths": 6,
-   "colors": 1,
-   "bbox": [
-    204.0,
-    95.5,
-    308.0,
-    370.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "test-tube"
-  },
-  {
-   "id": "beaker",
-   "name_ar": "كأس مخبري",
-   "name_en": "beaker",
-   "group": "علوم",
-   "tags_ar": [
-    "كأس",
-    "مخبر",
-    "كيمياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2412,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    138.0,
-    98.0,
-    342.7,
-    401.1
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "beaker"
-  },
-  {
-   "id": "bunsen-burner",
-   "name_ar": "موقد بنزن",
-   "name_en": "bunsen burner",
-   "group": "علوم",
-   "tags_ar": [
-    "موقد",
-    "لهب",
-    "مخبر"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5944,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    150.0,
-    96.0,
-    362.0,
-    401.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "bunsen-burner"
+   "concept": "angle"
   },
   {
    "id": "atom",
@@ -153,329 +80,54 @@
    "concept": "atom"
   },
   {
-   "id": "water-molecule",
-   "name_ar": "جزئ ماء",
-   "name_en": "water molecule",
-   "group": "علوم",
+   "id": "axes",
+   "name_ar": "محاور إحداثيات",
+   "name_en": "coordinate axes",
+   "group": "رياضيات",
    "tags_ar": [
-    "جزئ",
-    "ماء",
-    "كيمياء"
+    "محاور",
+    "إحداثيات",
+    "رسم"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 6094,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    125.4,
-    144.3,
-    387.4,
-    367.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "water-molecule"
-  },
-  {
-   "id": "dna",
-   "name_ar": "الحمض النووي",
-   "name_en": "DNA helix",
-   "group": "علوم",
-   "tags_ar": [
-    "DNA",
-    "وراثة",
-    "أحياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 7910,
-   "paths": 8,
-   "colors": 1,
-   "bbox": [
-    150.0,
-    179.9,
-    362.0,
-    332.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "dna"
-  },
-  {
-   "id": "cell",
-   "name_ar": "خلية",
-   "name_en": "cell",
-   "group": "علوم",
-   "tags_ar": [
-    "خلية",
-    "أحياء",
-    "نواة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 9153,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    105.9,
-    107.7,
-    406.2,
-    407.6
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "cell"
-  },
-  {
-   "id": "microscope",
-   "name_ar": "ميكروسكوب",
-   "name_en": "microscope",
-   "group": "علوم",
-   "tags_ar": [
-    "ميكروسكوب",
-    "مخبر",
-    "أحياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 7266,
-   "paths": 9,
-   "colors": 1,
-   "bbox": [
-    140.0,
-    149.5,
-    400.0,
-    405.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "microscope"
-  },
-  {
-   "id": "magnet",
-   "name_ar": "مغناطيس",
-   "name_en": "magnet",
-   "group": "علوم",
-   "tags_ar": [
-    "مغناطيس",
-    "مجال",
-    "فيزياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4838,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    148.3,
-    155.9,
-    363.8,
-    436.1
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "magnet"
-  },
-  {
-   "id": "battery",
-   "name_ar": "بطارية",
-   "name_en": "battery",
-   "group": "علوم",
-   "tags_ar": [
-    "بطارية",
-    "كهرباء",
-    "دائرة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2930,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    148.9,
-    140.0,
-    353.4,
-    333.2
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "battery"
-  },
-  {
-   "id": "prism",
-   "name_ar": "منشور",
-   "name_en": "prism",
-   "group": "علوم",
-   "tags_ar": [
-    "منشور",
-    "ضوء",
-    "انكسار"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2894,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    70.0,
-    192.0,
-    450.0,
-    385.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "prism"
-  },
-  {
-   "id": "wave",
-   "name_ar": "موجة",
-   "name_en": "wave",
-   "group": "علوم",
-   "tags_ar": [
-    "موجة",
-    "تردد",
-    "فيزياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 6367,
+   "bytes": 4997,
    "paths": 6,
    "colors": 1,
    "bbox": [
-    80.0,
-    187.7,
-    432.0,
-    364.0
+    88.2,
+    110.0,
+    420.0,
+    407.8
    ],
    "issues": [],
    "level": "icon",
-   "concept": "wave"
+   "concept": "axes"
   },
   {
-   "id": "leaf-photosynthesis",
-   "name_ar": "ورقة ونبات",
-   "name_en": "leaf",
-   "group": "علوم",
+   "id": "backpack",
+   "name_ar": "شنطة مدرسة",
+   "name_en": "backpack",
+   "group": "عام",
    "tags_ar": [
-    "ورقة",
-    "نبات",
-    "بناء ضوئي"
+    "شنطة",
+    "مدرسة",
+    "طالب"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 5060,
+   "bytes": 6830,
    "paths": 7,
    "colors": 1,
    "bbox": [
-    140.0,
+    176.0,
     144.0,
-    402.0,
-    386.0
+    336.0,
+    385.4
    ],
    "issues": [],
    "level": "icon",
-   "concept": "leaf-photosynthesis"
-  },
-  {
-   "id": "plant-root",
-   "name_ar": "نبات وجذور",
-   "name_en": "plant and roots",
-   "group": "علوم",
-   "tags_ar": [
-    "نبات",
-    "جذر",
-    "تربة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 8644,
-   "paths": 9,
-   "colors": 1,
-   "bbox": [
-    80.0,
-    118.0,
-    432.0,
-    392.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "plant-root"
-  },
-  {
-   "id": "water-cycle",
-   "name_ar": "دورة الماء",
-   "name_en": "water cycle",
-   "group": "علوم",
-   "tags_ar": [
-    "ماء",
-    "سحاب",
-    "مطر"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5873,
-   "paths": 9,
-   "colors": 1,
-   "bbox": [
-    80.0,
-    66.0,
-    432.0,
-    373.5
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "water-cycle"
-  },
-  {
-   "id": "solar-system",
-   "name_ar": "مجموعة شمسية",
-   "name_en": "solar system",
-   "group": "علوم",
-   "tags_ar": [
-    "شمس",
-    "كوكب",
-    "فلك"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 7938,
-   "paths": 11,
-   "colors": 1,
-   "bbox": [
-    66.1,
-    154.1,
-    448.0,
-    357.9
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "solar-system"
-  },
-  {
-   "id": "heart",
-   "name_ar": "قلب",
-   "name_en": "heart",
-   "group": "علوم",
-   "tags_ar": [
-    "قلب",
-    "دورة دموية",
-    "أحياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5169,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    146.0,
-    122.0,
-    366.0,
-    396.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "heart"
+   "concept": "backpack"
   },
   {
    "id": "bacteria",
@@ -503,129 +155,29 @@
    "concept": "bacteria"
   },
   {
-   "id": "thermometer",
-   "name_ar": "ترمومتر",
-   "name_en": "thermometer",
+   "id": "balance-scale",
+   "name_ar": "ميزان ذو كفتين",
+   "name_en": "balance scale",
    "group": "علوم",
    "tags_ar": [
-    "حرارة",
-    "قياس",
-    "مخبر"
+    "ميزان",
+    "كتلة",
+    "قياس"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 5248,
-   "paths": 10,
+   "bytes": 5580,
+   "paths": 7,
    "colors": 1,
    "bbox": [
-    213.9,
-    119.1,
-    302.0,
-    398.8
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "thermometer"
-  },
-  {
-   "id": "right-triangle",
-   "name_ar": "مثلث قائم",
-   "name_en": "right triangle",
-   "group": "رياضيات",
-   "tags_ar": [
-    "مثلث",
-    "هندسة",
-    "زاوية"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2328,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    139.6,
-    164.0,
-    367.6,
-    385.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "right-triangle"
-  },
-  {
-   "id": "circle-radius",
-   "name_ar": "دائرة ونصف قطر",
-   "name_en": "circle and radius",
-   "group": "رياضيات",
-   "tags_ar": [
-    "دائرة",
-    "نصف قطر",
-    "هندسة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4466,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    106.2,
-    106.1,
-    407.1,
-    405.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "circle-radius"
-  },
-  {
-   "id": "axes",
-   "name_ar": "محاور إحداثيات",
-   "name_en": "coordinate axes",
-   "group": "رياضيات",
-   "tags_ar": [
-    "محاور",
-    "إحداثيات",
-    "رسم"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4997,
-   "paths": 6,
-   "colors": 1,
-   "bbox": [
-    88.2,
+    106.0,
     110.0,
-    420.0,
-    407.8
+    406.3,
+    381.6
    ],
    "issues": [],
    "level": "icon",
-   "concept": "axes"
-  },
-  {
-   "id": "parabola",
-   "name_ar": "قطع مكافئ",
-   "name_en": "parabola",
-   "group": "رياضيات",
-   "tags_ar": [
-    "قطع مكافئ",
-    "دالة",
-    "رسم"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4631,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    88.2,
-    100.0,
-    420.0,
-    387.8
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "parabola"
+   "concept": "balance-scale"
   },
   {
    "id": "bar-chart",
@@ -653,779 +205,79 @@
    "concept": "bar-chart"
   },
   {
-   "id": "pie-chart",
-   "name_ar": "قطاع دائري",
-   "name_en": "pie chart",
-   "group": "رياضيات",
+   "id": "battery",
+   "name_ar": "بطارية",
+   "name_en": "battery",
+   "group": "علوم",
    "tags_ar": [
-    "إحصاء",
-    "نسبة",
+    "بطارية",
+    "كهرباء",
     "دائرة"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 6156,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    105.5,
-    104.7,
-    406.6,
-    407.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "pie-chart"
-  },
-  {
-   "id": "number-line",
-   "name_ar": "خط الأعداد",
-   "name_en": "number line",
-   "group": "رياضيات",
-   "tags_ar": [
-    "أعداد",
-    "خط",
-    "حساب"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3281,
-   "paths": 8,
-   "colors": 1,
-   "bbox": [
-    80.0,
-    236.0,
-    433.4,
-    276.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "number-line"
-  },
-  {
-   "id": "cube",
-   "name_ar": "مكعب",
-   "name_en": "cube",
-   "group": "رياضيات",
-   "tags_ar": [
-    "مكعب",
-    "مجسم",
-    "حجم"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3247,
-   "paths": 6,
-   "colors": 1,
-   "bbox": [
-    150.0,
-    142.7,
-    363.2,
-    357.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "cube"
-  },
-  {
-   "id": "cylinder",
-   "name_ar": "أسطوانة",
-   "name_en": "cylinder",
-   "group": "رياضيات",
-   "tags_ar": [
-    "أسطوانة",
-    "مجسم",
-    "حجم"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4798,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    144.5,
-    107.5,
-    367.3,
-    466.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "cylinder"
-  },
-  {
-   "id": "sphere",
-   "name_ar": "كرة",
-   "name_en": "sphere",
-   "group": "رياضيات",
-   "tags_ar": [
-    "كرة",
-    "مجسم",
-    "هندسة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 7498,
-   "paths": 3,
-   "colors": 1,
-   "bbox": [
-    107.6,
-    108.0,
-    404.8,
-    404.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "sphere"
-  },
-  {
-   "id": "book",
-   "name_ar": "كتاب مفتوح",
-   "name_en": "open book",
-   "group": "عام",
-   "tags_ar": [
-    "كتاب",
-    "قراءة",
-    "درس"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 7095,
+   "bytes": 2930,
    "paths": 7,
    "colors": 1,
    "bbox": [
-    110.0,
-    130.0,
-    402.0,
-    360.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "book"
-  },
-  {
-   "id": "pencil",
-   "name_ar": "قلم رصاص",
-   "name_en": "pencil",
-   "group": "عام",
-   "tags_ar": [
-    "قلم",
-    "كتابة",
-    "مذاكرة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2164,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    180.0,
-    129.6,
-    386.5,
-    396.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "pencil"
-  },
-  {
-   "id": "graduation-cap",
-   "name_ar": "طاقية تخرج",
-   "name_en": "graduation cap",
-   "group": "عام",
-   "tags_ar": [
-    "تخرج",
-    "تعليم",
-    "جامعة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2239,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    92.0,
+    148.9,
     140.0,
-    430.0,
-    373.2
+    353.4,
+    333.2
    ],
    "issues": [],
    "level": "icon",
-   "concept": "graduation-cap"
+   "concept": "battery"
   },
   {
-   "id": "clock",
-   "name_ar": "ساعة",
-   "name_en": "clock",
-   "group": "عام",
-   "tags_ar": [
-    "ساعة",
-    "وقت",
-    "امتحان"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5245,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    105.7,
-    106.4,
-    407.2,
-    406.9
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "clock"
-  },
-  {
-   "id": "globe",
-   "name_ar": "كرة أرضية",
-   "name_en": "globe",
-   "group": "عام",
-   "tags_ar": [
-    "كرة أرضية",
-    "جغرافيا",
-    "خريطة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 8239,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    106.0,
-    104.7,
-    407.0,
-    407.1
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "globe"
-  },
-  {
-   "id": "magnifier",
-   "name_ar": "عدسة مكبرة",
-   "name_en": "magnifier",
-   "group": "عام",
-   "tags_ar": [
-    "عدسة",
-    "بحث",
-    "تكبير"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3088,
-   "paths": 3,
-   "colors": 1,
-   "bbox": [
-    107.2,
-    97.7,
-    412.0,
-    402.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "magnifier"
-  },
-  {
-   "id": "target",
-   "name_ar": "هدف",
-   "name_en": "target",
-   "group": "عام",
-   "tags_ar": [
-    "هدف",
-    "تركيز",
-    "إصابة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 7118,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    106.2,
-    106.9,
-    406.1,
-    405.5
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "target"
-  },
-  {
-   "id": "gear",
-   "name_ar": "ترس",
-   "name_en": "gear",
-   "group": "عام",
-   "tags_ar": [
-    "ترس",
-    "آلة",
-    "هندسة ميكانيكية"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3607,
-   "paths": 2,
-   "colors": 1,
-   "bbox": [
-    122.3,
-    121.4,
-    390.1,
-    390.2
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "gear"
-  },
-  {
-   "id": "lightbulb",
-   "name_ar": "لمبة فكرة",
-   "name_en": "light bulb",
-   "group": "عام",
-   "tags_ar": [
-    "فكرة",
-    "لمبة",
-    "إبداع"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3867,
-   "paths": 9,
-   "colors": 1,
-   "bbox": [
-    112.0,
-    72.0,
-    400.0,
-    371.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "lightbulb"
-  },
-  {
-   "id": "petri-dish",
-   "name_ar": "طبق بتري",
-   "name_en": "petri dish",
+   "id": "beaker",
+   "name_ar": "كأس مخبري",
+   "name_en": "beaker",
    "group": "علوم",
    "tags_ar": [
-    "بتري",
-    "مزرعة",
-    "أحياء"
+    "كأس",
+    "مخبر",
+    "كيمياء"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 6579,
-   "paths": 8,
+   "bytes": 2412,
+   "paths": 5,
    "colors": 1,
    "bbox": [
-    104.9,
-    187.3,
-    407.3,
-    450.7
+    138.0,
+    98.0,
+    342.7,
+    401.1
    ],
    "issues": [],
    "level": "icon",
-   "concept": "petri-dish"
+   "concept": "beaker"
   },
   {
-   "id": "pipette",
-   "name_ar": "ماصة",
-   "name_en": "pipette",
-   "group": "علوم",
+   "id": "bell",
+   "name_ar": "جرس",
+   "name_en": "bell",
+   "group": "عام",
    "tags_ar": [
-    "ماصة",
-    "سائل",
-    "مخبر"
+    "جرس",
+    "تنبيه",
+    "مدرسة"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 3705,
+   "bytes": 4615,
    "paths": 6,
    "colors": 1,
    "bbox": [
-    226.0,
-    95.3,
-    287.3,
-    411.7
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "pipette"
-  },
-  {
-   "id": "graduated-cylinder",
-   "name_ar": "مخبار مدرج",
-   "name_en": "graduated cylinder",
-   "group": "علوم",
-   "tags_ar": [
-    "مخبار",
-    "قياس",
-    "حجم"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4384,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    176.0,
-    104.0,
-    317.3,
-    410.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "graduated-cylinder"
-  },
-  {
-   "id": "funnel",
-   "name_ar": "قمع",
-   "name_en": "funnel",
-   "group": "علوم",
-   "tags_ar": [
-    "قمع",
-    "ترشيح",
-    "مخبر"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3396,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    120.0,
-    128.7,
-    392.7,
-    380.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "funnel"
-  },
-  {
-   "id": "balance-scale",
-   "name_ar": "ميزان ذو كفتين",
-   "name_en": "balance scale",
-   "group": "علوم",
-   "tags_ar": [
-    "ميزان",
-    "كتلة",
-    "قياس"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5580,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    106.0,
+    144.8,
     110.0,
-    406.3,
-    381.6
+    367.0,
+    352.5
    ],
    "issues": [],
    "level": "icon",
-   "concept": "balance-scale"
-  },
-  {
-   "id": "spring",
-   "name_ar": "زنبرك",
-   "name_en": "spring",
-   "group": "علوم",
-   "tags_ar": [
-    "زنبرك",
-    "قوة",
-    "فيزياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4686,
-   "paths": 3,
-   "colors": 1,
-   "bbox": [
-    206.0,
-    102.7,
-    306.0,
-    389.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "spring"
-  },
-  {
-   "id": "pulley",
-   "name_ar": "بكرة",
-   "name_en": "pulley",
-   "group": "علوم",
-   "tags_ar": [
-    "بكرة",
-    "آلة",
-    "قوة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4488,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    182.5,
-    62.6,
-    357.0,
-    357.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "pulley"
-  },
-  {
-   "id": "lever",
-   "name_ar": "عتلة",
-   "name_en": "lever",
-   "group": "علوم",
-   "tags_ar": [
-    "عتلة",
-    "رافعة",
-    "فيزياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 1636,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    96.0,
-    234.0,
-    416.0,
-    388.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "lever"
-  },
-  {
-   "id": "inclined-plane",
-   "name_ar": "سطح مائل",
-   "name_en": "inclined plane",
-   "group": "علوم",
-   "tags_ar": [
-    "سطح مائل",
-    "قوة",
-    "فيزياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3070,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    110.0,
-    180.0,
-    401.4,
-    381.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "inclined-plane"
-  },
-  {
-   "id": "pendulum",
-   "name_ar": "بندول",
-   "name_en": "pendulum",
-   "group": "علوم",
-   "tags_ar": [
-    "بندول",
-    "حركة",
-    "فيزياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4724,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    120.0,
-    118.4,
-    392.0,
-    383.8
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "pendulum"
-  },
-  {
-   "id": "circuit",
-   "name_ar": "دائرة كهربية",
-   "name_en": "electric circuit",
-   "group": "علوم",
-   "tags_ar": [
-    "دائرة",
-    "كهرباء",
-    "لمبة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4097,
-   "paths": 6,
-   "colors": 1,
-   "bbox": [
-    140.0,
-    159.9,
-    373.1,
-    373.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "circuit"
-  },
-  {
-   "id": "resistor",
-   "name_ar": "مقاومة",
-   "name_en": "resistor",
-   "group": "علوم",
-   "tags_ar": [
-    "مقاومة",
-    "كهرباء",
-    "رمز"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2031,
-   "paths": 3,
-   "colors": 1,
-   "bbox": [
-    96.0,
-    214.6,
-    416.0,
-    297.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "resistor"
-  },
-  {
-   "id": "magnetic-compass",
-   "name_ar": "بوصلة",
-   "name_en": "magnetic compass",
-   "group": "علوم",
-   "tags_ar": [
-    "بوصلة",
-    "مغناطيس",
-    "اتجاه"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5488,
-   "paths": 8,
-   "colors": 1,
-   "bbox": [
-    106.0,
-    105.8,
-    406.0,
-    406.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "magnetic-compass"
-  },
-  {
-   "id": "convex-lens",
-   "name_ar": "عدسة محدبة",
-   "name_en": "convex lens",
-   "group": "علوم",
-   "tags_ar": [
-    "عدسة",
-    "ضوء",
-    "انكسار"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3886,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    60.0,
-    110.0,
-    452.0,
-    402.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "convex-lens"
-  },
-  {
-   "id": "eye",
-   "name_ar": "عين",
-   "name_en": "eye",
-   "group": "علوم",
-   "tags_ar": [
-    "عين",
-    "إبصار",
-    "أحياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5978,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    96.0,
-    192.6,
-    416.0,
-    318.8
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "eye"
-  },
-  {
-   "id": "brain",
-   "name_ar": "مخ",
-   "name_en": "brain",
-   "group": "علوم",
-   "tags_ar": [
-    "مخ",
-    "أعصاب",
-    "أحياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5724,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    117.2,
-    135.4,
-    394.6,
-    386.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "brain"
-  },
-  {
-   "id": "lungs",
-   "name_ar": "رئة",
-   "name_en": "lungs",
-   "group": "علوم",
-   "tags_ar": [
-    "رئة",
-    "تنفس",
-    "أحياء"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5243,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    120.8,
-    110.0,
-    390.9,
-    411.6
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "lungs"
+   "concept": "bell"
   },
   {
    "id": "bone",
@@ -1453,229 +305,79 @@
    "concept": "bone"
   },
   {
-   "id": "virus",
-   "name_ar": "فيروس",
-   "name_en": "virus",
-   "group": "علوم",
+   "id": "book",
+   "name_ar": "كتاب مفتوح",
+   "name_en": "open book",
+   "group": "عام",
    "tags_ar": [
-    "فيروس",
-    "عدوى",
-    "أحياء"
+    "كتاب",
+    "قراءة",
+    "درس"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 4978,
-   "paths": 10,
-   "colors": 1,
-   "bbox": [
-    107.5,
-    107.5,
-    404.5,
-    404.5
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "virus"
-  },
-  {
-   "id": "flower",
-   "name_ar": "زهرة",
-   "name_en": "flower",
-   "group": "علوم",
-   "tags_ar": [
-    "زهرة",
-    "نبات",
-    "تكاثر"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 14978,
-   "paths": 9,
-   "colors": 1,
-   "bbox": [
-    165.4,
-    155.6,
-    346.0,
-    430.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "flower"
-  },
-  {
-   "id": "tree",
-   "name_ar": "شجرة",
-   "name_en": "tree",
-   "group": "علوم",
-   "tags_ar": [
-    "شجرة",
-    "نبات",
-    "بيئة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4133,
-   "paths": 5,
-   "colors": 1,
-   "bbox": [
-    149.9,
-    113.5,
-    363.1,
-    470.8
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "tree"
-  },
-  {
-   "id": "cloud-rain",
-   "name_ar": "سحابة ومطر",
-   "name_en": "cloud and rain",
-   "group": "علوم",
-   "tags_ar": [
-    "سحابة",
-    "مطر",
-    "طقس"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5134,
+   "bytes": 7095,
    "paths": 7,
    "colors": 1,
    "bbox": [
     110.0,
-    110.0,
+    130.0,
     402.0,
-    401.6
+    360.0
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cloud-rain"
+   "concept": "book"
   },
   {
-   "id": "moon-phases",
-   "name_ar": "أطوار القمر",
-   "name_en": "moon phases",
+   "id": "brain",
+   "name_ar": "مخ",
+   "name_en": "brain",
    "group": "علوم",
    "tags_ar": [
-    "قمر",
-    "فلك",
-    "أطوار"
+    "مخ",
+    "أعصاب",
+    "أحياء"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 7087,
+   "bytes": 5724,
    "paths": 5,
    "colors": 1,
    "bbox": [
-    60.4,
-    159.8,
-    476.3,
-    320.8
+    117.2,
+    135.4,
+    394.6,
+    386.0
    ],
    "issues": [],
    "level": "icon",
-   "concept": "moon-phases"
+   "concept": "brain"
   },
   {
-   "id": "angle",
-   "name_ar": "زاوية",
-   "name_en": "angle",
-   "group": "رياضيات",
+   "id": "bunsen-burner",
+   "name_ar": "موقد بنزن",
+   "name_en": "bunsen burner",
+   "group": "علوم",
    "tags_ar": [
-    "زاوية",
-    "هندسة",
-    "قياس"
+    "موقد",
+    "لهب",
+    "مخبر"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 3317,
-   "paths": 3,
+   "bytes": 5944,
+   "paths": 7,
    "colors": 1,
    "bbox": [
-    120.0,
-    170.0,
-    400.0,
-    381.4
+    150.0,
+    96.0,
+    362.0,
+    401.4
    ],
    "issues": [],
    "level": "icon",
-   "concept": "angle"
-  },
-  {
-   "id": "protractor",
-   "name_ar": "منقلة",
-   "name_en": "protractor",
-   "group": "رياضيات",
-   "tags_ar": [
-    "منقلة",
-    "زاوية",
-    "أداة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4559,
-   "paths": 9,
-   "colors": 1,
-   "bbox": [
-    86.0,
-    170.0,
-    426.0,
-    341.5
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "protractor"
-  },
-  {
-   "id": "ruler",
-   "name_ar": "مسطرة",
-   "name_en": "ruler",
-   "group": "رياضيات",
-   "tags_ar": [
-    "مسطرة",
-    "قياس",
-    "أداة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3498,
-   "paths": 8,
-   "colors": 1,
-   "bbox": [
-    90.0,
-    208.6,
-    423.1,
-    301.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "ruler"
-  },
-  {
-   "id": "drawing-compass",
-   "name_ar": "فرجار",
-   "name_en": "drawing compass",
-   "group": "رياضيات",
-   "tags_ar": [
-    "فرجار",
-    "دائرة",
-    "أداة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5493,
-   "paths": 6,
-   "colors": 1,
-   "bbox": [
-    176.0,
-    90.1,
-    336.0,
-    400.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "drawing-compass"
+   "concept": "bunsen-burner"
   },
   {
    "id": "calculator",
@@ -1703,404 +405,54 @@
    "concept": "calculator"
   },
   {
-   "id": "fraction",
-   "name_ar": "كسر",
-   "name_en": "fraction",
-   "group": "رياضيات",
+   "id": "cell",
+   "name_ar": "خلية",
+   "name_en": "cell",
+   "group": "علوم",
    "tags_ar": [
-    "كسر",
-    "نسبة",
-    "حساب"
+    "خلية",
+    "أحياء",
+    "نواة"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 5114,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    110.0,
-    188.6,
-    403.3,
-    323.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "fraction"
-  },
-  {
-   "id": "venn",
-   "name_ar": "مجموعتان",
-   "name_en": "venn diagram",
-   "group": "رياضيات",
-   "tags_ar": [
-    "مجموعة",
-    "تقاطع",
-    "منطق"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3725,
-   "paths": 3,
-   "colors": 1,
-   "bbox": [
-    80.9,
-    139.3,
-    432.2,
-    372.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "venn"
-  },
-  {
-   "id": "matrix",
-   "name_ar": "مصفوفة",
-   "name_en": "matrix",
-   "group": "رياضيات",
-   "tags_ar": [
-    "مصفوفة",
-    "جبر",
-    "صفوف"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3778,
-   "paths": 12,
-   "colors": 1,
-   "bbox": [
-    118.6,
-    128.5,
-    393.6,
-    383.5
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "matrix"
-  },
-  {
-   "id": "sigma",
-   "name_ar": "سيجما",
-   "name_en": "sigma",
-   "group": "رياضيات",
-   "tags_ar": [
-    "سيجما",
-    "مجموع",
-    "رمز"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 1124,
-   "paths": 1,
-   "colors": 1,
-   "bbox": [
-    190.4,
-    138.9,
-    330.0,
-    373.1
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "sigma"
-  },
-  {
-   "id": "square",
-   "name_ar": "مربع",
-   "name_en": "square",
-   "group": "رياضيات",
-   "tags_ar": [
-    "مربع",
-    "هندسة",
-    "شكل"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2739,
-   "paths": 2,
-   "colors": 1,
-   "bbox": [
-    140.0,
-    138.6,
-    373.4,
-    373.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "square"
-  },
-  {
-   "id": "parallelogram",
-   "name_ar": "متوازي أضلاع",
-   "name_en": "parallelogram",
-   "group": "رياضيات",
-   "tags_ar": [
-    "متوازي",
-    "هندسة",
-    "شكل"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2202,
-   "paths": 2,
-   "colors": 1,
-   "bbox": [
-    120.0,
-    158.8,
-    392.1,
-    373.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "parallelogram"
-  },
-  {
-   "id": "trapezoid",
-   "name_ar": "شبه منحرف",
-   "name_en": "trapezoid",
-   "group": "رياضيات",
-   "tags_ar": [
-    "شبه منحرف",
-    "هندسة",
-    "شكل"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2219,
-   "paths": 2,
-   "colors": 1,
-   "bbox": [
-    110.0,
-    158.7,
-    401.2,
-    373.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "trapezoid"
-  },
-  {
-   "id": "pentagon",
-   "name_ar": "خماسي",
-   "name_en": "pentagon",
-   "group": "رياضيات",
-   "tags_ar": [
-    "خماسي",
-    "مضلع",
-    "هندسة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2012,
-   "paths": 2,
-   "colors": 1,
-   "bbox": [
-    113.3,
-    106.0,
-    397.5,
-    378.8
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "pentagon"
-  },
-  {
-   "id": "hexagon",
-   "name_ar": "سداسي",
-   "name_en": "hexagon",
-   "group": "رياضيات",
-   "tags_ar": [
-    "سداسي",
-    "مضلع",
-    "هندسة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2064,
-   "paths": 2,
-   "colors": 1,
-   "bbox": [
-    106.8,
-    124.8,
-    406.0,
-    387.2
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "hexagon"
-  },
-  {
-   "id": "cone",
-   "name_ar": "مخروط",
-   "name_en": "cone",
-   "group": "رياضيات",
-   "tags_ar": [
-    "مخروط",
-    "مجسم",
-    "حجم"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3908,
-   "paths": 3,
-   "colors": 1,
-   "bbox": [
-    150.2,
-    110.0,
-    362.4,
-    374.7
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "cone"
-  },
-  {
-   "id": "pyramid",
-   "name_ar": "هرم",
-   "name_en": "pyramid",
-   "group": "رياضيات",
-   "tags_ar": [
-    "هرم",
-    "مجسم",
-    "حجم"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3000,
-   "paths": 3,
-   "colors": 1,
-   "bbox": [
-    119.3,
-    100.0,
-    392.0,
-    372.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "pyramid"
-  },
-  {
-   "id": "sine-wave",
-   "name_ar": "دالة جيب",
-   "name_en": "sine wave",
-   "group": "رياضيات",
-   "tags_ar": [
-    "جيب",
-    "دالة",
-    "موجة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 6439,
+   "bytes": 9153,
    "paths": 5,
    "colors": 1,
    "bbox": [
-    88.2,
-    99.4,
-    430.0,
-    390.3
+    105.9,
+    107.7,
+    406.2,
+    407.6
    ],
    "issues": [],
    "level": "icon",
-   "concept": "sine-wave"
+   "concept": "cell"
   },
   {
-   "id": "scatter",
-   "name_ar": "نقاط مبعثرة",
-   "name_en": "scatter plot",
-   "group": "رياضيات",
+   "id": "certificate",
+   "name_ar": "شهادة",
+   "name_en": "certificate",
+   "group": "عام",
    "tags_ar": [
-    "إحصاء",
-    "نقاط",
-    "بيانات"
+    "شهادة",
+    "إنجاز",
+    "تعليم"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 3531,
-   "paths": 10,
+   "bytes": 5726,
+   "paths": 6,
    "colors": 1,
    "bbox": [
-    88.2,
-    110.0,
-    421.3,
-    407.8
+    100.0,
+    128.6,
+    413.0,
+    396.0
    ],
    "issues": [],
    "level": "icon",
-   "concept": "scatter"
-  },
-  {
-   "id": "coordinate-point",
-   "name_ar": "نقطة إحداثية",
-   "name_en": "coordinate point",
-   "group": "رياضيات",
-   "tags_ar": [
-    "إحداثيات",
-    "نقطة",
-    "محاور"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5061,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    88.2,
-    110.0,
-    420.0,
-    407.8
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "coordinate-point"
-  },
-  {
-   "id": "triangle-area",
-   "name_ar": "مساحة مثلث",
-   "name_en": "triangle area",
-   "group": "رياضيات",
-   "tags_ar": [
-    "مثلث",
-    "مساحة",
-    "ارتفاع"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2290,
-   "paths": 3,
-   "colors": 1,
-   "bbox": [
-    120.0,
-    150.0,
-    399.1,
-    373.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "triangle-area"
-  },
-  {
-   "id": "histogram",
-   "name_ar": "مدرج تكراري",
-   "name_en": "histogram",
-   "group": "رياضيات",
-   "tags_ar": [
-    "إحصاء",
-    "تكرار",
-    "أعمدة"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5985,
-   "paths": 7,
-   "colors": 1,
-   "bbox": [
-    108.6,
-    140.0,
-    420.0,
-    401.3
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "histogram"
+   "concept": "certificate"
   },
   {
    "id": "chalkboard",
@@ -2130,29 +482,304 @@
    "concept": "chalkboard"
   },
   {
-   "id": "backpack",
-   "name_ar": "شنطة مدرسة",
-   "name_en": "backpack",
+   "id": "checkmark",
+   "name_ar": "علامة صح",
+   "name_en": "check mark",
    "group": "عام",
    "tags_ar": [
-    "شنطة",
-    "مدرسة",
-    "طالب"
+    "صح",
+    "إجابة",
+    "تأكيد"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 6830,
-   "paths": 7,
+   "bytes": 890,
+   "paths": 1,
    "colors": 1,
    "bbox": [
-    176.0,
-    144.0,
-    336.0,
-    385.4
+    120.0,
+    156.0,
+    392.0,
+    356.9
    ],
    "issues": [],
    "level": "icon",
-   "concept": "backpack"
+   "concept": "checkmark"
+  },
+  {
+   "id": "circle-radius",
+   "name_ar": "دائرة ونصف قطر",
+   "name_en": "circle and radius",
+   "group": "رياضيات",
+   "tags_ar": [
+    "دائرة",
+    "نصف قطر",
+    "هندسة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4466,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    106.2,
+    106.1,
+    407.1,
+    405.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "circle-radius"
+  },
+  {
+   "id": "circuit",
+   "name_ar": "دائرة كهربية",
+   "name_en": "electric circuit",
+   "group": "علوم",
+   "tags_ar": [
+    "دائرة",
+    "كهرباء",
+    "لمبة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4097,
+   "paths": 6,
+   "colors": 1,
+   "bbox": [
+    140.0,
+    159.9,
+    373.1,
+    373.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "circuit"
+  },
+  {
+   "id": "clock",
+   "name_ar": "ساعة",
+   "name_en": "clock",
+   "group": "عام",
+   "tags_ar": [
+    "ساعة",
+    "وقت",
+    "امتحان"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5245,
+   "paths": 7,
+   "colors": 1,
+   "bbox": [
+    105.7,
+    106.4,
+    407.2,
+    406.9
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "clock"
+  },
+  {
+   "id": "cloud-rain",
+   "name_ar": "سحابة ومطر",
+   "name_en": "cloud and rain",
+   "group": "علوم",
+   "tags_ar": [
+    "سحابة",
+    "مطر",
+    "طقس"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5134,
+   "paths": 7,
+   "colors": 1,
+   "bbox": [
+    110.0,
+    110.0,
+    402.0,
+    401.6
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "cloud-rain"
+  },
+  {
+   "id": "cone",
+   "name_ar": "مخروط",
+   "name_en": "cone",
+   "group": "رياضيات",
+   "tags_ar": [
+    "مخروط",
+    "مجسم",
+    "حجم"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3908,
+   "paths": 3,
+   "colors": 1,
+   "bbox": [
+    150.2,
+    110.0,
+    362.4,
+    374.7
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "cone"
+  },
+  {
+   "id": "convex-lens",
+   "name_ar": "عدسة محدبة",
+   "name_en": "convex lens",
+   "group": "علوم",
+   "tags_ar": [
+    "عدسة",
+    "ضوء",
+    "انكسار"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3886,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    60.0,
+    110.0,
+    452.0,
+    402.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "convex-lens"
+  },
+  {
+   "id": "coordinate-point",
+   "name_ar": "نقطة إحداثية",
+   "name_en": "coordinate point",
+   "group": "رياضيات",
+   "tags_ar": [
+    "إحداثيات",
+    "نقطة",
+    "محاور"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5061,
+   "paths": 7,
+   "colors": 1,
+   "bbox": [
+    88.2,
+    110.0,
+    420.0,
+    407.8
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "coordinate-point"
+  },
+  {
+   "id": "cross-mark",
+   "name_ar": "علامة خطأ",
+   "name_en": "cross mark",
+   "group": "عام",
+   "tags_ar": [
+    "خطأ",
+    "رفض",
+    "تصحيح"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2872,
+   "paths": 2,
+   "colors": 1,
+   "bbox": [
+    150.0,
+    150.0,
+    362.0,
+    362.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "cross-mark"
+  },
+  {
+   "id": "cube",
+   "name_ar": "مكعب",
+   "name_en": "cube",
+   "group": "رياضيات",
+   "tags_ar": [
+    "مكعب",
+    "مجسم",
+    "حجم"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3247,
+   "paths": 6,
+   "colors": 1,
+   "bbox": [
+    150.0,
+    142.7,
+    363.2,
+    357.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "cube"
+  },
+  {
+   "id": "cycle-arrows",
+   "name_ar": "أسهم دائرية",
+   "name_en": "cycle arrows",
+   "group": "عام",
+   "tags_ar": [
+    "دورة",
+    "تكرار",
+    "عملية"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3190,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    101.5,
+    133.7,
+    409.6,
+    377.7
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "cycle-arrows"
+  },
+  {
+   "id": "cylinder",
+   "name_ar": "أسطوانة",
+   "name_en": "cylinder",
+   "group": "رياضيات",
+   "tags_ar": [
+    "أسطوانة",
+    "مجسم",
+    "حجم"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4798,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    144.5,
+    107.5,
+    367.3,
+    466.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "cylinder"
   },
   {
    "id": "desk",
@@ -2205,129 +832,54 @@
    "concept": "desk-lamp"
   },
   {
-   "id": "bell",
-   "name_ar": "جرس",
-   "name_en": "bell",
-   "group": "عام",
+   "id": "dna",
+   "name_ar": "الحمض النووي",
+   "name_en": "DNA helix",
+   "group": "علوم",
    "tags_ar": [
-    "جرس",
-    "تنبيه",
-    "مدرسة"
+    "DNA",
+    "وراثة",
+    "أحياء"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 4615,
-   "paths": 6,
+   "bytes": 7910,
+   "paths": 8,
    "colors": 1,
    "bbox": [
-    144.8,
-    110.0,
-    367.0,
-    352.5
+    150.0,
+    179.9,
+    362.0,
+    332.3
    ],
    "issues": [],
    "level": "icon",
-   "concept": "bell"
+   "concept": "dna"
   },
   {
-   "id": "trophy",
-   "name_ar": "كأس",
-   "name_en": "trophy",
-   "group": "عام",
+   "id": "drawing-compass",
+   "name_ar": "فرجار",
+   "name_en": "drawing compass",
+   "group": "رياضيات",
    "tags_ar": [
-    "كأس",
-    "فوز",
-    "تحفيز"
+    "فرجار",
+    "دائرة",
+    "أداة"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 4225,
+   "bytes": 5493,
    "paths": 6,
    "colors": 1,
    "bbox": [
     176.0,
-    119.1,
-    336.3,
-    397.4
+    90.1,
+    336.0,
+    400.0
    ],
    "issues": [],
    "level": "icon",
-   "concept": "trophy"
-  },
-  {
-   "id": "medal",
-   "name_ar": "ميدالية",
-   "name_en": "medal",
-   "group": "عام",
-   "tags_ar": [
-    "ميدالية",
-    "تفوق",
-    "تحفيز"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 4228,
-   "paths": 4,
-   "colors": 1,
-   "bbox": [
-    159.6,
-    128.8,
-    352.9,
-    396.5
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "medal"
-  },
-  {
-   "id": "certificate",
-   "name_ar": "شهادة",
-   "name_en": "certificate",
-   "group": "عام",
-   "tags_ar": [
-    "شهادة",
-    "إنجاز",
-    "تعليم"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 5726,
-   "paths": 6,
-   "colors": 1,
-   "bbox": [
-    100.0,
-    128.6,
-    413.0,
-    396.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "certificate"
-  },
-  {
-   "id": "folder",
-   "name_ar": "ملف",
-   "name_en": "folder",
-   "group": "عام",
-   "tags_ar": [
-    "ملف",
-    "تنظيم",
-    "مستندات"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 2860,
-   "paths": 2,
-   "colors": 1,
-   "bbox": [
-    100.0,
-    158.8,
-    413.2,
-    381.4
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "folder"
+   "concept": "drawing-compass"
   },
   {
    "id": "envelope",
@@ -2355,104 +907,304 @@
    "concept": "envelope"
   },
   {
-   "id": "speech-bubble",
-   "name_ar": "فقاعة كلام",
-   "name_en": "speech bubble",
-   "group": "عام",
+   "id": "eye",
+   "name_ar": "عين",
+   "name_en": "eye",
+   "group": "علوم",
    "tags_ar": [
-    "كلام",
-    "حوار",
-    "سؤال"
+    "عين",
+    "إبصار",
+    "أحياء"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 5133,
-   "paths": 5,
+   "bytes": 5978,
+   "paths": 4,
    "colors": 1,
    "bbox": [
-    104.5,
-    124.8,
-    406.5,
-    399.7
+    96.0,
+    192.6,
+    416.0,
+    318.8
    ],
    "issues": [],
    "level": "icon",
-   "concept": "speech-bubble"
+   "concept": "eye"
   },
   {
-   "id": "checkmark",
-   "name_ar": "علامة صح",
-   "name_en": "check mark",
-   "group": "عام",
+   "id": "flower",
+   "name_ar": "زهرة",
+   "name_en": "flower",
+   "group": "علوم",
    "tags_ar": [
-    "صح",
-    "إجابة",
-    "تأكيد"
+    "زهرة",
+    "نبات",
+    "تكاثر"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 890,
-   "paths": 1,
+   "bytes": 14978,
+   "paths": 9,
    "colors": 1,
    "bbox": [
-    120.0,
-    156.0,
-    392.0,
-    356.9
+    165.4,
+    155.6,
+    346.0,
+    430.0
    ],
    "issues": [],
    "level": "icon",
-   "concept": "checkmark"
+   "concept": "flower"
   },
   {
-   "id": "cross-mark",
-   "name_ar": "علامة خطأ",
-   "name_en": "cross mark",
+   "id": "folder",
+   "name_ar": "ملف",
+   "name_en": "folder",
    "group": "عام",
    "tags_ar": [
-    "خطأ",
-    "رفض",
-    "تصحيح"
+    "ملف",
+    "تنظيم",
+    "مستندات"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 2872,
+   "bytes": 2860,
    "paths": 2,
    "colors": 1,
    "bbox": [
-    150.0,
-    150.0,
-    362.0,
-    362.0
+    100.0,
+    158.8,
+    413.2,
+    381.4
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cross-mark"
+   "concept": "folder"
   },
   {
-   "id": "star",
-   "name_ar": "نجمة",
-   "name_en": "star",
-   "group": "عام",
+   "id": "fraction",
+   "name_ar": "كسر",
+   "name_en": "fraction",
+   "group": "رياضيات",
    "tags_ar": [
-    "نجمة",
-    "تميز",
-    "تقييم"
+    "كسر",
+    "نسبة",
+    "حساب"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 1607,
-   "paths": 1,
+   "bytes": 5114,
+   "paths": 7,
    "colors": 1,
    "bbox": [
-    114.6,
-    106.0,
-    398.2,
-    377.1
+    110.0,
+    188.6,
+    403.3,
+    323.3
    ],
    "issues": [],
    "level": "icon",
-   "concept": "star"
+   "concept": "fraction"
+  },
+  {
+   "id": "funnel",
+   "name_ar": "قمع",
+   "name_en": "funnel",
+   "group": "علوم",
+   "tags_ar": [
+    "قمع",
+    "ترشيح",
+    "مخبر"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3396,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    120.0,
+    128.7,
+    392.7,
+    380.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "funnel"
+  },
+  {
+   "id": "gear",
+   "name_ar": "ترس",
+   "name_en": "gear",
+   "group": "عام",
+   "tags_ar": [
+    "ترس",
+    "آلة",
+    "هندسة ميكانيكية"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3607,
+   "paths": 2,
+   "colors": 1,
+   "bbox": [
+    122.3,
+    121.4,
+    390.1,
+    390.2
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "gear"
+  },
+  {
+   "id": "globe",
+   "name_ar": "كرة أرضية",
+   "name_en": "globe",
+   "group": "عام",
+   "tags_ar": [
+    "كرة أرضية",
+    "جغرافيا",
+    "خريطة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 8239,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    106.0,
+    104.7,
+    407.0,
+    407.1
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "globe"
+  },
+  {
+   "id": "graduated-cylinder",
+   "name_ar": "مخبار مدرج",
+   "name_en": "graduated cylinder",
+   "group": "علوم",
+   "tags_ar": [
+    "مخبار",
+    "قياس",
+    "حجم"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4384,
+   "paths": 7,
+   "colors": 1,
+   "bbox": [
+    176.0,
+    104.0,
+    317.3,
+    410.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "graduated-cylinder"
+  },
+  {
+   "id": "graduation-cap",
+   "name_ar": "طاقية تخرج",
+   "name_en": "graduation cap",
+   "group": "عام",
+   "tags_ar": [
+    "تخرج",
+    "تعليم",
+    "جامعة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2239,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    92.0,
+    140.0,
+    430.0,
+    373.2
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "graduation-cap"
+  },
+  {
+   "id": "heart",
+   "name_ar": "قلب",
+   "name_en": "heart",
+   "group": "علوم",
+   "tags_ar": [
+    "قلب",
+    "دورة دموية",
+    "أحياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5169,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    146.0,
+    122.0,
+    366.0,
+    396.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "heart"
+  },
+  {
+   "id": "hexagon",
+   "name_ar": "سداسي",
+   "name_en": "hexagon",
+   "group": "رياضيات",
+   "tags_ar": [
+    "سداسي",
+    "مضلع",
+    "هندسة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2064,
+   "paths": 2,
+   "colors": 1,
+   "bbox": [
+    106.8,
+    124.8,
+    406.0,
+    387.2
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "hexagon"
+  },
+  {
+   "id": "histogram",
+   "name_ar": "مدرج تكراري",
+   "name_en": "histogram",
+   "group": "رياضيات",
+   "tags_ar": [
+    "إحصاء",
+    "تكرار",
+    "أعمدة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5985,
+   "paths": 7,
+   "colors": 1,
+   "bbox": [
+    108.6,
+    140.0,
+    420.0,
+    401.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "histogram"
   },
   {
    "id": "hourglass",
@@ -2480,54 +1232,643 @@
    "concept": "hourglass"
   },
   {
-   "id": "sun",
-   "name_ar": "شمس",
-   "name_en": "sun",
-   "group": "عام",
+   "id": "inclined-plane",
+   "name_ar": "سطح مائل",
+   "name_en": "inclined plane",
+   "group": "علوم",
    "tags_ar": [
-    "شمس",
-    "طاقة",
-    "نهار"
+    "سطح مائل",
+    "قوة",
+    "فيزياء"
    ],
    "kind": "line",
    "animation": "draw",
-   "bytes": 4026,
-   "paths": 9,
-   "colors": 1,
-   "bbox": [
-    100.0,
-    100.0,
-    412.0,
-    412.0
-   ],
-   "issues": [],
-   "level": "icon",
-   "concept": "sun"
-  },
-  {
-   "id": "cycle-arrows",
-   "name_ar": "أسهم دائرية",
-   "name_en": "cycle arrows",
-   "group": "عام",
-   "tags_ar": [
-    "دورة",
-    "تكرار",
-    "عملية"
-   ],
-   "kind": "line",
-   "animation": "draw",
-   "bytes": 3190,
+   "bytes": 3070,
    "paths": 4,
    "colors": 1,
    "bbox": [
-    101.5,
-    133.7,
-    409.6,
-    377.7
+    110.0,
+    180.0,
+    401.4,
+    381.4
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cycle-arrows"
+   "concept": "inclined-plane"
+  },
+  {
+   "id": "laboratory-flask",
+   "name_ar": "دورق مخبري",
+   "name_en": "laboratory flask",
+   "group": "علوم",
+   "tags_ar": [
+    "دورق",
+    "مخبر",
+    "كيمياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 9099,
+   "paths": 8,
+   "colors": 1,
+   "bbox": [
+    151.1,
+    94.6,
+    361.2,
+    475.6
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "laboratory-flask"
+  },
+  {
+   "id": "leaf-photosynthesis",
+   "name_ar": "ورقة ونبات",
+   "name_en": "leaf",
+   "group": "علوم",
+   "tags_ar": [
+    "ورقة",
+    "نبات",
+    "بناء ضوئي"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5060,
+   "paths": 7,
+   "colors": 1,
+   "bbox": [
+    140.0,
+    144.0,
+    402.0,
+    386.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "leaf-photosynthesis"
+  },
+  {
+   "id": "lever",
+   "name_ar": "عتلة",
+   "name_en": "lever",
+   "group": "علوم",
+   "tags_ar": [
+    "عتلة",
+    "رافعة",
+    "فيزياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 1636,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    96.0,
+    234.0,
+    416.0,
+    388.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "lever"
+  },
+  {
+   "id": "lightbulb",
+   "name_ar": "لمبة فكرة",
+   "name_en": "light bulb",
+   "group": "عام",
+   "tags_ar": [
+    "فكرة",
+    "لمبة",
+    "إبداع"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3867,
+   "paths": 9,
+   "colors": 1,
+   "bbox": [
+    112.0,
+    72.0,
+    400.0,
+    371.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "lightbulb"
+  },
+  {
+   "id": "lungs",
+   "name_ar": "رئة",
+   "name_en": "lungs",
+   "group": "علوم",
+   "tags_ar": [
+    "رئة",
+    "تنفس",
+    "أحياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5243,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    120.8,
+    110.0,
+    390.9,
+    411.6
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "lungs"
+  },
+  {
+   "id": "magnet",
+   "name_ar": "مغناطيس",
+   "name_en": "magnet",
+   "group": "علوم",
+   "tags_ar": [
+    "مغناطيس",
+    "مجال",
+    "فيزياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4838,
+   "paths": 7,
+   "colors": 1,
+   "bbox": [
+    148.3,
+    155.9,
+    363.8,
+    436.1
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "magnet"
+  },
+  {
+   "id": "magnetic-compass",
+   "name_ar": "بوصلة",
+   "name_en": "magnetic compass",
+   "group": "علوم",
+   "tags_ar": [
+    "بوصلة",
+    "مغناطيس",
+    "اتجاه"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5488,
+   "paths": 8,
+   "colors": 1,
+   "bbox": [
+    106.0,
+    105.8,
+    406.0,
+    406.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "magnetic-compass"
+  },
+  {
+   "id": "magnifier",
+   "name_ar": "عدسة مكبرة",
+   "name_en": "magnifier",
+   "group": "عام",
+   "tags_ar": [
+    "عدسة",
+    "بحث",
+    "تكبير"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3088,
+   "paths": 3,
+   "colors": 1,
+   "bbox": [
+    107.2,
+    97.7,
+    412.0,
+    402.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "magnifier"
+  },
+  {
+   "id": "matrix",
+   "name_ar": "مصفوفة",
+   "name_en": "matrix",
+   "group": "رياضيات",
+   "tags_ar": [
+    "مصفوفة",
+    "جبر",
+    "صفوف"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3778,
+   "paths": 12,
+   "colors": 1,
+   "bbox": [
+    118.6,
+    128.5,
+    393.6,
+    383.5
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "matrix"
+  },
+  {
+   "id": "medal",
+   "name_ar": "ميدالية",
+   "name_en": "medal",
+   "group": "عام",
+   "tags_ar": [
+    "ميدالية",
+    "تفوق",
+    "تحفيز"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4228,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    159.6,
+    128.8,
+    352.9,
+    396.5
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "medal"
+  },
+  {
+   "id": "microscope",
+   "name_ar": "ميكروسكوب",
+   "name_en": "microscope",
+   "group": "علوم",
+   "tags_ar": [
+    "ميكروسكوب",
+    "مخبر",
+    "أحياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 7266,
+   "paths": 9,
+   "colors": 1,
+   "bbox": [
+    140.0,
+    149.5,
+    400.0,
+    405.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "microscope"
+  },
+  {
+   "id": "moon-phases",
+   "name_ar": "أطوار القمر",
+   "name_en": "moon phases",
+   "group": "علوم",
+   "tags_ar": [
+    "قمر",
+    "فلك",
+    "أطوار"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 7087,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    60.4,
+    159.8,
+    476.3,
+    320.8
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "moon-phases"
+  },
+  {
+   "id": "mug",
+   "name_ar": "كوباية",
+   "name_en": "mug",
+   "group": "عام",
+   "tags_ar": [
+    "كوباية",
+    "كوب",
+    "فنجان",
+    "مج",
+    "mug",
+    "cup"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 1194,
+   "paths": 2,
+   "colors": 1,
+   "bbox": [
+    211.0,
+    370.0,
+    320.0,
+    473.0
+   ],
+   "anchor_point": [
+    256.0,
+    473.0
+   ],
+   "real_size_cm": 9,
+   "level": "icon",
+   "concept": "mug"
+  },
+  {
+   "id": "number-line",
+   "name_ar": "خط الأعداد",
+   "name_en": "number line",
+   "group": "رياضيات",
+   "tags_ar": [
+    "أعداد",
+    "خط",
+    "حساب"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3281,
+   "paths": 8,
+   "colors": 1,
+   "bbox": [
+    80.0,
+    236.0,
+    433.4,
+    276.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "number-line"
+  },
+  {
+   "id": "parabola",
+   "name_ar": "قطع مكافئ",
+   "name_en": "parabola",
+   "group": "رياضيات",
+   "tags_ar": [
+    "قطع مكافئ",
+    "دالة",
+    "رسم"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4631,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    88.2,
+    100.0,
+    420.0,
+    387.8
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "parabola"
+  },
+  {
+   "id": "parallelogram",
+   "name_ar": "متوازي أضلاع",
+   "name_en": "parallelogram",
+   "group": "رياضيات",
+   "tags_ar": [
+    "متوازي",
+    "هندسة",
+    "شكل"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2202,
+   "paths": 2,
+   "colors": 1,
+   "bbox": [
+    120.0,
+    158.8,
+    392.1,
+    373.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "parallelogram"
+  },
+  {
+   "id": "pencil",
+   "name_ar": "قلم رصاص",
+   "name_en": "pencil",
+   "group": "عام",
+   "tags_ar": [
+    "قلم",
+    "كتابة",
+    "مذاكرة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2164,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    129.6,
+    386.5,
+    396.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "pencil"
+  },
+  {
+   "id": "pendulum",
+   "name_ar": "بندول",
+   "name_en": "pendulum",
+   "group": "علوم",
+   "tags_ar": [
+    "بندول",
+    "حركة",
+    "فيزياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4724,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    120.0,
+    118.4,
+    392.0,
+    383.8
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "pendulum"
+  },
+  {
+   "id": "pentagon",
+   "name_ar": "خماسي",
+   "name_en": "pentagon",
+   "group": "رياضيات",
+   "tags_ar": [
+    "خماسي",
+    "مضلع",
+    "هندسة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2012,
+   "paths": 2,
+   "colors": 1,
+   "bbox": [
+    113.3,
+    106.0,
+    397.5,
+    378.8
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "pentagon"
+  },
+  {
+   "id": "person-holding",
+   "name_ar": "شخصية ماسكة كوباية",
+   "name_en": "person holding a mug",
+   "group": "عام",
+   "tags_ar": [
+    "ماسك",
+    "بيمسك",
+    "شايل",
+    "holding",
+    "holding a mug",
+    "شخصية",
+    "كوباية"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 2468,
+   "paths": 11,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    69.0,
+    365.0,
+    475.0
+   ],
+   "anchor_point": [
+    256.0,
+    475.0
+   ],
+   "real_size_cm": 170,
+   "level": "icon",
+   "concept": "person-holding"
+  },
+  {
+   "id": "person-on-phone",
+   "name_ar": "شخصية على التليفون",
+   "name_en": "person on the phone",
+   "group": "عام",
+   "tags_ar": [
+    "على التليفون",
+    "بيتكلم في التليفون",
+    "مكالمة",
+    "on the phone",
+    "phone call",
+    "شخصية",
+    "تليفون"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 2468,
+   "paths": 11,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    69.0,
+    334.0,
+    475.0
+   ],
+   "anchor_point": [
+    256.0,
+    475.0
+   ],
+   "real_size_cm": 170,
+   "level": "icon",
+   "concept": "person-on-phone"
+  },
+  {
+   "id": "person-pointing",
+   "name_ar": "شخصية بتشاور",
+   "name_en": "pointing person",
+   "group": "عام",
+   "tags_ar": [
+    "بيشاور",
+    "يشاور",
+    "بيشير",
+    "مؤشر",
+    "pointing",
+    "شخصية"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 2247,
+   "paths": 10,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    69.0,
+    446.0,
+    475.0
+   ],
+   "anchor_point": [
+    256.0,
+    475.0
+   ],
+   "real_size_cm": 170,
+   "level": "icon",
+   "concept": "person-pointing"
+  },
+  {
+   "id": "person-seated",
+   "name_ar": "شخصية قاعدة",
+   "name_en": "seated person",
+   "group": "عام",
+   "tags_ar": [
+    "قاعد",
+    "جالس",
+    "قاعدة",
+    "كرسي",
+    "seated",
+    "sitting",
+    "chair",
+    "شخصية"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 2261,
+   "paths": 11,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    122.0,
+    400.0,
+    472.0
+   ],
+   "anchor_point": [
+    240.0,
+    472.0
+   ],
+   "real_size_cm": 130,
+   "level": "icon",
+   "concept": "person-seated"
   },
   {
    "id": "person-standing",
@@ -2574,137 +1915,6 @@
    "concept": "person-standing"
   },
   {
-   "id": "person-seated",
-   "name_ar": "شخصية قاعدة",
-   "name_en": "seated person",
-   "group": "عام",
-   "tags_ar": [
-    "قاعد",
-    "جالس",
-    "قاعدة",
-    "كرسي",
-    "seated",
-    "sitting",
-    "chair",
-    "شخصية"
-   ],
-   "kind": "line-icon",
-   "animation": "draw",
-   "bytes": 2261,
-   "paths": 11,
-   "colors": 1,
-   "bbox": [
-    180.0,
-    122.0,
-    400.0,
-    472.0
-   ],
-   "anchor_point": [
-    240.0,
-    472.0
-   ],
-   "real_size_cm": 130,
-   "level": "icon",
-   "concept": "person-seated"
-  },
-  {
-   "id": "person-pointing",
-   "name_ar": "شخصية بتشاور",
-   "name_en": "pointing person",
-   "group": "عام",
-   "tags_ar": [
-    "بيشاور",
-    "يشاور",
-    "بيشير",
-    "مؤشر",
-    "pointing",
-    "شخصية"
-   ],
-   "kind": "line-icon",
-   "animation": "draw",
-   "bytes": 2247,
-   "paths": 10,
-   "colors": 1,
-   "bbox": [
-    180.0,
-    69.0,
-    446.0,
-    475.0
-   ],
-   "anchor_point": [
-    256.0,
-    475.0
-   ],
-   "real_size_cm": 170,
-   "level": "icon",
-   "concept": "person-pointing"
-  },
-  {
-   "id": "person-holding",
-   "name_ar": "شخصية ماسكة كوباية",
-   "name_en": "person holding a mug",
-   "group": "عام",
-   "tags_ar": [
-    "ماسك",
-    "بيمسك",
-    "شايل",
-    "holding",
-    "holding a mug",
-    "شخصية",
-    "كوباية"
-   ],
-   "kind": "line-icon",
-   "animation": "draw",
-   "bytes": 2468,
-   "paths": 11,
-   "colors": 1,
-   "bbox": [
-    180.0,
-    69.0,
-    365.0,
-    475.0
-   ],
-   "anchor_point": [
-    256.0,
-    475.0
-   ],
-   "real_size_cm": 170,
-   "level": "icon",
-   "concept": "person-holding"
-  },
-  {
-   "id": "mug",
-   "name_ar": "كوباية",
-   "name_en": "mug",
-   "group": "عام",
-   "tags_ar": [
-    "كوباية",
-    "كوب",
-    "فنجان",
-    "مج",
-    "mug",
-    "cup"
-   ],
-   "kind": "line-icon",
-   "animation": "draw",
-   "bytes": 1194,
-   "paths": 2,
-   "colors": 1,
-   "bbox": [
-    211.0,
-    370.0,
-    320.0,
-    473.0
-   ],
-   "anchor_point": [
-    256.0,
-    473.0
-   ],
-   "real_size_cm": 9,
-   "level": "icon",
-   "concept": "mug"
-  },
-  {
    "id": "person-thinking",
    "name_ar": "شخصية بتفكر",
    "name_en": "thinking person",
@@ -2738,37 +1948,29 @@
    "concept": "person-thinking"
   },
   {
-   "id": "person-on-phone",
-   "name_ar": "شخصية على التليفون",
-   "name_en": "person on the phone",
-   "group": "عام",
+   "id": "petri-dish",
+   "name_ar": "طبق بتري",
+   "name_en": "petri dish",
+   "group": "علوم",
    "tags_ar": [
-    "على التليفون",
-    "بيتكلم في التليفون",
-    "مكالمة",
-    "on the phone",
-    "phone call",
-    "شخصية",
-    "تليفون"
+    "بتري",
+    "مزرعة",
+    "أحياء"
    ],
-   "kind": "line-icon",
+   "kind": "line",
    "animation": "draw",
-   "bytes": 2468,
-   "paths": 11,
+   "bytes": 6579,
+   "paths": 8,
    "colors": 1,
    "bbox": [
-    180.0,
-    69.0,
-    334.0,
-    475.0
+    104.9,
+    187.3,
+    407.3,
+    450.7
    ],
-   "anchor_point": [
-    256.0,
-    475.0
-   ],
-   "real_size_cm": 170,
+   "issues": [],
    "level": "icon",
-   "concept": "person-on-phone"
+   "concept": "petri-dish"
   },
   {
    "id": "phone",
@@ -2801,6 +2003,2104 @@
    "real_size_cm": 15,
    "level": "icon",
    "concept": "phone"
+  },
+  {
+   "id": "pie-chart",
+   "name_ar": "قطاع دائري",
+   "name_en": "pie chart",
+   "group": "رياضيات",
+   "tags_ar": [
+    "إحصاء",
+    "نسبة",
+    "دائرة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 6156,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    105.5,
+    104.7,
+    406.6,
+    407.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "pie-chart"
+  },
+  {
+   "id": "pipette",
+   "name_ar": "ماصة",
+   "name_en": "pipette",
+   "group": "علوم",
+   "tags_ar": [
+    "ماصة",
+    "سائل",
+    "مخبر"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3705,
+   "paths": 6,
+   "colors": 1,
+   "bbox": [
+    226.0,
+    95.3,
+    287.3,
+    411.7
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "pipette"
+  },
+  {
+   "id": "plant-root",
+   "name_ar": "نبات وجذور",
+   "name_en": "plant and roots",
+   "group": "علوم",
+   "tags_ar": [
+    "نبات",
+    "جذر",
+    "تربة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 8644,
+   "paths": 9,
+   "colors": 1,
+   "bbox": [
+    80.0,
+    118.0,
+    432.0,
+    392.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "plant-root"
+  },
+  {
+   "id": "prism",
+   "name_ar": "منشور",
+   "name_en": "prism",
+   "group": "علوم",
+   "tags_ar": [
+    "منشور",
+    "ضوء",
+    "انكسار"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2894,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    70.0,
+    192.0,
+    450.0,
+    385.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "prism"
+  },
+  {
+   "id": "protractor",
+   "name_ar": "منقلة",
+   "name_en": "protractor",
+   "group": "رياضيات",
+   "tags_ar": [
+    "منقلة",
+    "زاوية",
+    "أداة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4559,
+   "paths": 9,
+   "colors": 1,
+   "bbox": [
+    86.0,
+    170.0,
+    426.0,
+    341.5
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "protractor"
+  },
+  {
+   "id": "pulley",
+   "name_ar": "بكرة",
+   "name_en": "pulley",
+   "group": "علوم",
+   "tags_ar": [
+    "بكرة",
+    "آلة",
+    "قوة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4488,
+   "paths": 7,
+   "colors": 1,
+   "bbox": [
+    182.5,
+    62.6,
+    357.0,
+    357.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "pulley"
+  },
+  {
+   "id": "pyramid",
+   "name_ar": "هرم",
+   "name_en": "pyramid",
+   "group": "رياضيات",
+   "tags_ar": [
+    "هرم",
+    "مجسم",
+    "حجم"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3000,
+   "paths": 3,
+   "colors": 1,
+   "bbox": [
+    119.3,
+    100.0,
+    392.0,
+    372.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "pyramid"
+  },
+  {
+   "id": "resistor",
+   "name_ar": "مقاومة",
+   "name_en": "resistor",
+   "group": "علوم",
+   "tags_ar": [
+    "مقاومة",
+    "كهرباء",
+    "رمز"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2031,
+   "paths": 3,
+   "colors": 1,
+   "bbox": [
+    96.0,
+    214.6,
+    416.0,
+    297.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "resistor"
+  },
+  {
+   "id": "right-triangle",
+   "name_ar": "مثلث قائم",
+   "name_en": "right triangle",
+   "group": "رياضيات",
+   "tags_ar": [
+    "مثلث",
+    "هندسة",
+    "زاوية"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2328,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    139.6,
+    164.0,
+    367.6,
+    385.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "right-triangle"
+  },
+  {
+   "id": "ruler",
+   "name_ar": "مسطرة",
+   "name_en": "ruler",
+   "group": "رياضيات",
+   "tags_ar": [
+    "مسطرة",
+    "قياس",
+    "أداة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3498,
+   "paths": 8,
+   "colors": 1,
+   "bbox": [
+    90.0,
+    208.6,
+    423.1,
+    301.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "ruler"
+  },
+  {
+   "id": "scatter",
+   "name_ar": "نقاط مبعثرة",
+   "name_en": "scatter plot",
+   "group": "رياضيات",
+   "tags_ar": [
+    "إحصاء",
+    "نقاط",
+    "بيانات"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3531,
+   "paths": 10,
+   "colors": 1,
+   "bbox": [
+    88.2,
+    110.0,
+    421.3,
+    407.8
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "scatter"
+  },
+  {
+   "id": "sigma",
+   "name_ar": "سيجما",
+   "name_en": "sigma",
+   "group": "رياضيات",
+   "tags_ar": [
+    "سيجما",
+    "مجموع",
+    "رمز"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 1124,
+   "paths": 1,
+   "colors": 1,
+   "bbox": [
+    190.4,
+    138.9,
+    330.0,
+    373.1
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "sigma"
+  },
+  {
+   "id": "sine-wave",
+   "name_ar": "دالة جيب",
+   "name_en": "sine wave",
+   "group": "رياضيات",
+   "tags_ar": [
+    "جيب",
+    "دالة",
+    "موجة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 6439,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    88.2,
+    99.4,
+    430.0,
+    390.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "sine-wave"
+  },
+  {
+   "id": "solar-system",
+   "name_ar": "مجموعة شمسية",
+   "name_en": "solar system",
+   "group": "علوم",
+   "tags_ar": [
+    "شمس",
+    "كوكب",
+    "فلك"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 7938,
+   "paths": 11,
+   "colors": 1,
+   "bbox": [
+    66.1,
+    154.1,
+    448.0,
+    357.9
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "solar-system"
+  },
+  {
+   "id": "speech-bubble",
+   "name_ar": "فقاعة كلام",
+   "name_en": "speech bubble",
+   "group": "عام",
+   "tags_ar": [
+    "كلام",
+    "حوار",
+    "سؤال"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5133,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    104.5,
+    124.8,
+    406.5,
+    399.7
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "speech-bubble"
+  },
+  {
+   "id": "sphere",
+   "name_ar": "كرة",
+   "name_en": "sphere",
+   "group": "رياضيات",
+   "tags_ar": [
+    "كرة",
+    "مجسم",
+    "هندسة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 7498,
+   "paths": 3,
+   "colors": 1,
+   "bbox": [
+    107.6,
+    108.0,
+    404.8,
+    404.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "sphere"
+  },
+  {
+   "id": "spring",
+   "name_ar": "زنبرك",
+   "name_en": "spring",
+   "group": "علوم",
+   "tags_ar": [
+    "زنبرك",
+    "قوة",
+    "فيزياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4686,
+   "paths": 3,
+   "colors": 1,
+   "bbox": [
+    206.0,
+    102.7,
+    306.0,
+    389.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "spring"
+  },
+  {
+   "id": "square",
+   "name_ar": "مربع",
+   "name_en": "square",
+   "group": "رياضيات",
+   "tags_ar": [
+    "مربع",
+    "هندسة",
+    "شكل"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2739,
+   "paths": 2,
+   "colors": 1,
+   "bbox": [
+    140.0,
+    138.6,
+    373.4,
+    373.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "square"
+  },
+  {
+   "id": "star",
+   "name_ar": "نجمة",
+   "name_en": "star",
+   "group": "عام",
+   "tags_ar": [
+    "نجمة",
+    "تميز",
+    "تقييم"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 1607,
+   "paths": 1,
+   "colors": 1,
+   "bbox": [
+    114.6,
+    106.0,
+    398.2,
+    377.1
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "star"
+  },
+  {
+   "id": "sun",
+   "name_ar": "شمس",
+   "name_en": "sun",
+   "group": "عام",
+   "tags_ar": [
+    "شمس",
+    "طاقة",
+    "نهار"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4026,
+   "paths": 9,
+   "colors": 1,
+   "bbox": [
+    100.0,
+    100.0,
+    412.0,
+    412.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "sun"
+  },
+  {
+   "id": "target",
+   "name_ar": "هدف",
+   "name_en": "target",
+   "group": "عام",
+   "tags_ar": [
+    "هدف",
+    "تركيز",
+    "إصابة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 7118,
+   "paths": 4,
+   "colors": 1,
+   "bbox": [
+    106.2,
+    106.9,
+    406.1,
+    405.5
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "target"
+  },
+  {
+   "id": "test-tube",
+   "name_ar": "أنبوبة اختبار",
+   "name_en": "test tube",
+   "group": "علوم",
+   "tags_ar": [
+    "أنبوبة",
+    "مخبر",
+    "كيمياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5835,
+   "paths": 6,
+   "colors": 1,
+   "bbox": [
+    204.0,
+    95.5,
+    308.0,
+    370.3
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "test-tube"
+  },
+  {
+   "id": "thermometer",
+   "name_ar": "ترمومتر",
+   "name_en": "thermometer",
+   "group": "علوم",
+   "tags_ar": [
+    "حرارة",
+    "قياس",
+    "مخبر"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5248,
+   "paths": 10,
+   "colors": 1,
+   "bbox": [
+    213.9,
+    119.1,
+    302.0,
+    398.8
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "thermometer"
+  },
+  {
+   "id": "trapezoid",
+   "name_ar": "شبه منحرف",
+   "name_en": "trapezoid",
+   "group": "رياضيات",
+   "tags_ar": [
+    "شبه منحرف",
+    "هندسة",
+    "شكل"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2219,
+   "paths": 2,
+   "colors": 1,
+   "bbox": [
+    110.0,
+    158.7,
+    401.2,
+    373.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "trapezoid"
+  },
+  {
+   "id": "trc_bacteria-2",
+   "concept": "bacteria-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "بكتيريا",
+   "name_en": "bacteria",
+   "group": "traced",
+   "tags_ar": [
+    "بكتيريا",
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "bacteria",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Bacillus_subtilis_light_micrograph.jpg",
+   "paths": 177,
+   "bytes": 472710,
+   "colors": 10,
+   "bbox": [
+    0.0,
+    0.0,
+    385.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_classroom",
+   "concept": "classroom",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "فصل دراسي",
+   "name_en": "classroom",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "فصل",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "classroom",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:20230709_English_classroom_in_school.jpg",
+   "paths": 154,
+   "bytes": 157814,
+   "colors": 25,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    288.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_classroom-2",
+   "concept": "classroom-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "فصل دراسي",
+   "name_en": "classroom",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "فصل",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "classroom",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:AI_Classroom_at_Universal_Ai_University.jpg",
+   "paths": 123,
+   "bytes": 156353,
+   "colors": 13,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    341.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_desert",
+   "concept": "desert",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "صحراء",
+   "name_en": "desert",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "desert",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:A_scenic_view_of_lands_on_the_desert.jpg",
+   "paths": 91,
+   "bytes": 205995,
+   "colors": 9,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    340.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_desert-2",
+   "concept": "desert-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "صحراء",
+   "name_en": "desert",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "desert",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:A_scenic_view_of_the_desert_with_mountains_in_the_background_on_the_desert.jpg",
+   "paths": 374,
+   "bytes": 1057012,
+   "colors": 11,
+   "bbox": [
+    0.0,
+    0.0,
+    341.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_flower-2",
+   "concept": "flower-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "زهرة",
+   "name_en": "flower",
+   "group": "traced",
+   "tags_ar": [
+    "زهرة",
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "flower",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blumen_zwischen_Pflastersteinen.jpg",
+   "paths": 307,
+   "bytes": 644406,
+   "colors": 20,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    384.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_gears",
+   "concept": "gears",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "تروس",
+   "name_en": "gears",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "gears",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2010-10-19_Gut_B%C3%B6ckel_R%C3%B6dinghausen_075.jpg",
+   "paths": 436,
+   "bytes": 793875,
+   "colors": 32,
+   "bbox": [
+    0.0,
+    0.0,
+    385.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_human-brain",
+   "concept": "human-brain",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "مخ بشري",
+   "name_en": "human brain",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "مخ",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "human",
+    "brain",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2013_seli-seli-seppele-yleiskuva_ore-e-refineries_c-none_q_xxx_e-1-a_z_img.JPG",
+   "paths": 142,
+   "bytes": 174298,
+   "colors": 26,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    384.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_laboratory-glassware",
+   "concept": "laboratory-glassware",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "أدوات معمل زجاجية",
+   "name_en": "laboratory glassware",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "laboratory",
+    "glassware",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Aerometer_mit_Thermometer.png",
+   "paths": 36,
+   "bytes": 54177,
+   "colors": 10,
+   "bbox": [
+    0.0,
+    0.0,
+    385.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_library-books-2",
+   "concept": "library-books-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "كتب مكتبة",
+   "name_en": "library books",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "كتب",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "library",
+    "books",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Columbia_Madison_Ave._library.png",
+   "paths": 409,
+   "bytes": 690074,
+   "colors": 12,
+   "bbox": [
+    0.0,
+    0.0,
+    350.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_magnet",
+   "concept": "magnet",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "مغناطيس",
+   "name_en": "magnet",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "مغناطيس",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "magnet",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Alnico_horseshoe_magnet_assortment_1956.jpg",
+   "paths": 203,
+   "bytes": 265279,
+   "colors": 13,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    398.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_magnifying-glass",
+   "concept": "magnifying-glass",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "عدسة مكبّرة",
+   "name_en": "magnifying glass",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "magnifying",
+    "glass",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:111-SC-7111_-_Maj_Gen_J_B_Aleshire_-_NARA_-_55175044_(cropped)_(cropped).jpg",
+   "paths": 77,
+   "bytes": 97597,
+   "colors": 9,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    364.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_magnifying-glass-2",
+   "concept": "magnifying-glass-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "عدسة مكبّرة",
+   "name_en": "magnifying glass",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "magnifying",
+    "glass",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Barack_Obama_through_a_magnifying_glass.jpg",
+   "paths": 262,
+   "bytes": 269998,
+   "colors": 32,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    341.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_microscope-2",
+   "concept": "microscope-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "ميكروسكوب",
+   "name_en": "microscope",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "ميكروسكوب",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "microscope",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:A_microscope.png",
+   "paths": 94,
+   "bytes": 122275,
+   "colors": 13,
+   "bbox": [
+    0.0,
+    0.0,
+    505.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_mountain-range-2",
+   "concept": "mountain-range-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "سلسلة جبال",
+   "name_en": "mountain range",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "mountain",
+    "range",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Aga_Khan_Peak.jpg",
+   "paths": 299,
+   "bytes": 599966,
+   "colors": 17,
+   "bbox": [
+    0.0,
+    0.0,
+    323.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_ocean-waves-2",
+   "concept": "ocean-waves-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "أمواج المحيط",
+   "name_en": "ocean waves",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محيط",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "ocean",
+    "waves",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Adam_Horton_2015_(Unsplash).jpg",
+   "paths": 163,
+   "bytes": 358318,
+   "colors": 10,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    341.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_pencil",
+   "concept": "pencil",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "قلم رصاص",
+   "name_en": "pencil",
+   "group": "traced",
+   "tags_ar": [
+    "رصاص",
+    "صورة",
+    "قلم",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "pencil",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Arabia_Steamboat_Museum_-_Kansas_City,_MO_-_DSC07319.JPG",
+   "paths": 267,
+   "bytes": 359847,
+   "colors": 20,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    384.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_pencil-2",
+   "concept": "pencil-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "قلم رصاص",
+   "name_en": "pencil",
+   "group": "traced",
+   "tags_ar": [
+    "رصاص",
+    "صورة",
+    "قلم",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "pencil",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:L%C3%A4nk-led_till_pennskaft_-_Livrustkammaren_-_51669.tif",
+   "paths": 65,
+   "bytes": 84035,
+   "colors": 9,
+   "bbox": [
+    0.0,
+    0.0,
+    373.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_river",
+   "concept": "river",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "نهر",
+   "name_en": "river",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "river",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:A_Journey_to_Lhasa_and_Central_Tibet_p219.jpg",
+   "paths": 174,
+   "bytes": 370442,
+   "colors": 11,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    437.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_river-2",
+   "concept": "river-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "نهر",
+   "name_en": "river",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "river",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:A_paddle_wheel_forming_wake_on_a_river.jpg",
+   "paths": 380,
+   "bytes": 544133,
+   "colors": 22,
+   "bbox": [
+    0.0,
+    0.0,
+    289.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_ruler-2",
+   "concept": "ruler-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "مسطرة",
+   "name_en": "ruler",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "مسطرة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "ruler",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Barre_campione.jpg",
+   "paths": 50,
+   "bytes": 46963,
+   "colors": 18,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    119.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_skeleton",
+   "concept": "skeleton",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "هيكل عظمي",
+   "name_en": "skeleton",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "عظمي",
+    "هيكل",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "skeleton",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:01973_Z%C5%82ota-Kultur,_Grabfunde.jpg",
+   "paths": 277,
+   "bytes": 743832,
+   "colors": 7,
+   "bbox": [
+    0.0,
+    0.0,
+    347.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_skeleton-2",
+   "concept": "skeleton-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "هيكل عظمي",
+   "name_en": "skeleton",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "عظمي",
+    "هيكل",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "skeleton",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:A_female_skeleton_grave,_Biskupin,_stan._15a.jpg",
+   "paths": 209,
+   "bytes": 410104,
+   "colors": 8,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    339.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_solar-panels",
+   "concept": "solar-panels",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "ألواح شمسية",
+   "name_en": "solar panels",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "solar",
+    "panels",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:3rd_Platoon_Bravo_Company_Security_Patrol_141007-M-EN264-052.jpg",
+   "paths": 196,
+   "bytes": 375791,
+   "colors": 26,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    365.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_telescope-2",
+   "concept": "telescope-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "تلسكوب",
+   "name_en": "telescope",
+   "group": "traced",
+   "tags_ar": [
+    "تلسكوب",
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "telescope",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:02002-Karlsbad-1901-Franz_Josephs_H%C3%B6he-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg",
+   "paths": 331,
+   "bytes": 667611,
+   "colors": 21,
+   "bbox": [
+    0.0,
+    0.0,
+    342.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_tree-2",
+   "concept": "tree-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "شجرة",
+   "name_en": "tree",
+   "group": "traced",
+   "tags_ar": [
+    "شجرة",
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "tree",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "cc0",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "CC0-1.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:0-02-05-096abcdd30340a4f227cdcb2981c7d819ad6afa4de54ff9d6bc749ec9bfdee08_1433f6f203718a62.jpg",
+   "paths": 518,
+   "bytes": 939827,
+   "colors": 24,
+   "bbox": [
+    0.0,
+    0.0,
+    385.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_water-cycle",
+   "concept": "water-cycle",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "دورة الماء",
+   "name_en": "water cycle",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "ماء",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "water",
+    "cycle",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Afloramientos_de_sal.jpg",
+   "paths": 226,
+   "bytes": 538736,
+   "colors": 10,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    341.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_water-cycle-2",
+   "concept": "water-cycle-2",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "دورة الماء",
+   "name_en": "water cycle",
+   "group": "traced",
+   "tags_ar": [
+    "صورة",
+    "ماء",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "water",
+    "cycle",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Aqua_CERES_First_Light_(6996099564).jpg",
+   "paths": 120,
+   "bytes": 159686,
+   "colors": 26,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    401.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "trc_wind-turbine",
+   "concept": "wind-turbine",
+   "kind": "traced",
+   "animation": "fade",
+   "usage": "background",
+   "name_ar": "توربين هوائي",
+   "name_en": "wind turbine",
+   "group": "traced",
+   "tags_ar": [
+    "رياح",
+    "صورة",
+    "محول",
+    "تتبع"
+   ],
+   "tags_en": [
+    "wind",
+    "turbine",
+    "photo",
+    "wikimedia",
+    "commons",
+    "education",
+    "public",
+    "domain",
+    "traced",
+    "posterized",
+    "pilot"
+   ],
+   "license": "PD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:412_DSP_Energy_110_-_DPLA_-_02c22c10953fff02133cde364b19907a.jpg",
+   "paths": 86,
+   "bytes": 150777,
+   "colors": 11,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    340.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "traced-pilot — مش رسم بإيد"
+  },
+  {
+   "id": "tree",
+   "name_ar": "شجرة",
+   "name_en": "tree",
+   "group": "علوم",
+   "tags_ar": [
+    "شجرة",
+    "نبات",
+    "بيئة"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4133,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    149.9,
+    113.5,
+    363.1,
+    470.8
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "tree"
+  },
+  {
+   "id": "triangle-area",
+   "name_ar": "مساحة مثلث",
+   "name_en": "triangle area",
+   "group": "رياضيات",
+   "tags_ar": [
+    "مثلث",
+    "مساحة",
+    "ارتفاع"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 2290,
+   "paths": 3,
+   "colors": 1,
+   "bbox": [
+    120.0,
+    150.0,
+    399.1,
+    373.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "triangle-area"
+  },
+  {
+   "id": "trophy",
+   "name_ar": "كأس",
+   "name_en": "trophy",
+   "group": "عام",
+   "tags_ar": [
+    "كأس",
+    "فوز",
+    "تحفيز"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4225,
+   "paths": 6,
+   "colors": 1,
+   "bbox": [
+    176.0,
+    119.1,
+    336.3,
+    397.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "trophy"
+  },
+  {
+   "id": "venn",
+   "name_ar": "مجموعتان",
+   "name_en": "venn diagram",
+   "group": "رياضيات",
+   "tags_ar": [
+    "مجموعة",
+    "تقاطع",
+    "منطق"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 3725,
+   "paths": 3,
+   "colors": 1,
+   "bbox": [
+    80.9,
+    139.3,
+    432.2,
+    372.4
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "venn"
+  },
+  {
+   "id": "virus",
+   "name_ar": "فيروس",
+   "name_en": "virus",
+   "group": "علوم",
+   "tags_ar": [
+    "فيروس",
+    "عدوى",
+    "أحياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 4978,
+   "paths": 10,
+   "colors": 1,
+   "bbox": [
+    107.5,
+    107.5,
+    404.5,
+    404.5
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "virus"
+  },
+  {
+   "id": "water-cycle",
+   "name_ar": "دورة الماء",
+   "name_en": "water cycle",
+   "group": "علوم",
+   "tags_ar": [
+    "ماء",
+    "سحاب",
+    "مطر"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 5873,
+   "paths": 9,
+   "colors": 1,
+   "bbox": [
+    80.0,
+    66.0,
+    432.0,
+    373.5
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "water-cycle"
+  },
+  {
+   "id": "water-molecule",
+   "name_ar": "جزئ ماء",
+   "name_en": "water molecule",
+   "group": "علوم",
+   "tags_ar": [
+    "جزئ",
+    "ماء",
+    "كيمياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 6094,
+   "paths": 5,
+   "colors": 1,
+   "bbox": [
+    125.4,
+    144.3,
+    387.4,
+    367.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "water-molecule"
+  },
+  {
+   "id": "wave",
+   "name_ar": "موجة",
+   "name_en": "wave",
+   "group": "علوم",
+   "tags_ar": [
+    "موجة",
+    "تردد",
+    "فيزياء"
+   ],
+   "kind": "line",
+   "animation": "draw",
+   "bytes": 6367,
+   "paths": 6,
+   "colors": 1,
+   "bbox": [
+    80.0,
+    187.7,
+    432.0,
+    364.0
+   ],
+   "issues": [],
+   "level": "icon",
+   "concept": "wave"
   }
  ]
 }

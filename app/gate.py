@@ -138,10 +138,11 @@ def check(svg_text, kind="line-illustration"):
             classes.add(tok)
     extra_cls = classes - {"s1", "f1"}
     grads = len(re.findall(r"<(linear|radial)Gradient", svg_text))
+    # شرط اللون الواحد للـline بس: الـtraced متتبَّع من صورة بلونها، وسقفه في «سقف الألوان»
     one_color = (not hexes) and (not fills) and (not extra_cls) and grads == 0
     add("لون واحد (مفيش لون مدمج)",
-        one_color,
+        one_color if kind != "traced" else True,
         "ألوان:%d · تعبئة:%d · كلاسات:%d · تدرّج:%d" % (len(hexes), len(fills), len(extra_cls), grads),
-        "0/0/0/0")
+        "0/0/0/0 · traced: سقف الألوان بس")
 
     return {"ok": all(p["pass"] for p in pts), "kind": kind, "points": pts}
