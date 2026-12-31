@@ -84,7 +84,7 @@ def _letters(toks):
     if body == ["abc"]:
         core = "الحروف"
     elif all(t in KEEP and len(t) == 1 for t in body):
-        core = "حرف " + "/".join(t.upper() for t in body)
+        core = "حرف \u2068" + "/".join(t.upper() for t in body) + "\u2069"
     else:
         return None
     return (STATE[state] + " " + core) if state else core
@@ -106,11 +106,12 @@ def arabic_for(name_en, max_len=40):
         if got:
             return got
     parts = []
-    for t in toks:
-        if t.isdigit():
-            parts.append(t)
-        elif t in KEEP:
-            parts.append(t.upper() if len(t) <= 2 else t)
+    for i, t in enumerate(toks):
+        if t.isdigit() or t in KEEP:
+            # لاتيني في وسط اسم عربي بيقلب الترتيب في العرض — بنسيب الاسم إنجليزي
+            if i != len(toks) - 1:
+                return None
+            parts.append("\u2068%s\u2069" % (t.upper() if len(t) <= 2 else t))
         elif t in NOUN:
             parts.append(NOUN[t])
         else:

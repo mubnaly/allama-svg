@@ -127,7 +127,7 @@ async function loadLib(){
   $('#libgrid').innerHTML=j.assets.map(a=>`<div class="card">
      <img loading="lazy" src="${a.url}">
      <b class="${a.ours?'ours':''}">${a.title}</b>
-     <small dir="ltr">${a.sub}</small>
+     ${a.sub&&a.sub!==a.title?`<small dir="ltr">${a.sub}</small>`:''}
      <small>${a.ours?'بتاعتنا':'مرخّص'}</small></div>`).join('');
 }
 $('#q').oninput=()=>{clearTimeout(window._t);window._t=setTimeout(loadLib,250);};
