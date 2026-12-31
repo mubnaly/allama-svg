@@ -67,25 +67,28 @@ def search_library(q, limit=60):
     man = load_manifest()
     st = library_stats(man)
     ql = (q or "").strip().lower()
-    out = []
+    scored = []
     for a in man["assets"]:
         if a.get("mime") != "image/svg+xml":
             continue
-        hay = " ".join([a["id"], a.get("name_ar") or "", a.get("name_en") or "",
-                        " ".join(a.get("tags_ar") or []), " ".join(a.get("tags_en") or [])]).lower()
-        if ql and ql not in hay:
+        name = " ".join([a["id"], a.get("name_ar") or "", a.get("name_en") or ""]).lower()
+        tags = " ".join((a.get("tags_ar") or []) + (a.get("tags_en") or [])).lower()
+        if ql and ql not in name and ql not in tags:
             continue
+        # ترتيب: الاسم أهم من الوسم، وأصولنا أهم من المرخّص
+        score = (10 if ql and ql in name else 0) + (5 if ql and ql in tags else 0)
         ours = a.get("license") == "OURS"
         en = a.get("name_en") or a["id"].split("_", 1)[-1].replace("-", " ")
         # الاسم العربي: لأصولنا بنثق في الاسم المحرَّر، ولغيرنا بنولّده من الإنجليزي.
         # لو التوليد مش متأكد، بنعرض الإنجليزي — الإنجليزي الغلط أهون من العربي الغلط.
         title = (a.get("name_ar") or en) if ours else (arabic_for(en) or en)
-        out.append({"id": a["id"], "type": a["type"], "title": title, "sub": en,
-                    "name_ar": a.get("name_ar"), "name_en": en,
-                    "license": a.get("license"), "ours": ours, "url": a.get("url")})
-        if len(out) >= limit:
-            break
-    return {"query": ql, "count": len(out), "stats": st, "assets": out}
+        scored.append((score + (3 if ours else 0),
+                       {"id": a["id"], "type": a["type"], "title": title, "sub": en,
+                        "name_ar": a.get("name_ar"), "name_en": en,
+                        "license": a.get("license"), "ours": ours, "url": a.get("url")}))
+    scored.sort(key=lambda kv: -kv[0])
+    out = [x for _, x in scored[:limit]]
+    return {"query": ql, "count": len(out), "total": len(scored), "stats": st, "assets": out}
 
 
 def save_job(job):
