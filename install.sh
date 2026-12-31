@@ -28,9 +28,25 @@ sudo cp "$SRC/app/index.html" "$WEB/" 2>/dev/null || true
 if [ -d "$SRC/data" ]; then
   sudo mkdir -p "$WEB/data"
   sudo cp -r "$SRC/data/." "$WEB/data/"
+  # النسخ بيحصل وانت root، فالملكية بتطلع root والخدمة شغالة بwww-data.
+  # الـchown هنا جنب النسخ بالظبط: أي سطر بيفشل بعده (زي requirements.txt اللي
+  # مكانه app/) كان بيوقف السكربت قبل الـchown اللي تحت، فالملكية تفضل root.
+  sudo chown -R www-data:www-data "$WEB/data"
+  bad="$(find "$WEB/data" -maxdepth 1 ! -user www-data | head -1)"
+  if [ -n "$bad" ]; then
+    echo "!! الملكية لسه مش www-data: $bad"; exit 1
+  fi
   echo "== data: $(ls "$WEB/data/svg" 2>/dev/null | wc -l) رسمة + index.json"
 fi
-sudo cp "$SRC/requirements.txt" "$WEB/"
+# requirements.txt عاش في جذر الريبو وبعدين اتنقل لـapp/. السطر ده كان بياخد
+# الملف من مكان واحد، فلما اتنقل بقى cp بيفشل و set -e بيقتل السكربت هنا بالظبط:
+# النسخ اللي فوق كان خلص (بملكية root) والـchown اللي تحت عمره ما اشتغل.
+REQ="$SRC/requirements.txt"
+[ -f "$REQ" ] || REQ="$SRC/app/requirements.txt"
+sudo cp "$REQ" "$WEB/"
+# اتقاس على coreutils 8.32: chown -R مش بيمشي على اللينكات اللي جوه الشجرة
+# (بيتعامل مع اللينك نفسه). اللي بيمشي على اللينك هو لما اللينك يبقى argument،
+# و $WEB و $APP مش لينكات. فالـ-R هنا سايبينه زي ما هو.
 sudo chown -R www-data:www-data "$WEB" "$APP" 2>/dev/null || true
 
 echo "== بيئة بايثون (deps التحويل)"
