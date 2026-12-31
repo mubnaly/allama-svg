@@ -134,7 +134,15 @@ class H(BaseHTTPRequestHandler):
         for k, v in (extra or {}).items():
             self.send_header(k, v)
         self.end_headers()
-        self.wfile.write(body)
+        # HEAD gets the same headers and no body. Without do_HEAD the base class
+        # answers 501, which is what every uptime check and crawler saw: the page
+        # was fine on GET while `curl -I` reported an error.
+        if not getattr(self, "_head_only", False):
+            self.wfile.write(body)
+
+    def do_HEAD(self):
+        self._head_only = True
+        self.do_GET()
 
     def _json(self, code, obj):
         self._send(code, json.dumps(obj, ensure_ascii=False).encode())
