@@ -11,13 +11,13 @@ from skimage.filters import threshold_otsu
 SIZE = 512
 
 
-def ink_mask(img, kind="line", min_obj=40, size=None):
+def ink_mask(img, kind="line", min_obj=40, size=None, edge_pct=88):
     S = size or SIZE
     g = np.asarray(img.convert("L").resize((S, S), Image.LANCZOS), np.float32)
     if kind == "photo":
         # حواف + عتبة محلية: الصور مش خطوط، فبناخد الحواف
         gx = ndi.sobel(g, axis=1); gy = ndi.sobel(g, axis=0)
-        m = np.hypot(gx, gy) > np.percentile(np.hypot(gx, gy), 88)
+        m = np.hypot(gx, gy) > np.percentile(np.hypot(gx, gy), edge_pct)
     else:
         # عتبة أوتسو على المستوى الكامل — الحبر عادةً الأقلية
         t = threshold_otsu(g)
@@ -184,7 +184,8 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
                        stroke=None, role="character", kind="line-illustration",
                        work=3, cap_len=9000, cap_paths=None,
                        min_cover=0.98, min_iou=0.35, max_spur=0.45,
-                       tol=0.5, min_obj=8, chalk=True, cls="s1", return_png=False):
+                       tol=0.5, min_obj=8, chalk=True, cls="s1", return_png=False,
+                       mask_kind="line", edge_pct=88):
     """صورة (bytes أو مسار) → SVG خطي بعقد `line`، أو رفض برقم.
 
     image : bytes | str (مسار ملف)
@@ -222,7 +223,7 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
     sq = _Image.new("RGB", (S, S), (255, 255, 255))
     sq.paste(img, ((S - img.size[0]) // 2, (S - img.size[1]) // 2))
     img = sq
-    mask = ink_mask(img, "line", min_obj=min_obj * work, size=S)
+    mask = ink_mask(img, mask_kind, min_obj=min_obj * work, size=S, edge_pct=edge_pct)
     sk = prune_spurs(skeletonize(ndi.median_filter(mask.astype(np.uint8), size=3).astype(bool)),
                      max_len=12 * work)
     lines = trace_skeleton(sk, tol=tol * work)
