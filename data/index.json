@@ -2818,8 +2818,8 @@
    ],
    "kind": "line-illustration",
    "animation": "draw",
-   "bytes": 16178,
-   "paths": 98,
+   "bytes": 16305,
+   "paths": 99,
    "colors": 1,
    "bbox": [
     180.0,
