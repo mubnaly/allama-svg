@@ -2805,7 +2805,7 @@
   {
    "id": "person-standing-illustration",
    "concept": "person-standing",
-   "level": "illustration",
+   "level": "illustration-draft",
    "name_ar": "شخصية واقفة (رسمة)",
    "name_en": "standing person (illustration)",
    "group": "عام",
@@ -2831,7 +2831,8 @@
     256.0,
     472.0
    ],
-   "real_size_cm": 170
+   "real_size_cm": 170,
+   "note": "مرجع تجربة — مش أساس للمستوى التاني"
   }
  ]
 }
