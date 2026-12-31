@@ -2368,6 +2368,70 @@
     473
    ],
    "real_size_cm": 170
+  },
+  {
+   "id": "hand-open",
+   "name_ar": "كف مفتوح",
+   "name_en": "open hand",
+   "group": "عام",
+   "tags_ar": [
+    "إيد",
+    "كف",
+    "يد",
+    "بيمسك",
+    "hand",
+    "palm",
+    "إشارة",
+    "تحية"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 0,
+   "paths": 7,
+   "colors": 1,
+   "bbox": [
+    147.0,
+    159.0,
+    327.0,
+    389.0
+   ],
+   "anchor_point": [
+    256,
+    389
+   ],
+   "real_size_cm": 22
+  },
+  {
+   "id": "hand-point",
+   "name_ar": "إيد بتشاور",
+   "name_en": "pointing hand",
+   "group": "عام",
+   "tags_ar": [
+    "إيد",
+    "كف",
+    "يشاور",
+    "بيشاور",
+    "مؤشر",
+    "hand",
+    "point",
+    "إشارة"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 0,
+   "paths": 6,
+   "colors": 1,
+   "bbox": [
+    155.0,
+    112.0,
+    322.0,
+    357.0
+   ],
+   "anchor_point": [
+    252,
+    389
+   ],
+   "real_size_cm": 22
   }
  ]
 }

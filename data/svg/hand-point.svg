@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<style>.s1{stroke:var(--chalk,#F6F2E7)}.s2{stroke:var(--accent,#F2D06B)}.s3{stroke:var(--accent2,#7FD1C1)}.s4{stroke:var(--accent3,#F08A8A)}.s5{stroke:var(--accent4,#9BB7F0)}.s6{stroke:var(--accent5,#C9A227)}.f1{fill:var(--chalk,#F6F2E7)}.f2{fill:var(--accent,#F2D06B)}.f3{fill:var(--accent2,#7FD1C1)}.f4{fill:var(--accent3,#F08A8A)}.f5{fill:var(--accent4,#9BB7F0)}.f6{fill:var(--accent5,#C9A227)}</style>
+<defs><filter id="chalk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#chalk)">
+<path d="M 185.60 330.00 C 179.20 301.20 182.40 269.20 195.20 246.80 L 304.00 246.80 C 316.80 269.20 320.00 301.20 313.60 330.00 C 297.60 352.40 201.60 352.40 185.60 330.00 Z" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 236.80 246.80 C 230.40 211.60 230.40 163.60 236.80 128.40 C 240.00 112.40 259.20 112.40 262.40 128.40 C 268.80 163.60 268.80 211.60 262.40 246.80" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 195.20 288.40 L 304.00 288.40" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 198.40 317.20 L 300.80 317.20" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 195.20 269.20 C 172.80 262.80 156.80 243.60 160.00 224.40 C 163.20 208.40 182.40 202.00 192.00 214.80 C 201.60 227.60 204.80 250.00 201.60 266.00" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 201.60 352.40 L 297.60 352.40" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

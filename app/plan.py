@@ -99,6 +99,11 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
             continue
         e, why = best[1], best[2]
         kind = "name" if any(w.startswith("اسم:") for w in why) else "tag"
+        # الوسم بيتقبل لو مميّز: كلمة واحدة بس أو اتنين بيطابقوها
+        if kind == "tag":
+            hits = sum(1 for x in index if D.score(x, [q])[0] >= min_score)
+            if hits <= 2:
+                kind = "name"
         names = [D.norm(e.get("name_ar", "")), D.norm(e.get("name_en", ""))] + \
                 [D.norm(t) for t in (e.get("tags_ar") or [])]
         pos = min([low.find(nm) for nm in names if nm and low.find(nm) >= 0] or [10 ** 6])
