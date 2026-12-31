@@ -2400,6 +2400,36 @@
     472.0
    ],
    "real_size_cm": 130
+  },
+  {
+   "id": "person-pointing",
+   "name_ar": "شخصية بتشاور",
+   "name_en": "pointing person",
+   "group": "عام",
+   "tags_ar": [
+    "بيشاور",
+    "يشاور",
+    "بيشير",
+    "مؤشر",
+    "pointing",
+    "شخصية"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 2237,
+   "paths": 10,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    69.0,
+    446.0,
+    475.0
+   ],
+   "anchor_point": [
+    256.0,
+    475.0
+   ],
+   "real_size_cm": 170
   }
  ]
 }
