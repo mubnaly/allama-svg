@@ -117,4 +117,6 @@ def arabic_for(name_en, max_len=40):
         else:
             return None          # توكن مش معروف → مفيش عربي
     out = " ".join(parts)
+    if not re.search(r"[\u0600-\u06FF]", out):   # مفيش عربي في الناتج → سيب الإنجليزي
+        return None
     return out if len(out) <= max_len else None
