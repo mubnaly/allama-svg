@@ -2864,6 +2864,151 @@
     464.0
    ],
    "real_size_cm": 170
+  },
+  {
+   "id": "person-pointing-l15",
+   "concept": "person-pointing",
+   "level": "level-1.5",
+   "name_ar": "شخصية بيشاور (مستوى ١.٥)",
+   "name_en": "person pointing l15",
+   "group": "عام",
+   "tags_ar": [
+    "بيشاور",
+    "شخصية",
+    "مستوى ١.٥"
+   ],
+   "kind": "line-lite",
+   "animation": "draw",
+   "bytes": 6573,
+   "paths": 30,
+   "colors": 1,
+   "bbox": [
+    179.0,
+    64.0,
+    404.0,
+    467.0
+   ],
+   "anchor_point": [
+    256.0,
+    464.0
+   ],
+   "real_size_cm": 170
+  },
+  {
+   "id": "person-holding-l15",
+   "concept": "person-holding",
+   "level": "level-1.5",
+   "name_ar": "شخصية بيمسك (مستوى ١.٥)",
+   "name_en": "person holding l15",
+   "group": "عام",
+   "tags_ar": [
+    "بيمسك",
+    "شخصية",
+    "مستوى ١.٥"
+   ],
+   "kind": "line-lite",
+   "animation": "draw",
+   "bytes": 6454,
+   "paths": 29,
+   "colors": 1,
+   "bbox": [
+    189.0,
+    64.0,
+    322.0,
+    467.0
+   ],
+   "anchor_point": [
+    256.0,
+    464.0
+   ],
+   "real_size_cm": 170
+  },
+  {
+   "id": "person-thinking-l15",
+   "concept": "person-thinking",
+   "level": "level-1.5",
+   "name_ar": "شخصية بيفكر (مستوى ١.٥)",
+   "name_en": "person thinking l15",
+   "group": "عام",
+   "tags_ar": [
+    "بيفكر",
+    "شخصية",
+    "مستوى ١.٥"
+   ],
+   "kind": "line-lite",
+   "animation": "draw",
+   "bytes": 6454,
+   "paths": 29,
+   "colors": 1,
+   "bbox": [
+    182.0,
+    64.0,
+    315.0,
+    467.0
+   ],
+   "anchor_point": [
+    256.0,
+    464.0
+   ],
+   "real_size_cm": 170
+  },
+  {
+   "id": "person-on-phone-l15",
+   "concept": "person-on-phone",
+   "level": "level-1.5",
+   "name_ar": "شخصية على التليفون (مستوى ١.٥)",
+   "name_en": "person on phone l15",
+   "group": "عام",
+   "tags_ar": [
+    "على التليفون",
+    "شخصية",
+    "مستوى ١.٥"
+   ],
+   "kind": "line-lite",
+   "animation": "draw",
+   "bytes": 6454,
+   "paths": 29,
+   "colors": 1,
+   "bbox": [
+    182.0,
+    64.0,
+    334.0,
+    467.0
+   ],
+   "anchor_point": [
+    256.0,
+    464.0
+   ],
+   "real_size_cm": 170
+  },
+  {
+   "id": "person-seated-l15",
+   "concept": "person-seated",
+   "level": "level-1.5",
+   "name_ar": "شخصية قاعد (مستوى ١.٥)",
+   "name_en": "person seated l15",
+   "group": "عام",
+   "tags_ar": [
+    "قاعد",
+    "شخصية",
+    "مستوى ١.٥"
+   ],
+   "kind": "line-lite",
+   "animation": "draw",
+   "bytes": 6319,
+   "paths": 28,
+   "colors": 1,
+   "bbox": [
+    188.0,
+    64.0,
+    362.0,
+    464.0
+   ],
+   "anchor_point": [
+    250.0,
+    462.0
+   ],
+   "real_size_cm": 130
   }
  ]
 }
