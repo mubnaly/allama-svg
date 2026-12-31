@@ -21,8 +21,13 @@ echo "== البورت: $PORT"
 
 echo "== الملفات → $WEB و $APP"
 sudo mkdir -p "$WEB" "$APP/jobs" "$APP/venv"
-sudo cp "$SRC/server.py" "$SRC/convert.py" "$SRC/strokepath.py" "$SRC/index.html" "$WEB/"
-sudo cp "$SRC/requirements.txt" "$WEB/"
+# The files live in app/ - the first version of this script copied them from the
+# repo root and install.sh died with "cannot stat server.py", installed nothing,
+# and the page kept answering from whatever was already on the box.
+APPSRC="$SRC/app"
+[ -d "$APPSRC" ] || APPSRC="$SRC"
+sudo cp "$APPSRC/server.py" "$APPSRC/convert.py" "$APPSRC/strokepath.py" "$APPSRC/index.html" "$WEB/"
+sudo cp "$APPSRC/requirements.txt" "$WEB/"
 sudo chown -R www-data:www-data "$WEB" "$APP" 2>/dev/null || true
 
 echo "== بيئة بايثون (deps التحويل)"
