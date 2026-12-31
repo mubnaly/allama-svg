@@ -16,13 +16,15 @@
   "min_feature": 12,
   "wobble": 1.4
  },
- "count": 137,
+ "count": 139,
  "by_kind": {
+  "color": 21,
   "line": 100,
   "line-icon": 8,
-  "traced": 29
+  "traced": 10
  },
  "by_group": {
+  "color": 2,
   "traced": 29,
   "رياضيات": 31,
   "عام": 34,
@@ -605,6 +607,134 @@
    "issues": [],
    "level": "icon",
    "concept": "cloud-rain"
+  },
+  {
+   "id": "clr_student",
+   "concept": "student",
+   "name_ar": "طالب",
+   "name_en": "student in uniform with backpack",
+   "tags_ar": [
+    "طالب",
+    "تلميذ",
+    "حقيبة",
+    "زي مدرسي",
+    "صورة",
+    "لون"
+   ],
+   "tags_en": [
+    "student",
+    "pupil",
+    "backpack",
+    "uniform",
+    "color",
+    "generated"
+   ],
+   "kind": "color",
+   "animation": "fade",
+   "usage": "background",
+   "group": "color",
+   "license": "generated-own",
+   "source_url": null,
+   "paths": 429,
+   "bytes": 220422,
+   "colors": 376,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "لون كامل — ترسيم صورة مولّدة بـvtracer، مش رسم بإيد",
+   "meta": {
+    "trace": {
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "layer_difference": 16,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "seconds": 0.22,
+     "source_image": "gen-student-v2-f9c0c71b.png",
+     "source_size": "1254x1254",
+     "traced_at_size": 1024,
+     "approved_by": "محمد عبر الماين 2026-12-31"
+    }
+   }
+  },
+  {
+   "id": "clr_teacher-board",
+   "concept": "teacher-board",
+   "name_ar": "مدرّس عند السبورة",
+   "name_en": "teacher standing at the blackboard",
+   "tags_ar": [
+    "مدرس",
+    "سبورة",
+    "فصل",
+    "صورة",
+    "لون"
+   ],
+   "tags_en": [
+    "teacher",
+    "blackboard",
+    "classroom",
+    "color",
+    "generated"
+   ],
+   "kind": "color",
+   "animation": "fade",
+   "usage": "background",
+   "group": "color",
+   "license": "generated-own",
+   "source_url": null,
+   "paths": 403,
+   "bytes": 197858,
+   "colors": 355,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "لون كامل — ترسيم صورة مولّدة بـvtracer، مش رسم بإيد",
+   "meta": {
+    "trace": {
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "layer_difference": 16,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "seconds": 0.29,
+     "source_image": "gen-teacher-board-v2-ff627c0b.png",
+     "source_size": "1448x1086",
+     "traced_at_size": 1024,
+     "approved_by": "محمد عبر الماين 2026-12-31"
+    }
+   }
   },
   {
    "id": "cone",
@@ -2607,7 +2737,7 @@
   {
    "id": "trc_bacteria-2",
    "concept": "bacteria-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "بكتيريا",
@@ -2632,13 +2762,13 @@
    ],
    "license": "CC0-1.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Bacillus_subtilis_light_micrograph.jpg",
-   "paths": 177,
-   "bytes": 472710,
-   "colors": 10,
+   "paths": 645,
+   "bytes": 400600,
+   "colors": 634,
    "bbox": [
     0.0,
     0.0,
-    385.0,
+    383.0,
     512.0
    ],
    "anchor_point": [
@@ -2646,12 +2776,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.19,
+     "source_asset": "pho_bacteria_2",
+     "traced_at_size": 512,
+     "psnr": 21.9,
+     "replaced_psnr": 20.2
+    }
+   }
   },
   {
    "id": "trc_classroom",
    "concept": "classroom",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "فصل دراسي",
@@ -2676,9 +2828,9 @@
    ],
    "license": "CC0-1.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:20230709_English_classroom_in_school.jpg",
-   "paths": 154,
-   "bytes": 157814,
-   "colors": 25,
+   "paths": 516,
+   "bytes": 220920,
+   "colors": 516,
    "bbox": [
     0.0,
     0.0,
@@ -2690,7 +2842,29 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.14,
+     "source_asset": "pho_classroom",
+     "traced_at_size": 512,
+     "psnr": 23.0,
+     "replaced_psnr": 20.9
+    }
+   }
   },
   {
    "id": "trc_classroom-2",
@@ -2783,7 +2957,7 @@
   {
    "id": "trc_desert-2",
    "concept": "desert-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "صحراء",
@@ -2808,13 +2982,13 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:A_scenic_view_of_the_desert_with_mountains_in_the_background_on_the_desert.jpg",
-   "paths": 374,
-   "bytes": 1057012,
-   "colors": 11,
+   "paths": 1500,
+   "bytes": 875207,
+   "colors": 1349,
    "bbox": [
     0.0,
     0.0,
-    341.0,
+    340.0,
     512.0
    ],
    "anchor_point": [
@@ -2822,12 +2996,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 16,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.38,
+     "source_asset": "pho_desert_2",
+     "traced_at_size": 512,
+     "psnr": 23.2,
+     "replaced_psnr": 21.2
+    }
+   }
   },
   {
    "id": "trc_flower-2",
    "concept": "flower-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "زهرة",
@@ -2852,9 +3048,9 @@
    ],
    "license": "CC0-1.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Blumen_zwischen_Pflastersteinen.jpg",
-   "paths": 307,
-   "bytes": 644406,
-   "colors": 20,
+   "paths": 1734,
+   "bytes": 962404,
+   "colors": 1726,
    "bbox": [
     0.0,
     0.0,
@@ -2866,7 +3062,29 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.62,
+     "source_asset": "pho_flower_2",
+     "traced_at_size": 512,
+     "psnr": 21.2,
+     "replaced_psnr": 19.3
+    }
+   }
   },
   {
    "id": "trc_gears",
@@ -3005,7 +3223,7 @@
   {
    "id": "trc_library-books-2",
    "concept": "library-books-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "كتب مكتبة",
@@ -3032,13 +3250,13 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:Columbia_Madison_Ave._library.png",
-   "paths": 409,
-   "bytes": 690074,
-   "colors": 12,
+   "paths": 811,
+   "bytes": 408784,
+   "colors": 206,
    "bbox": [
     0.0,
     0.0,
-    350.0,
+    349.0,
     512.0
    ],
    "anchor_point": [
@@ -3046,12 +3264,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.24,
+     "source_asset": "pho_library-books_2",
+     "traced_at_size": 512,
+     "psnr": 23.3,
+     "replaced_psnr": 20.0
+    }
+   }
   },
   {
    "id": "trc_magnet",
    "concept": "magnet",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "مغناطيس",
@@ -3077,9 +3317,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:Alnico_horseshoe_magnet_assortment_1956.jpg",
-   "paths": 203,
-   "bytes": 265279,
-   "colors": 13,
+   "paths": 622,
+   "bytes": 308638,
+   "colors": 186,
    "bbox": [
     0.0,
     0.0,
@@ -3091,7 +3331,29 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.19,
+     "source_asset": "pho_magnet",
+     "traced_at_size": 512,
+     "psnr": 22.7,
+     "replaced_psnr": 20.7
+    }
+   }
   },
   {
    "id": "trc_magnifying-glass",
@@ -3141,7 +3403,7 @@
   {
    "id": "trc_magnifying-glass-2",
    "concept": "magnifying-glass-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "عدسة مكبّرة",
@@ -3167,9 +3429,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:Barack_Obama_through_a_magnifying_glass.jpg",
-   "paths": 262,
-   "bytes": 269998,
-   "colors": 32,
+   "paths": 959,
+   "bytes": 435928,
+   "colors": 959,
    "bbox": [
     0.0,
     0.0,
@@ -3181,7 +3443,29 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.26,
+     "source_asset": "pho_magnifying-glass_2",
+     "traced_at_size": 512,
+     "psnr": 24.4,
+     "replaced_psnr": 21.4
+    }
+   }
   },
   {
    "id": "trc_microscope-2",
@@ -3230,7 +3514,7 @@
   {
    "id": "trc_mountain-range-2",
    "concept": "mountain-range-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "سلسلة جبال",
@@ -3255,13 +3539,13 @@
    ],
    "license": "CC0-1.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Aga_Khan_Peak.jpg",
-   "paths": 299,
-   "bytes": 599966,
-   "colors": 17,
+   "paths": 602,
+   "bytes": 322951,
+   "colors": 591,
    "bbox": [
     0.0,
     0.0,
-    323.0,
+    321.0,
     512.0
    ],
    "anchor_point": [
@@ -3269,12 +3553,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.16,
+     "source_asset": "pho_mountain-range_2",
+     "traced_at_size": 512,
+     "psnr": 22.9,
+     "replaced_psnr": 21.1
+    }
+   }
   },
   {
    "id": "trc_ocean-waves-2",
    "concept": "ocean-waves-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "أمواج المحيط",
@@ -3300,9 +3606,9 @@
    ],
    "license": "CC0-1.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Adam_Horton_2015_(Unsplash).jpg",
-   "paths": 163,
-   "bytes": 358318,
-   "colors": 10,
+   "paths": 1118,
+   "bytes": 626757,
+   "colors": 1043,
    "bbox": [
     0.0,
     0.0,
@@ -3314,12 +3620,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 16,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.28,
+     "source_asset": "pho_ocean-waves_2",
+     "traced_at_size": 512,
+     "psnr": 23.2,
+     "replaced_psnr": 22.1
+    }
+   }
   },
   {
    "id": "trc_pencil",
    "concept": "pencil",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "قلم رصاص",
@@ -3346,9 +3674,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:Arabia_Steamboat_Museum_-_Kansas_City,_MO_-_DSC07319.JPG",
-   "paths": 267,
-   "bytes": 359847,
-   "colors": 20,
+   "paths": 1499,
+   "bytes": 736214,
+   "colors": 1484,
    "bbox": [
     0.0,
     0.0,
@@ -3360,7 +3688,29 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 16,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.41,
+     "source_asset": "pho_pencil",
+     "traced_at_size": 512,
+     "psnr": 24.4,
+     "replaced_psnr": 21.9
+    }
+   }
   },
   {
    "id": "trc_pencil-2",
@@ -3411,7 +3761,7 @@
   {
    "id": "trc_river",
    "concept": "river",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "نهر",
@@ -3436,9 +3786,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:A_Journey_to_Lhasa_and_Central_Tibet_p219.jpg",
-   "paths": 174,
-   "bytes": 370442,
-   "colors": 11,
+   "paths": 754,
+   "bytes": 500576,
+   "colors": 171,
    "bbox": [
     0.0,
     0.0,
@@ -3450,7 +3800,29 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.38,
+     "source_asset": "pho_river",
+     "traced_at_size": 512,
+     "psnr": 22.5,
+     "replaced_psnr": 21.9
+    }
+   }
   },
   {
    "id": "trc_river-2",
@@ -3542,7 +3914,7 @@
   {
    "id": "trc_skeleton",
    "concept": "skeleton",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "هيكل عظمي",
@@ -3569,9 +3941,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:01973_Z%C5%82ota-Kultur,_Grabfunde.jpg",
-   "paths": 277,
-   "bytes": 743832,
-   "colors": 7,
+   "paths": 783,
+   "bytes": 431465,
+   "colors": 110,
    "bbox": [
     0.0,
     0.0,
@@ -3583,12 +3955,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 16,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.21,
+     "source_asset": "pho_skeleton",
+     "traced_at_size": 511,
+     "psnr": 26.5,
+     "replaced_psnr": 25.4
+    }
+   }
   },
   {
    "id": "trc_skeleton-2",
    "concept": "skeleton-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "هيكل عظمي",
@@ -3615,9 +4009,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:A_female_skeleton_grave,_Biskupin,_stan._15a.jpg",
-   "paths": 209,
-   "bytes": 410104,
-   "colors": 8,
+   "paths": 1557,
+   "bytes": 840941,
+   "colors": 1348,
    "bbox": [
     0.0,
     0.0,
@@ -3629,12 +4023,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 16,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.38,
+     "source_asset": "pho_skeleton_2",
+     "traced_at_size": 512,
+     "psnr": 26.0,
+     "replaced_psnr": 23.1
+    }
+   }
   },
   {
    "id": "trc_solar-panels",
    "concept": "solar-panels",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "ألواح شمسية",
@@ -3660,9 +4076,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:3rd_Platoon_Bravo_Company_Security_Patrol_141007-M-EN264-052.jpg",
-   "paths": 196,
-   "bytes": 375791,
-   "colors": 26,
+   "paths": 713,
+   "bytes": 451730,
+   "colors": 713,
    "bbox": [
     0.0,
     0.0,
@@ -3674,12 +4090,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.34,
+     "source_asset": "pho_solar-panels",
+     "traced_at_size": 512,
+     "psnr": 23.2,
+     "replaced_psnr": 21.6
+    }
+   }
   },
   {
    "id": "trc_telescope-2",
    "concept": "telescope-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "تلسكوب",
@@ -3704,13 +4142,13 @@
    ],
    "license": "CC0-1.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:02002-Karlsbad-1901-Franz_Josephs_H%C3%B6he-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg",
-   "paths": 331,
-   "bytes": 667611,
-   "colors": 21,
+   "paths": 908,
+   "bytes": 500663,
+   "colors": 896,
    "bbox": [
     0.0,
     0.0,
-    342.0,
+    341.0,
     512.0
    ],
    "anchor_point": [
@@ -3718,12 +4156,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 16,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.24,
+     "source_asset": "pho_telescope_2",
+     "traced_at_size": 512,
+     "psnr": 23.7,
+     "replaced_psnr": 23.1
+    }
+   }
   },
   {
    "id": "trc_tree-2",
    "concept": "tree-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "شجرة",
@@ -3748,13 +4208,13 @@
    ],
    "license": "CC0-1.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:0-02-05-096abcdd30340a4f227cdcb2981c7d819ad6afa4de54ff9d6bc749ec9bfdee08_1433f6f203718a62.jpg",
-   "paths": 518,
-   "bytes": 939827,
-   "colors": 24,
+   "paths": 1887,
+   "bytes": 965857,
+   "colors": 1856,
    "bbox": [
     0.0,
     0.0,
-    385.0,
+    384.0,
     512.0
    ],
    "anchor_point": [
@@ -3762,12 +4222,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 16,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.46,
+     "source_asset": "pho_tree_2",
+     "traced_at_size": 512,
+     "psnr": 23.6,
+     "replaced_psnr": 21.8
+    }
+   }
   },
   {
    "id": "trc_water-cycle",
    "concept": "water-cycle",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "دورة الماء",
@@ -3794,9 +4276,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:Afloramientos_de_sal.jpg",
-   "paths": 226,
-   "bytes": 538736,
-   "colors": 10,
+   "paths": 1935,
+   "bytes": 1122165,
+   "colors": 1906,
    "bbox": [
     0.0,
     0.0,
@@ -3808,12 +4290,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 16,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.52,
+     "source_asset": "pho_water-cycle",
+     "traced_at_size": 512,
+     "psnr": 23.1,
+     "replaced_psnr": 21.0
+    }
+   }
   },
   {
    "id": "trc_water-cycle-2",
    "concept": "water-cycle-2",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "دورة الماء",
@@ -3840,9 +4344,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:Aqua_CERES_First_Light_(6996099564).jpg",
-   "paths": 120,
-   "bytes": 159686,
-   "colors": 26,
+   "paths": 633,
+   "bytes": 307635,
+   "colors": 623,
    "bbox": [
     0.0,
     0.0,
@@ -3854,12 +4358,34 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.16,
+     "source_asset": "pho_water-cycle_2",
+     "traced_at_size": 512,
+     "psnr": 23.6,
+     "replaced_psnr": 21.2
+    }
+   }
   },
   {
    "id": "trc_wind-turbine",
    "concept": "wind-turbine",
-   "kind": "traced",
+   "kind": "color",
    "animation": "fade",
    "usage": "background",
    "name_ar": "توربين هوائي",
@@ -3886,9 +4412,9 @@
    ],
    "license": "PD",
    "source_url": "https://commons.wikimedia.org/wiki/File:412_DSP_Energy_110_-_DPLA_-_02c22c10953fff02133cde364b19907a.jpg",
-   "paths": 86,
-   "bytes": 150777,
-   "colors": 11,
+   "paths": 276,
+   "bytes": 149551,
+   "colors": 270,
    "bbox": [
     0.0,
     0.0,
@@ -3900,7 +4426,29 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "لون كامل — إعادة ترسيم vtracer بدل posterized (أعلى PSNR)",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "layer_difference": 32,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.13,
+     "source_asset": "pho_wind-turbine",
+     "traced_at_size": 512,
+     "psnr": 26.7,
+     "replaced_psnr": 26.1
+    }
+   }
   },
   {
    "id": "tree",

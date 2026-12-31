@@ -18,7 +18,13 @@ CAPS = {
     "line-lite":         {"paths": 35,   "colors": 1},   # مستوى ١.٥
     "line-illustration": {"paths": 400,  "colors": 3},
     "traced":            {"paths": 2000, "colors": 32},
+    # لون كامل من صورة مولّدة/فوتوغرافية: نفس سقف traced، والألوان كتير بطبيعتها.
+    # السقف مقيس على أقصى اللي عندنا فعلاً (١٩٠٦ لون في trc_water-cycle) — مش رقم على المزاج.
+    "color":             {"paths": 2000, "colors": 2048},
 }
+
+# الأنواع اللي الـfill فيها مسموح (مش line)
+TRACE_KINDS = ("traced", "color")
 
 
 def _tag(e):
@@ -37,14 +43,14 @@ def check(svg_text, kind="line-illustration"):
         root = ET.fromstring(svg_text)
         vb = root.get("viewBox", "")
         nums = [float(x) for x in re.split(r"[ ,]+", vb.strip()) if x]
-        if kind == "traced":
+        if kind in TRACE_KINDS:
             ok_vb = (len(nums) == 4 and nums[2] > 0 and nums[3] > 0
                      and max(nums[2], nums[3]) <= 1024)
             lim = "أي نسبة، أقصى ضلع 1024"
         else:
             ok_vb = len(nums) == 4 and abs(nums[2] - nums[3]) < 1 and nums[2] > 0
             lim = "0 0 512 512"
-        add("viewBox مربّع 512" if kind != "traced" else "viewBox صالح (traced)",
+        add("viewBox مربّع 512" if kind not in TRACE_KINDS else "viewBox صالح (ترسيم)",
             ok_vb, vb or "مفيش", lim)
     except Exception as e:
         add("viewBox 512 مربّع", False, "XML غير صالح: %s" % e, "0 0 512 512")
@@ -75,12 +81,12 @@ def check(svg_text, kind="line-illustration"):
     add("سقف المسارات", 0 < len(shapes) <= cap, len(shapes), "<= %d" % cap)
 
     # ٤) الحدّ والتعبئة: line كلها stroke وfill=none، traced fill مسموح
-    if kind == "traced":
+    if kind in TRACE_KINDS:
         ok_fill = True
         for e in shapes:
             if e.get("fill") in (None, "", "none") and not e.get("stroke"):
                 ok_fill = False
-        add("الحدّ والتعبئة", ok_fill, "traced: fill مسموح", "كل شكل له fill أو stroke")
+        add("الحدّ والتعبئة", ok_fill, kind + ": fill مسموح", "كل شكل له fill أو stroke")
     else:
         bad2 = []
         for e in shapes:
@@ -141,7 +147,7 @@ def check(svg_text, kind="line-illustration"):
     # شرط اللون الواحد للـline بس: الـtraced متتبَّع من صورة بلونها، وسقفه في «سقف الألوان»
     one_color = (not hexes) and (not fills) and (not extra_cls) and grads == 0
     add("لون واحد (مفيش لون مدمج)",
-        one_color if kind != "traced" else True,
+        one_color if kind not in TRACE_KINDS else True,
         "ألوان:%d · تعبئة:%d · كلاسات:%d · تدرّج:%d" % (len(hexes), len(fills), len(extra_cls), grads),
         "0/0/0/0 · traced: سقف الألوان بس")
 

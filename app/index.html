@@ -194,6 +194,8 @@ async function loadLib(){
     <div class="stat"><b>${f(s.svg_total)}</b><span>إجمالي SVG</span></div>
     <div class="stat"><b class="ours">${f(s.ours)}</b><span>بتاعتنا (OURS)</span></div>
     <div class="stat"><b>${f(s.licensed)}</b><span>مرخّصة (Lucide/Tabler)</span></div>
+    <div class="stat"><b>${f(s.traced||0)}</b><span>ترسيم/لون</span></div>
+    <div class="stat"><b>${f(s.line||0)}</b><span>خط</span></div>
     <div class="stat"><b>${f(j.count)}</b><span>نتايج البحث</span></div>`;
   $('#libgrid').innerHTML=j.assets.map(a=>`<div class="card">
      <img loading="lazy" class="${a.ours?'chalk':''}" src="${a.url}">

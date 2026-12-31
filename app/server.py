@@ -44,11 +44,13 @@ GEN = os.path.join(DATA, "generated")
 GEN_INDEX = os.path.join(DATA, "generated.json")
 VS = os.path.join(DATA, "vs")
 VS_INDEX = os.path.join(VS, "records.json")
+INDEX_FILE = os.path.join(DATA, "index.json")
+SVG_DIR = os.path.join(DATA, "svg")
 ASSETS = os.environ.get("ASSETS_BASE", "https://assets.allama.online")
 UA = {"User-Agent": "allama-svg-app/1.0 (+https://allama.online)"}
 PAGE = os.path.join(HERE, "index.html")
 _lock = threading.Lock()
-_cache = {"manifest": None, "at": 0.0}
+_cache = {"manifest": None, "at": 0.0, "index": None, "index_at": None, "index_err": None}
 # حماية ديسك بس: سقف حجم (٢٠ ميجا) + سقف تحويلات في الساعة لكل IP.
 MAX_PER_HOUR = int(os.environ.get("MAX_PER_HOUR", "30"))
 _hits = {}
@@ -78,30 +80,99 @@ def load_manifest():
     return man
 
 
-def library_stats(man):
-    svg = [a for a in man["assets"] if a.get("mime") == "image/svg+xml"]
-    ours = [a for a in svg if a.get("license") == "OURS"]
-    lic = [a for a in svg if a.get("license") in ("MIT", "ISC")]
-    return {"svg_total": len(svg), "ours": len(ours), "licensed": len(lic),
-            "by_type": {"illustrations": sum(1 for a in svg if a["type"] == "illustrations"),
-                        "icons": sum(1 for a in svg if a["type"] == "icons")}}
+def load_index():
+    """فهرس مكتبتنا — data/index.json. بيرجع list أو None (مع السبب في _cache)."""
+    try:
+        st = os.stat(INDEX_FILE)
+    except OSError as e:
+        with _lock:
+            _cache["index"], _cache["index_at"] = None, None
+            _cache["index_err"] = "مش موجود (%s)" % (e.strerror or e)
+        return None
+    with _lock:
+        if _cache["index"] is not None and _cache["index_at"] == st.st_mtime:
+            return _cache["index"]
+    try:
+        idx = json.load(open(INDEX_FILE, encoding="utf-8"))
+        assets = idx.get("assets") or []
+    except Exception as e:
+        with _lock:
+            _cache["index"], _cache["index_at"] = None, st.st_mtime
+            _cache["index_err"] = "مش مقروء: %s" % repr(e)[:120]
+        return None
+    with _lock:
+        _cache["index"], _cache["index_at"] = assets, st.st_mtime
+        _cache["index_err"] = None
+    return assets
+
+
+def local_entry(a):
+    """أصل من فهرستنا بشكل يشبه مدخل المانيفست، عشان الصفحة تشتغل على الاتنين."""
+    return {"id": a["id"], "type": "illustrations", "mime": "image/svg+xml",
+            "name_ar": a.get("name_ar"), "name_en": a.get("name_en"),
+            "tags_ar": a.get("tags_ar") or [], "tags_en": a.get("tags_en") or [],
+            "license": a.get("license") or "OURS", "kind": a.get("kind"),
+            "group": a.get("group"), "paths": a.get("paths"),
+            "url": "/svg/" + a["id"] + ".svg", "local": True, "source": "index"}
+
+
+def catalogue(man=None):
+    """فهرستنا + مانيفست مكتبة الأصول. عند تعارض نفس الـid فهرسنا بيكسب."""
+    if man is None:
+        man = load_manifest()
+    out, seen = [], set()
+    for a in (load_index() or []):
+        e = local_entry(a)
+        out.append(e)
+        seen.add(e["id"])
+    for a in (man.get("assets") or []):
+        if a.get("mime") != "image/svg+xml" or a.get("id") in seen:
+            continue
+        e = dict(a)
+        e["local"] = False
+        e["source"] = "manifest"
+        out.append(e)
+        seen.add(e["id"])
+    return out
+
+
+def library_stats(man=None):
+    cat = catalogue(man)
+    ours = [a for a in cat if a.get("local") or a.get("license") == "OURS"]
+    lic = [a for a in cat if a.get("license") in ("MIT", "ISC")]
+    kinds = {}
+    for a in cat:
+        if a.get("local"):
+            k = a.get("kind") or "?"
+            kinds[k] = kinds.get(k, 0) + 1
+    idx = load_index()
+    st = {"svg_total": len(cat), "ours": len(ours), "licensed": len(lic),
+          "traced": kinds.get("traced", 0) + kinds.get("color", 0),
+          "line": kinds.get("line", 0) + kinds.get("line-icon", 0),
+          "ours_by_kind": kinds,
+          "by_type": {"illustrations": sum(1 for a in cat if a.get("type") == "illustrations"),
+                      "icons": sum(1 for a in cat if a.get("type") == "icons")},
+          "sources": {"index": len(idx or []), "manifest": sum(1 for a in cat if a.get("source") == "manifest")},
+          "index": {"ok": idx is not None, "count": len(idx or []), "path": INDEX_FILE}}
+    if _cache.get("index_err"):
+        st["index"]["error"] = _cache["index_err"]
+    return st
 
 
 def search_library(q, limit=60):
     man = load_manifest()
+    cat = catalogue(man)
     st = library_stats(man)
     ql = (q or "").strip().lower()
     scored = []
-    for a in man["assets"]:
-        if a.get("mime") != "image/svg+xml":
-            continue
+    for a in cat:
         name = " ".join([a["id"], a.get("name_ar") or "", a.get("name_en") or ""]).lower()
         tags = " ".join((a.get("tags_ar") or []) + (a.get("tags_en") or [])).lower()
         if ql and ql not in name and ql not in tags:
             continue
         # ترتيب: الاسم أهم من الوسم، وأصولنا أهم من المرخّص
         score = (10 if ql and ql in name else 0) + (5 if ql and ql in tags else 0)
-        ours = a.get("license") == "OURS"
+        ours = bool(a.get("local")) or a.get("license") == "OURS"
         en = a.get("name_en") or a["id"].split("_", 1)[-1].replace("-", " ")
         # الاسم العربي: لأصولنا بنثق في الاسم المحرَّر، ولغيرنا بنولّده من الإنجليزي.
         # لو التوليد مش متأكد، بنعرض الإنجليزي — الإنجليزي الغلط أهون من العربي الغلط.
@@ -109,7 +180,8 @@ def search_library(q, limit=60):
         scored.append((score + (3 if ours else 0),
                        {"id": a["id"], "type": a["type"], "title": title, "sub": en,
                         "name_ar": a.get("name_ar"), "name_en": en,
-                        "license": a.get("license"), "ours": ours, "url": a.get("url")}))
+                        "license": a.get("license"), "ours": ours, "url": a.get("url"),
+                        "kind": a.get("kind"), "group": a.get("group")}))
     scored.sort(key=lambda kv: -kv[0])
     out = [x for _, x in scored[:limit]]
     return {"query": ql, "count": len(out), "total": len(scored), "stats": st, "assets": out}
@@ -203,6 +275,19 @@ class H(BaseHTTPRequestHandler):
             if os.path.exists(fp):
                 return self._send(200, open(fp, "rb").read(), "image/svg+xml; charset=utf-8")
             return self._json(404, {"error": "not_found"})
+        if p == "/data/index.json":
+            try:
+                with open(INDEX_FILE, "rb") as f:
+                    return self._send(200, f.read(), "application/json; charset=utf-8")
+            except OSError as e:
+                return self._json(404, {"error": "no_index", "path": INDEX_FILE,
+                                        "detail": e.strerror or repr(e)})
+        m = re.match(r"^/svg/([A-Za-z0-9._-]+)\.svg$", p)
+        if m:
+            fp = os.path.join(SVG_DIR, m.group(1) + ".svg")
+            if os.path.exists(fp):
+                return self._send(200, open(fp, "rb").read(), "image/svg+xml; charset=utf-8")
+            return self._json(404, {"error": "no_svg", "id": m.group(1)})
         if p == "/api/library":
             try:
                 return self._json(200, search_library(qs.get("q", [""])[0],
