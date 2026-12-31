@@ -117,15 +117,15 @@ def plen(pts):
     return float(np.hypot(np.diff(pts[:, 0]), np.diff(pts[:, 1])).sum())
 
 
-def to_svg(lines, width):
+def to_svg(lines, width, ink="#1F2937", size=512):
     d = []
     for pts in lines:
         s = "M%.1f %.1f" % (pts[0][0], pts[0][1])
         s += "".join(" L%.1f %.1f" % (x, y) for x, y in pts[1:])
-        d.append('<path d="%s" fill="none" stroke="#1F2937" stroke-width="%s" '
-                 'stroke-linecap="round" stroke-linejoin="round"/>' % (s, width))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" '
-            'height="512">\n' + "\n".join(d) + "\n</svg>\n")
+        d.append('<path d="%s" fill="none" stroke="%s" stroke-width="%s" '
+                 'stroke-linecap="round" stroke-linejoin="round"/>' % (s, ink, width))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" '
+            'height="%d">\n' % (size, size, size, size) + "\n".join(d) + "\n</svg>\n")
 
 
 def raster(svg_path):
@@ -136,3 +136,107 @@ def raster(svg_path):
     return np.asarray(bg.convert("L")) < 200
 
 
+
+
+# --------------------------------------------------------------------------
+# الواجهة القابلة للنداء — دي اللي أي وكيل تاني بينادي عليها
+# --------------------------------------------------------------------------
+def raster_to_line_svg(image, *, size=512, ink="#1F2937", stroke="auto",
+                       cap_len=9000, cap_paths=120,
+                       min_cover=0.98, min_iou=0.35, max_spur=0.45,
+                       tol=1.6, return_png=False):
+    """صورة (bytes أو مسار) → SVG خطي بعقد `line`، أو رفض برقم.
+
+    image : bytes | str (مسار ملف)
+    stroke: "auto" = يجرّب 3..7 وياخد أعلى ink_iou، أو رقم ثابت
+    بيرجع dict:
+      ok        bool
+      svg       str|None      محتوى SVG (fill="none"، stroke، viewBox 0 0 512 512)
+      rejected  str|None      no_skeleton | coverage | ink_iou | spur
+                              | too_many_paths | too_long
+      paths     int           عدد المسارات بعد السقف
+      length    int           طول الحبر الكلي بالوحدات
+      coverage  float         تغطية الهيكل  (>= min_cover)
+      ink_iou   float         تطابق الحبر   (>= min_iou)
+      spur      float         نسبة المسارات الأقصر من 25 وحدة (<= max_spur)
+      raw_paths int           قبل تطبيق السقف
+      stroke, fill, view_box  ثوابت العقد
+      png       bytes|None    معاينة على 512 لو return_png
+    """
+    import io as _io
+    from PIL import Image as _Image
+    if isinstance(image, str):
+        img = _Image.open(image).convert("RGB")
+    else:
+        img = _Image.open(_io.BytesIO(image)).convert("RGB")
+    # 1) نحافظ على النسبة داخل مربع size×size (حشو أبيض) — العقد ثابت 512
+    img = _Image.open(image).convert("RGB") if isinstance(image, str) else \
+        _Image.open(_io.BytesIO(image)).convert("RGB")
+    w0, h0 = img.size
+    sc = size / max(w0, h0)
+    img = img.resize((max(1, round(w0 * sc)), max(1, round(h0 * sc))), _Image.LANCZOS)
+    sq = _Image.new("RGB", (size, size), (255, 255, 255))
+    sq.paste(img, ((size - img.size[0]) // 2, (size - img.size[1]) // 2))
+    img = sq
+    mask = ink_mask(img, "line")
+    sk = prune_spurs(skeletonize(ndi.median_filter(mask.astype(np.uint8), size=3).astype(bool)))
+    lines = trace_skeleton(sk)
+    out = {"ok": False, "svg": None, "rejected": None, "paths": 0, "length": 0,
+           "coverage": 0.0, "ink_iou": 0.0, "spur": 1.0, "raw_paths": 0,
+           "stroke": stroke, "fill": "none", "view_box": "0 0 512 512", "png": None}
+    if not lines:
+        out["rejected"] = "no_skeleton"
+        return out
+
+    def _render(svg_text):
+        import tempfile, os as _os
+        import resvg_py
+        fd, p = tempfile.mkstemp(suffix=".svg"); _os.close(fd)
+        open(p, "w", encoding="utf-8").write(svg_text)
+        b = resvg_py.svg_to_bytes(svg_path=p, width=size, height=size)
+        _os.unlink(p)
+        im = _Image.open(_io.BytesIO(bytes(b))).convert("RGBA")
+        bg = _Image.new("RGB", (size, size), (255, 255, 255))
+        bg.paste(im, mask=im.split()[3])
+        return bg
+
+    def _score(w):
+        sv = to_svg(lines, w, ink=ink, size=size)
+        rr = np.asarray(_render(sv).convert("L")) < 200
+        dd = ndi.binary_dilation(rr, np.ones((3, 3)))
+        cv = float(np.logical_and(dd, sk).sum()) / max(1, sk.sum())
+        io_ = float(np.logical_and(rr, mask).sum()) / max(1, np.logical_or(rr, mask).sum())
+        return sv, cv, io_
+
+    if stroke == "auto":
+        best = None
+        for w in (3, 4, 5, 6, 7):
+            sv, cv, io_ = _score(w)
+            if best is None or io_ > best[2]:
+                best = (w, sv, io_, cv)
+        stroke, raw_svg, iou, cover = best[0], best[1], best[2], best[3]
+    else:
+        raw_svg, cover, iou = _score(stroke)
+    lens = np.array([plen(l) for l in lines])
+    spur = float((lens < 25).sum()) / len(lens)
+    out.update(coverage=round(cover, 3), ink_iou=round(iou, 3), spur=round(spur, 3),
+               raw_paths=len(lines))
+    if cover < min_cover:
+        out["rejected"] = "coverage"; return out
+    if iou < min_iou:
+        out["rejected"] = "ink_iou"; return out
+    if spur > max_spur:
+        out["rejected"] = "spur"; return out
+    # ⚠️ ممنوع قص المسارات: القص بيمسح جزء من الرسم والمقياس يفضل "ناجح"
+    total = float(sum(plen(l) for l in lines))
+    out.update(length=int(total))
+    if len(lines) > cap_paths:
+        out["rejected"] = "too_many_paths"; return out
+    if total > cap_len:
+        out["rejected"] = "too_long"; return out
+    out.update(ok=True, svg=to_svg(lines, stroke, ink=ink, size=size),
+               paths=len(lines))
+    if return_png:
+        buf = _io.BytesIO(); _render(out["svg"]).save(buf, "PNG")
+        out["png"] = buf.getvalue()
+    return out

@@ -41,13 +41,27 @@
  .hist{margin-top:18px;font-size:13px}
  .hist div{padding:6px 0;border-bottom:1px solid #f0ece2;display:flex;gap:10px;cursor:pointer}
  .hist div:hover{background:#fffdf7}
+ .okb{color:#166534;font-weight:700}.nob{color:#b91c1c;font-weight:700}
 </style>
 <header>
   <h1>مكتبة SVG — العلامة</h1>
-  <nav><button id="tabC" class="on">تحويل صورة</button><button id="tabL">المكتبة</button></nav>
+  <nav><button id="tabG" class="on">توليد من وصف</button><button id="tabC">تحويل صورة</button><button id="tabL">المكتبة</button></nav>
 </header>
 <main>
- <section id="conv">
+ <section id="gen">
+  <div class="drop" style="text-align:right">
+    <b>اكتب وصف الرسمة</b>
+    <span class="muted">عربي أو إنجليزي. بنختار أقرب رسمة من مكتبتنا — من غير أي موديل، فالوصف اللي مالوش مطابقة بيترفض بأقرب ٣ اقتراحات.</span>
+    <textarea id="desc" rows="3" style="width:100%;margin-top:10px;padding:12px;border:1px solid #c9c2b2;border-radius:10px;font:inherit;resize:vertical" placeholder="مثال: دورق مخبري فيه سائل"></textarea>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap">
+      <button class="go" id="genbtn" style="margin:0">ولّد الرسمة</button>
+      <span class="muted" id="genhint">٦ نقاط بتتفحص أوتوماتيك قبل الحفظ</span>
+    </div>
+  </div>
+  <div id="genout"></div>
+  <div class="hist" id="genhist"></div>
+ </section>
+ <section id="conv" hidden>
   <div class="drop" id="drop">
     <b>اسحب صورة هنا أو اختارها</b>
     <span class="muted">PNG · JPG · WEBP — حتى ٢٠ ميجا. الناتج SVG بعقد الستايل بتاعنا.</span>
@@ -105,6 +119,51 @@ function show(j){
       <a class="dl" href="${j.svg_url}" download>نزّل الـSVG</a>
     </div></div>`;
 }
+function gateTable(g){
+  return '<table class="m">'+g.points.map(p=>
+    `<tr><td><span class="${p.pass?'okb':'nob'}">${p.pass?'ناجح':'راسب'}</span> ${p.name}</td>
+     <td><span dir="ltr">${p.value}</span> <span class="muted" dir="ltr">(${p.limit})</span></td></tr>`).join('')+'</table>';
+}
+async function generate(){
+  const desc=$('#desc').value.trim();
+  if(!desc){return;}
+  $('#genbtn').disabled=true;$('#genout').innerHTML='<p class="muted" style="margin-top:16px">بيدوّر…</p>';
+  try{
+    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({desc})});
+    const j=await r.json();
+    if(!j.ok){
+      const sug=(j.suggestions||[]).map(x=>`<span class="badge">${x.name_ar}</span>`).join(' ');
+      $('#genout').innerHTML=`<div class="result"><div></div><div>
+        <span class="badge">مرفوض</span>
+        <p><b>${j.reason||'مش قادر أولّد'}</b></p>
+        ${sug?'<p class="muted">أقرب حاجة عندنا:</p>'+sug:''}</div></div>`;
+    }else{
+      $('#genout').innerHTML=`<div class="result">
+        <img src="${j.svg_url}" alt="${j.name_ar}">
+        <div>
+          <span class="badge line">خط — يترسم تدريجيًا</span>
+          <span class="badge">${j.score} نقطة مطابقة</span>
+          <p><b>${j.name_ar}</b> <small class="muted" dir="ltr">${j.name_en||''}</small></p>
+          <p class="muted">الوصف: ${j.desc}</p>
+          <p class="muted">المطابقة: ${(j.why||[]).join(' · ')}</p>
+          ${gateTable(j.gate)}
+          <a class="dl" href="${j.svg_url}" download>نزّل الـSVG</a>
+        </div></div>`;
+    }
+  }catch(e){$('#genout').innerHTML='<p class="muted">فشل الاتصال: '+e+'</p>';}
+  $('#genbtn').disabled=false;
+  loadGen();
+}
+async function loadGen(){
+  const r=await fetch('/api/generated');const j=await r.json();
+  if(!j.items.length){$('#genhist').innerHTML='';return;}
+  $('#genhist').innerHTML='<b>آخر اللي اتولّد واتحفظ</b>'+j.items.slice(0,10).map(x=>
+    `<div onclick="location.href='/generated/${x.id}.svg'"><span>${x.name_ar}</span>
+     <span class="muted">${x.paths} مسار</span>
+     <span class="muted" style="margin-inline-start:auto">${x.desc}</span></div>`).join('');
+}
+$('#genbtn').onclick=generate;
+$('#desc').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))generate();};
 async function loadHist(){
   const r=await fetch('/api/jobs');const j=await r.json();
   if(!j.jobs.length){$('#hist').innerHTML='';return;}
@@ -132,11 +191,19 @@ async function loadLib(){
      <small>${a.ours?'بتاعتنا':'مرخّص'}</small></div>`).join('');
 }
 $('#q').oninput=()=>{clearTimeout(window._t);window._t=setTimeout(loadLib,250);};
-$('#tabC').onclick=()=>{$('#tabC').classList.add('on');$('#tabL').classList.remove('on');$('#conv').hidden=false;$('#lib').hidden=true;};
-$('#tabL').onclick=()=>{$('#tabL').classList.add('on');$('#tabC').classList.remove('on');$('#lib').hidden=false;$('#conv').hidden=true;loadLib();};
-loadHist();
+function tab(which){
+  ['G','C','L'].forEach(t=>{$('#tab'+t).classList.toggle('on',t===which);});
+  $('#gen').hidden=which!=='G';$('#conv').hidden=which!=='C';$('#lib').hidden=which!=='L';
+  if(which==='L')loadLib();if(which==='G')loadGen();
+}
+$('#tabG').onclick=()=>tab('G');
+$('#tabC').onclick=()=>tab('C');
+$('#tabL').onclick=()=>tab('L');
+loadHist();loadGen();
 const _q=new URLSearchParams(location.search);
-if(_q.get('tab')==='library'){$('#tabL').onclick();}
+if(_q.get('tab')==='library'){tab('L');}
+if(_q.get('tab')==='convert'){tab('C');}
+if(_q.get('desc')){$('#desc').value=_q.get('desc');tab('G');generate();}
 if(_q.get('job')){fetch('/api/jobs/'+_q.get('job')).then(r=>r.json()).then(show).catch(()=>{});}
 </script>
 </html>
