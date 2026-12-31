@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""svg.allama.online — صفحة تحويل + مكتبة.
+
+GET  /                     الصفحة
+GET  /health
+POST /api/convert          multipart: image=<file>  → يحوّل ويحفظ الحالة
+GET  /api/jobs             آخر التحويلات
+GET  /api/jobs/<id>        نتيجة تحويل واحدة
+GET  /jobs/<id>.svg        الملف
+GET  /jobs/<id>.png        المعاينة
+GET  /api/library?q=       بحث في مكتبة الأصول (assets.allama.online) + الأعداد
+"""
+import json, os, re, sys, threading, time, urllib.request, uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, parse_qs
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.environ.get("SVG_DATA", os.path.join(HERE, "data"))
+JOBS = os.path.join(DATA, "jobs")
+ASSETS = os.environ.get("ASSETS_BASE", "https://assets.allama.online")
+UA = {"User-Agent": "allama-svg-app/1.0 (+https://allama.online)"}
+PAGE = os.path.join(HERE, "index.html")
+_lock = threading.Lock()
+_cache = {"manifest": None, "at": 0.0}
+# حماية ديسك بس: سقف حجم (٢٠ ميجا) + سقف تحويلات في الساعة لكل IP.
+MAX_PER_HOUR = int(os.environ.get("MAX_PER_HOUR", "30"))
+_hits = {}
+
+
+def allowed(ip):
+    now = time.time()
+    with _lock:
+        q = [t for t in _hits.get(ip, []) if now - t < 3600]
+        if len(q) >= MAX_PER_HOUR:
+            _hits[ip] = q
+            return False
+        q.append(now)
+        _hits[ip] = q
+        return True
+
+
+def load_manifest():
+    with _lock:
+        if _cache["manifest"] and time.time() - _cache["at"] < 600:
+            return _cache["manifest"]
+    req = urllib.request.Request(ASSETS + "/manifest", headers=UA)
+    man = json.loads(urllib.request.urlopen(req, timeout=120).read())
+    with _lock:
+        _cache["manifest"] = man
+        _cache["at"] = time.time()
+    return man
+
+
+def library_stats(man):
+    svg = [a for a in man["assets"] if a.get("mime") == "image/svg+xml"]
+    ours = [a for a in svg if a.get("license") == "OURS"]
+    lic = [a for a in svg if a.get("license") in ("MIT", "ISC")]
+    return {"svg_total": len(svg), "ours": len(ours), "licensed": len(lic),
+            "by_type": {"illustrations": sum(1 for a in svg if a["type"] == "illustrations"),
+                        "icons": sum(1 for a in svg if a["type"] == "icons")}}
+
+
+def search_library(q, limit=60):
+    man = load_manifest()
+    st = library_stats(man)
+    ql = (q or "").strip().lower()
+    out = []
+    for a in man["assets"]:
+        if a.get("mime") != "image/svg+xml":
+            continue
+        hay = " ".join([a["id"], a.get("name_ar") or "", a.get("name_en") or "",
+                        " ".join(a.get("tags_ar") or []), " ".join(a.get("tags_en") or [])]).lower()
+        if ql and ql not in hay:
+            continue
+        out.append({"id": a["id"], "type": a["type"], "name_ar": a.get("name_ar"),
+                    "name_en": a.get("name_en"), "license": a.get("license"),
+                    "ours": a.get("license") == "OURS", "url": a.get("url")})
+        if len(out) >= limit:
+            break
+    return {"query": ql, "count": len(out), "stats": st, "assets": out}
+
+
+def save_job(job):
+    os.makedirs(JOBS, exist_ok=True)
+    p = os.path.join(JOBS, job["id"] + ".json")
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump(job, fh, ensure_ascii=False, indent=1)
+
+
+def list_jobs(limit=30):
+    if not os.path.isdir(JOBS):
+        return []
+    fs = [f for f in os.listdir(JOBS) if f.endswith(".json")]
+    fs.sort(reverse=True)
+    out = []
+    for f in fs[:limit]:
+        try:
+            out.append(json.load(open(os.path.join(JOBS, f), encoding="utf-8")))
+        except Exception:
+            pass
+    return out
+
+
+class H(BaseHTTPRequestHandler):
+    def _send(self, code, body, ctype="application/json; charset=utf-8", extra=None):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _json(self, code, obj):
+        self._send(code, json.dumps(obj, ensure_ascii=False).encode())
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        p, qs = u.path, parse_qs(u.query)
+        if p in ("/", "/index.html"):
+            return self._send(200, open(PAGE, "rb").read(), "text/html; charset=utf-8")
+        if p == "/health":
+            try:
+                st = library_stats(load_manifest())
+            except Exception as e:
+                st = {"error": repr(e)[:80]}
+            return self._json(200, {"status": "ok", "jobs": len(list_jobs(1000)), "library": st})
+        if p == "/api/jobs":
+            return self._json(200, {"jobs": list_jobs()})
+        m = re.match(r"^/api/jobs/([A-Za-z0-9-]+)$", p)
+        if m:
+            f = os.path.join(JOBS, m.group(1) + ".json")
+            if not os.path.exists(f):
+                return self._json(404, {"error": "no_such_job"})
+            return self._json(200, json.load(open(f, encoding="utf-8")))
+        m = re.match(r"^/jobs/([A-Za-z0-9-]+)\.(svg|png)$", p)
+        if m:
+            f = os.path.join(JOBS, m.group(1) + "." + m.group(2))
+            if not os.path.exists(f):
+                return self._json(404, {"error": "no_file"})
+            ct = "image/svg+xml" if m.group(2) == "svg" else "image/png"
+            return self._send(200, open(f, "rb").read(), ct)
+        if p == "/api/library":
+            try:
+                return self._json(200, search_library(qs.get("q", [""])[0],
+                                                      int(qs.get("limit", ["60"])[0])))
+            except Exception as e:
+                return self._json(503, {"error": "library_unreachable", "detail": repr(e)[:120]})
+        return self._json(404, {"error": "not_found"})
+
+    def do_POST(self):
+        u = urlparse(self.path)
+        if u.path != "/api/convert":
+            return self._json(404, {"error": "not_found"})
+        ctype = self.headers.get("Content-Type", "")
+        length = int(self.headers.get("Content-Length") or 0)
+        if length <= 0 or length > 20 * 1024 * 1024:
+            return self._json(400, {"error": "bad_size", "max_mb": 20})
+        ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
+        if not allowed(ip):
+            return self._json(429, {"error": "rate_limited", "per_hour": MAX_PER_HOUR})
+        body = self.rfile.read(length)
+        m = re.search(r'boundary="?([^";]+)"?', ctype)
+        if "multipart/form-data" not in ctype or not m:
+            return self._json(400, {"error": "need_multipart"})
+        boundary = ("--" + m.group(1)).encode()
+        parts = body.split(boundary)
+        data = None
+        for part in parts:
+            if b"filename=" in part:
+                idx = part.find(b"\r\n\r\n")
+                if idx > 0:
+                    data = part[idx + 4:].rstrip(b"\r\n--")
+                    break
+        if not data:
+            return self._json(400, {"error": "no_file"})
+        job_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+        job = {"id": job_id, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+               "bytes_in": len(data)}
+        try:
+            sys.path.insert(0, HERE)
+            import convert as conv
+            res = conv.convert(data, JOBS, job_id)
+        except Exception as e:
+            res = {"ok": False, "error": "crash", "detail": repr(e)[:200]}
+        job.update(res)
+        if res.get("ok"):
+            job["svg_url"] = "/jobs/%s.svg" % job_id
+            job["png_url"] = "/jobs/%s.png" % job_id
+        save_job(job)
+        if not res.get("ok"):
+            return self._json(200 if res.get("error") == "missing_deps" else 422, job)
+        return self._json(200, job)
+
+    def log_message(self, *a):
+        pass
+
+
+if __name__ == "__main__":
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8100
+    os.makedirs(JOBS, exist_ok=True)
+    print("svg.allama.online on :%d · data %s" % (port, DATA))
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
