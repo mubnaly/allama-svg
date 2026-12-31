@@ -7,5 +7,5 @@
 <path d="M256.0 236.0 C256.1 237.6 257.0 242.6 256.8 245.8 C256.6 249.0 254.6 252.2 254.6 255.4 C254.7 258.6 257.1 261.6 257.4 265.1 C257.6 268.5 256.2 274.2 256.0 276.0" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="s1"/>
 <path d="M319.0 236.0 C318.9 237.5 318.1 241.9 318.3 245.1 C318.5 248.3 319.9 251.8 320.2 255.2 C320.5 258.6 320.4 261.9 320.2 265.3 C320.0 268.8 319.2 274.2 319.0 276.0" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="s1"/>
 <path d="M382.0 236.0 C381.8 237.8 380.9 243.3 380.9 246.7 C380.9 250.2 381.6 253.8 381.9 256.8 C382.3 259.9 382.8 261.7 382.9 264.9 C382.9 268.1 382.1 274.2 382.0 276.0" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="s1"/>
-<circle cx="319.0" cy="256.0" r="9.0" fill="none" class="s1"/>
+<circle cx="319.0" cy="256.0" r="9.0" fill="var(--chalk)" class="s1"/>
 </svg>

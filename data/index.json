@@ -48,7 +48,9 @@
     361.2,
     475.6
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "laboratory-flask"
   },
   {
    "id": "test-tube",
@@ -71,7 +73,9 @@
     308.0,
     370.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "test-tube"
   },
   {
    "id": "beaker",
@@ -94,7 +98,9 @@
     342.7,
     401.1
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "beaker"
   },
   {
    "id": "bunsen-burner",
@@ -117,7 +123,9 @@
     362.0,
     401.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "bunsen-burner"
   },
   {
    "id": "atom",
@@ -140,7 +148,9 @@
     416.0,
     391.5
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "atom"
   },
   {
    "id": "water-molecule",
@@ -163,7 +173,9 @@
     387.4,
     367.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "water-molecule"
   },
   {
    "id": "dna",
@@ -186,7 +198,9 @@
     362.0,
     332.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "dna"
   },
   {
    "id": "cell",
@@ -209,7 +223,9 @@
     406.2,
     407.6
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "cell"
   },
   {
    "id": "microscope",
@@ -232,7 +248,9 @@
     400.0,
     405.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "microscope"
   },
   {
    "id": "magnet",
@@ -255,7 +273,9 @@
     363.8,
     436.1
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "magnet"
   },
   {
    "id": "battery",
@@ -278,7 +298,9 @@
     353.4,
     333.2
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "battery"
   },
   {
    "id": "prism",
@@ -301,7 +323,9 @@
     450.0,
     385.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "prism"
   },
   {
    "id": "wave",
@@ -324,7 +348,9 @@
     432.0,
     364.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "wave"
   },
   {
    "id": "leaf-photosynthesis",
@@ -347,7 +373,9 @@
     402.0,
     386.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "leaf-photosynthesis"
   },
   {
    "id": "plant-root",
@@ -370,7 +398,9 @@
     432.0,
     392.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "plant-root"
   },
   {
    "id": "water-cycle",
@@ -393,7 +423,9 @@
     432.0,
     373.5
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "water-cycle"
   },
   {
    "id": "solar-system",
@@ -416,7 +448,9 @@
     448.0,
     357.9
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "solar-system"
   },
   {
    "id": "heart",
@@ -439,7 +473,9 @@
     366.0,
     396.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "heart"
   },
   {
    "id": "bacteria",
@@ -462,7 +498,9 @@
     404.0,
     296.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "bacteria"
   },
   {
    "id": "thermometer",
@@ -485,7 +523,9 @@
     302.0,
     398.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "thermometer"
   },
   {
    "id": "right-triangle",
@@ -508,7 +548,9 @@
     367.6,
     385.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "right-triangle"
   },
   {
    "id": "circle-radius",
@@ -531,7 +573,9 @@
     407.1,
     405.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "circle-radius"
   },
   {
    "id": "axes",
@@ -554,7 +598,9 @@
     420.0,
     407.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "axes"
   },
   {
    "id": "parabola",
@@ -577,7 +623,9 @@
     420.0,
     387.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "parabola"
   },
   {
    "id": "bar-chart",
@@ -600,7 +648,9 @@
     420.0,
     401.6
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "bar-chart"
   },
   {
    "id": "pie-chart",
@@ -623,7 +673,9 @@
     406.6,
     407.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "pie-chart"
   },
   {
    "id": "number-line",
@@ -646,7 +698,9 @@
     433.4,
     276.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "number-line"
   },
   {
    "id": "cube",
@@ -669,7 +723,9 @@
     363.2,
     357.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "cube"
   },
   {
    "id": "cylinder",
@@ -692,7 +748,9 @@
     367.3,
     466.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "cylinder"
   },
   {
    "id": "sphere",
@@ -715,7 +773,9 @@
     404.8,
     404.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "sphere"
   },
   {
    "id": "book",
@@ -738,7 +798,9 @@
     402.0,
     360.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "book"
   },
   {
    "id": "pencil",
@@ -761,7 +823,9 @@
     386.5,
     396.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "pencil"
   },
   {
    "id": "graduation-cap",
@@ -784,7 +848,9 @@
     430.0,
     373.2
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "graduation-cap"
   },
   {
    "id": "clock",
@@ -807,7 +873,9 @@
     407.2,
     406.9
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "clock"
   },
   {
    "id": "globe",
@@ -830,7 +898,9 @@
     407.0,
     407.1
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "globe"
   },
   {
    "id": "magnifier",
@@ -853,7 +923,9 @@
     412.0,
     402.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "magnifier"
   },
   {
    "id": "target",
@@ -876,7 +948,9 @@
     406.1,
     405.5
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "target"
   },
   {
    "id": "gear",
@@ -899,7 +973,9 @@
     390.1,
     390.2
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "gear"
   },
   {
    "id": "lightbulb",
@@ -922,7 +998,9 @@
     400.0,
     371.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "lightbulb"
   },
   {
    "id": "petri-dish",
@@ -945,7 +1023,9 @@
     407.3,
     450.7
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "petri-dish"
   },
   {
    "id": "pipette",
@@ -968,7 +1048,9 @@
     287.3,
     411.7
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "pipette"
   },
   {
    "id": "graduated-cylinder",
@@ -991,7 +1073,9 @@
     317.3,
     410.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "graduated-cylinder"
   },
   {
    "id": "funnel",
@@ -1014,7 +1098,9 @@
     392.7,
     380.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "funnel"
   },
   {
    "id": "balance-scale",
@@ -1037,7 +1123,9 @@
     406.3,
     381.6
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "balance-scale"
   },
   {
    "id": "spring",
@@ -1060,7 +1148,9 @@
     306.0,
     389.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "spring"
   },
   {
    "id": "pulley",
@@ -1083,7 +1173,9 @@
     357.0,
     357.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "pulley"
   },
   {
    "id": "lever",
@@ -1106,7 +1198,9 @@
     416.0,
     388.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "lever"
   },
   {
    "id": "inclined-plane",
@@ -1129,7 +1223,9 @@
     401.4,
     381.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "inclined-plane"
   },
   {
    "id": "pendulum",
@@ -1152,7 +1248,9 @@
     392.0,
     383.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "pendulum"
   },
   {
    "id": "circuit",
@@ -1175,7 +1273,9 @@
     373.1,
     373.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "circuit"
   },
   {
    "id": "resistor",
@@ -1198,7 +1298,9 @@
     416.0,
     297.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "resistor"
   },
   {
    "id": "magnetic-compass",
@@ -1221,7 +1323,9 @@
     406.0,
     406.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "magnetic-compass"
   },
   {
    "id": "convex-lens",
@@ -1244,7 +1348,9 @@
     452.0,
     402.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "convex-lens"
   },
   {
    "id": "eye",
@@ -1267,7 +1373,9 @@
     416.0,
     318.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "eye"
   },
   {
    "id": "brain",
@@ -1290,7 +1398,9 @@
     394.6,
     386.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "brain"
   },
   {
    "id": "lungs",
@@ -1313,7 +1423,9 @@
     390.9,
     411.6
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "lungs"
   },
   {
    "id": "bone",
@@ -1336,7 +1448,9 @@
     396.7,
     406.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "bone"
   },
   {
    "id": "virus",
@@ -1359,7 +1473,9 @@
     404.5,
     404.5
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "virus"
   },
   {
    "id": "flower",
@@ -1382,7 +1498,9 @@
     346.0,
     430.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "flower"
   },
   {
    "id": "tree",
@@ -1405,7 +1523,9 @@
     363.1,
     470.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "tree"
   },
   {
    "id": "cloud-rain",
@@ -1428,7 +1548,9 @@
     402.0,
     401.6
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "cloud-rain"
   },
   {
    "id": "moon-phases",
@@ -1451,7 +1573,9 @@
     476.3,
     320.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "moon-phases"
   },
   {
    "id": "angle",
@@ -1474,7 +1598,9 @@
     400.0,
     381.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "angle"
   },
   {
    "id": "protractor",
@@ -1497,7 +1623,9 @@
     426.0,
     341.5
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "protractor"
   },
   {
    "id": "ruler",
@@ -1520,7 +1648,9 @@
     423.1,
     301.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "ruler"
   },
   {
    "id": "drawing-compass",
@@ -1543,7 +1673,9 @@
     336.0,
     400.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "drawing-compass"
   },
   {
    "id": "calculator",
@@ -1566,7 +1698,9 @@
     363.2,
     413.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "calculator"
   },
   {
    "id": "fraction",
@@ -1589,7 +1723,9 @@
     403.3,
     323.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "fraction"
   },
   {
    "id": "venn",
@@ -1612,7 +1748,9 @@
     432.2,
     372.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "venn"
   },
   {
    "id": "matrix",
@@ -1635,7 +1773,9 @@
     393.6,
     383.5
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "matrix"
   },
   {
    "id": "sigma",
@@ -1658,7 +1798,9 @@
     330.0,
     373.1
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "sigma"
   },
   {
    "id": "square",
@@ -1681,7 +1823,9 @@
     373.4,
     373.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "square"
   },
   {
    "id": "parallelogram",
@@ -1704,7 +1848,9 @@
     392.1,
     373.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "parallelogram"
   },
   {
    "id": "trapezoid",
@@ -1727,7 +1873,9 @@
     401.2,
     373.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "trapezoid"
   },
   {
    "id": "pentagon",
@@ -1750,7 +1898,9 @@
     397.5,
     378.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "pentagon"
   },
   {
    "id": "hexagon",
@@ -1773,7 +1923,9 @@
     406.0,
     387.2
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "hexagon"
   },
   {
    "id": "cone",
@@ -1796,7 +1948,9 @@
     362.4,
     374.7
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "cone"
   },
   {
    "id": "pyramid",
@@ -1819,7 +1973,9 @@
     392.0,
     372.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "pyramid"
   },
   {
    "id": "sine-wave",
@@ -1842,7 +1998,9 @@
     430.0,
     390.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "sine-wave"
   },
   {
    "id": "scatter",
@@ -1865,7 +2023,9 @@
     421.3,
     407.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "scatter"
   },
   {
    "id": "coordinate-point",
@@ -1888,7 +2048,9 @@
     420.0,
     407.8
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "coordinate-point"
   },
   {
    "id": "triangle-area",
@@ -1911,7 +2073,9 @@
     399.1,
     373.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "triangle-area"
   },
   {
    "id": "histogram",
@@ -1934,7 +2098,9 @@
     420.0,
     401.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "histogram"
   },
   {
    "id": "chalkboard",
@@ -1959,7 +2125,9 @@
     433.3,
     400.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "chalkboard"
   },
   {
    "id": "backpack",
@@ -1982,7 +2150,9 @@
     336.0,
     385.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "backpack"
   },
   {
    "id": "desk",
@@ -2005,7 +2175,9 @@
     422.0,
     400.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "desk"
   },
   {
    "id": "desk-lamp",
@@ -2028,7 +2200,9 @@
     362.4,
     401.2
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "desk-lamp"
   },
   {
    "id": "bell",
@@ -2051,7 +2225,9 @@
     367.0,
     352.5
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "bell"
   },
   {
    "id": "trophy",
@@ -2074,7 +2250,9 @@
     336.3,
     397.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "trophy"
   },
   {
    "id": "medal",
@@ -2097,7 +2275,9 @@
     352.9,
     396.5
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "medal"
   },
   {
    "id": "certificate",
@@ -2120,7 +2300,9 @@
     413.0,
     396.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "certificate"
   },
   {
    "id": "folder",
@@ -2143,7 +2325,9 @@
     413.2,
     381.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "folder"
   },
   {
    "id": "envelope",
@@ -2166,7 +2350,9 @@
     423.0,
     351.3
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "envelope"
   },
   {
    "id": "speech-bubble",
@@ -2189,7 +2375,9 @@
     406.5,
     399.7
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "speech-bubble"
   },
   {
    "id": "checkmark",
@@ -2212,7 +2400,9 @@
     392.0,
     356.9
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "checkmark"
   },
   {
    "id": "cross-mark",
@@ -2235,7 +2425,9 @@
     362.0,
     362.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "cross-mark"
   },
   {
    "id": "star",
@@ -2258,7 +2450,9 @@
     398.2,
     377.1
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "star"
   },
   {
    "id": "hourglass",
@@ -2281,7 +2475,9 @@
     362.0,
     397.4
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "hourglass"
   },
   {
    "id": "sun",
@@ -2304,7 +2500,9 @@
     412.0,
     412.0
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "sun"
   },
   {
    "id": "cycle-arrows",
@@ -2327,7 +2525,9 @@
     409.6,
     377.7
    ],
-   "issues": []
+   "issues": [],
+   "level": "icon",
+   "concept": "cycle-arrows"
   },
   {
    "id": "person-standing",
@@ -2369,7 +2569,9 @@
     256,
     473
    ],
-   "real_size_cm": 170
+   "real_size_cm": 170,
+   "level": "icon",
+   "concept": "person-standing"
   },
   {
    "id": "person-seated",
@@ -2401,7 +2603,9 @@
     240.0,
     472.0
    ],
-   "real_size_cm": 130
+   "real_size_cm": 130,
+   "level": "icon",
+   "concept": "person-seated"
   },
   {
    "id": "person-pointing",
@@ -2431,7 +2635,9 @@
     256.0,
     475.0
    ],
-   "real_size_cm": 170
+   "real_size_cm": 170,
+   "level": "icon",
+   "concept": "person-pointing"
   },
   {
    "id": "person-holding",
@@ -2462,7 +2668,9 @@
     256.0,
     475.0
    ],
-   "real_size_cm": 170
+   "real_size_cm": 170,
+   "level": "icon",
+   "concept": "person-holding"
   },
   {
    "id": "mug",
@@ -2492,7 +2700,9 @@
     256.0,
     473.0
    ],
-   "real_size_cm": 9
+   "real_size_cm": 9,
+   "level": "icon",
+   "concept": "mug"
   },
   {
    "id": "person-thinking",
@@ -2523,7 +2733,9 @@
     240.0,
     472.0
    ],
-   "real_size_cm": 130
+   "real_size_cm": 130,
+   "level": "icon",
+   "concept": "person-thinking"
   },
   {
    "id": "person-on-phone",
@@ -2554,7 +2766,9 @@
     256.0,
     475.0
    ],
-   "real_size_cm": 170
+   "real_size_cm": 170,
+   "level": "icon",
+   "concept": "person-on-phone"
   },
   {
    "id": "phone",
@@ -2584,7 +2798,40 @@
     256.0,
     472.0
    ],
-   "real_size_cm": 15
+   "real_size_cm": 15,
+   "level": "icon",
+   "concept": "phone"
+  },
+  {
+   "id": "person-standing-illustration",
+   "concept": "person-standing",
+   "level": "illustration",
+   "name_ar": "شخصية واقفة (رسمة)",
+   "name_en": "standing person (illustration)",
+   "group": "عام",
+   "tags_ar": [
+    "شخصية",
+    "واقف",
+    "رسمة",
+    "illustration",
+    "person"
+   ],
+   "kind": "line-illustration",
+   "animation": "draw",
+   "bytes": 16178,
+   "paths": 98,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    62.0,
+    330.0,
+    472.0
+   ],
+   "anchor_point": [
+    256.0,
+    472.0
+   ],
+   "real_size_cm": 170
   }
  ]
 }

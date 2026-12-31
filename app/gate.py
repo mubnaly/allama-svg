@@ -83,14 +83,16 @@ def check(svg_text, kind="line-illustration"):
     else:
         bad2 = []
         for e in shapes:
-            if e.get("fill") not in ("none", None) and e.get("fill") != "":
-                bad2.append("fill=" + str(e.get("fill")))
+            fv = (e.get("fill") or "").strip()
+            # التعبئة إما مفيش، أو بلون الرسمة نفسه (var(--chalk))
+            if fv and fv.lower() not in ("none", "transparent") and not re.match(r"^var\(--chalk\b", fv):
+                bad2.append("fill=" + fv)
             # الحدّ يجي من stroke مباشرة أو من كلاس المكتبة s1..s6
             klass = (e.get("class") or "").split()
-            has_cls = any(c in ("s1", "s2", "s3", "s4", "s5", "s6") for c in klass)
+            has_cls = any(c in ("s1", "s2", "s3", "s4", "s5", "s6", "f1") for c in klass)
             if not (e.get("stroke") or has_cls or _tag(e) == "line"):
                 bad2.append("بلا stroke")
-        add("الحدّ والتعبئة", not bad2, ",".join(bad2[:3]) or "stroke + fill=none",
+        add("الحدّ والتعبئة", not bad2, ",".join(bad2[:3]) or "stroke + fill=none/نفس اللون",
             "stroke لكل شكل وfill=none")
 
     # ٥) سقف الألوان (ألوان stroke/fill المختلفة)
@@ -120,12 +122,20 @@ def check(svg_text, kind="line-illustration"):
             v = (e.get(a) or "").strip()
             if re.match(r"^#[0-9A-Fa-f]{3,8}$", v):
                 hexes.add(v.upper())
-    fills = {(e.get("fill") or "").strip().lower() for e in shapes} - {"none", "transparent", ""}
+    # التعبئة مسموحة بلون الرسمة نفسه (var(--chalk)) — أي لون تاني مرفوض
+    fills = set()
+    for e in shapes:
+        v = (e.get("fill") or "").strip()
+        if v.lower() in ("none", "transparent", ""):
+            continue
+        if re.match(r"^var\(--chalk\b", v):
+            continue
+        fills.add(v.upper())
     classes = set()
     for e in shapes:
         for tok in (e.get("class") or "").split():
             classes.add(tok)
-    extra_cls = classes - {"s1"}
+    extra_cls = classes - {"s1", "f1"}
     grads = len(re.findall(r"<(linear|radial)Gradient", svg_text))
     one_color = (not hexes) and (not fills) and (not extra_cls) and grads == 0
     add("لون واحد (مفيش لون مدمج)",
