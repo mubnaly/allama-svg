@@ -50,6 +50,10 @@ Type=simple
 WorkingDirectory=${WEB}
 Environment=SVG_DATA=${APP}
 Environment=ASSETS_BASE=https://assets.allama.online
+# البورت لازم يبقى عنوان يوصله منه كونتينر nginx. الافتراضي في server.py هو
+# 0.0.0.0، بس الاعتماد على افتراضي في الكود بيقع بصمت أول ما حد يحط
+# SVG_HOST=127.0.0.1 هنا — وده بالظبط اللي عمل 502 على api_server.py.
+Environment=SVG_HOST=0.0.0.0
 ExecStart=${APP}/venv/bin/python ${WEB}/server.py ${PORT}
 Restart=always
 User=www-data
