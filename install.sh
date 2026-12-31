@@ -21,7 +21,15 @@ echo "== البورت: $PORT"
 
 echo "== الملفات → $WEB و $APP"
 sudo mkdir -p "$WEB" "$APP/jobs" "$APP/venv"
-sudo cp "$SRC/server.py" "$SRC/convert.py" "$SRC/strokepath.py" "$SRC/index.html" "$WEB/"
+sudo cp "$SRC"/app/*.py "$SRC/index.html" "$WEB/" 2>/dev/null || \
+  sudo cp "$SRC"/app/*.py "$WEB/"
+sudo cp "$SRC/app/index.html" "$WEB/" 2>/dev/null || true
+# بيانات المكتبة المحلية — من غيرها /api/generate بيرجع library_missing
+if [ -d "$SRC/data" ]; then
+  sudo mkdir -p "$WEB/data"
+  sudo cp -r "$SRC/data/." "$WEB/data/"
+  echo "== data: $(ls "$WEB/data/svg" 2>/dev/null | wc -l) رسمة + index.json"
+fi
 sudo cp "$SRC/requirements.txt" "$WEB/"
 sudo chown -R www-data:www-data "$WEB" "$APP" 2>/dev/null || true
 

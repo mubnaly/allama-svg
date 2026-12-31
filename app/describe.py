@@ -21,8 +21,14 @@ def toks(s):
     return [t for t in norm(s).split() if t and t not in STOP and len(t) > 1]
 
 
+class LibraryMissing(Exception):
+    """الفهرس المحلي مش موجود — السيرفر بيحوّلها لرد JSON مش 502."""
+
+
 def load_index(data_dir):
     p = os.path.join(data_dir, "index.json")
+    if not os.path.exists(p):
+        raise LibraryMissing("مفيش فهرس محلي: %s — انسخ data/ مع النشر" % p)
     with open(p, encoding="utf-8") as f:
         d = json.load(f)
     return d["assets"] if isinstance(d, dict) else d
@@ -62,8 +68,14 @@ def describe(text, data_dir, min_score=2, kind="line-icon"):
     if not qt:
         out["reason"] = "وصف فاضي"
         return out
+    try:
+        index = load_index(data_dir)
+    except LibraryMissing as e:
+        out["reason"] = str(e)
+        out["reason_code"] = "library_missing"
+        return out
     ranked = []
-    for e in load_index(data_dir):
+    for e in index:
         s, why = score(e, qt)
         if s:
             ranked.append((s, e, why))

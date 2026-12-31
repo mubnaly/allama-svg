@@ -140,6 +140,14 @@ class H(BaseHTTPRequestHandler):
         self._send(code, json.dumps(obj, ensure_ascii=False).encode())
 
     def do_GET(self):
+        try:
+            return self._get()
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            return self._json(500, {"error": "unhandled", "detail": repr(e)[:300]})
+
+    def _get(self):
         u = urlparse(self.path)
         p, qs = u.path, parse_qs(u.query)
         if p in ("/", "/index.html"):
@@ -218,9 +226,13 @@ class H(BaseHTTPRequestHandler):
         ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
         if not allowed(ip):
             return self._json(429, {"error": "rate_limited", "per_hour": MAX_PER_HOUR})
-        r = describe_mod.describe(desc, DATA)
+        try:
+            r = describe_mod.describe(desc, DATA)
+        except Exception as e:
+            return self._json(500, {"error": "describe_crashed", "detail": repr(e)[:200]})
         if not r.get("ok"):
             return self._json(200, {"ok": False, "reason": r.get("reason"),
+                                    "reason_code": r.get("reason_code"),
                                     "suggestions": r.get("suggestions", [])})
         g = gate_mod.check(r["svg"], "line-icon")
         res = {"ok": bool(g["ok"]), "id": r["id"], "name_ar": r["name_ar"],
@@ -321,6 +333,14 @@ class H(BaseHTTPRequestHandler):
         return self._json(200, res)
 
     def do_POST(self):
+        try:
+            return self._post()
+        except Exception as e:                      # مفيش رد فاضي ولا HTML
+            import traceback
+            traceback.print_exc()
+            return self._json(500, {"error": "unhandled", "detail": repr(e)[:300]})
+
+    def _post(self):
         u = urlparse(self.path)
         if u.path == "/api/compose":
             return self._do_compose()

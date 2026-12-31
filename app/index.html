@@ -79,6 +79,16 @@
 </main>
 <script>
 const $=s=>document.querySelector(s);
+// أي رد مش JSON (502 من Cloudflare مثلاً) بيبقى رسالة مفهومة مش SyntaxError
+async function readJson(r){
+  const t=await r.text();
+  try{return JSON.parse(t);}catch(e){
+    return {ok:false,_notJson:true,status:r.status,
+            reason:(r.status>=500?'السيرفر رجّع '+r.status+' بدل JSON — الخدمة واقعة أو الـendpoint بيرمي':
+                    'رد غير متوقع ('+r.status+')'),
+            _raw:t.slice(0,200)};
+  }
+}
 let picked=null;
 $('#pick').onclick=()=>$('#file').click();
 $('#file').onchange=e=>{picked=e.target.files[0];if(picked){$('#fname').textContent=picked.name;upload();}};
@@ -91,7 +101,7 @@ async function upload(){
   const fd=new FormData();fd.append('image',picked);
   try{
     const r=await fetch('/api/convert',{method:'POST',body:fd});
-    const j=await r.json();show(j);
+    const j=await readJson(r);show(j);
   }catch(e){$('#out').innerHTML='<p class="muted">فشل الاتصال: '+e+'</p>';}
   loadHist();
 }
@@ -130,7 +140,7 @@ async function generate(){
   $('#genbtn').disabled=true;$('#genout').innerHTML='<p class="muted" style="margin-top:16px">بيدوّر…</p>';
   try{
     const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({desc})});
-    const j=await r.json();
+    const j=await readJson(r);
     if(!j.ok){
       const sug=(j.suggestions||[]).map(x=>`<span class="badge">${x.name_ar}</span>`).join(' ');
       $('#genout').innerHTML=`<div class="result"><div></div><div>
@@ -155,7 +165,8 @@ async function generate(){
   loadGen();
 }
 async function loadGen(){
-  const r=await fetch('/api/generated');const j=await r.json();
+  const r=await fetch('/api/generated');const j=await readJson(r);
+  if(j._notJson){$('#genhist').innerHTML='';return;}
   if(!j.items.length){$('#genhist').innerHTML='';return;}
   $('#genhist').innerHTML='<b>آخر اللي اتولّد واتحفظ</b>'+j.items.slice(0,10).map(x=>
     `<div onclick="location.href='/generated/${x.id}.svg'"><span>${x.name_ar}</span>
@@ -175,7 +186,7 @@ async function loadHist(){
 async function loadLib(){
   const q=$('#q').value;
   const r=await fetch('/api/library?limit=60&q='+encodeURIComponent(q));
-  const j=await r.json();
+  const j=await readJson(r);
   if(j.error){$('#libgrid').innerHTML='<p class="muted">المكتبة مش متاحة دلوقتي: '+j.detail+'</p>';return;}
   const s=j.stats;
   const f=n=>Number(n).toLocaleString('en-US').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
