@@ -6,6 +6,7 @@
   POST /ingest · Authorization: Bearer <token> · multipart/form-data
   جزء `file` = ملف SVG · وإجباري: type · license · source_url · author
   الرد: 201 {id, deduped, url} — والرفع المتكرر آمن (200 deduped:true)
+  ملاحظة: مفيش tags — الوسم اتشال بقرار، فـ/concept مش هيلاقيهم؛ /search بالاسم بس.
 
 التوكن: من `/etc/allama-assets/token` على الهوست. **مطبوعش ولا بيتبعت في أي رسالة.**
 
@@ -75,8 +76,8 @@ def main():
             "author": r["author"],
             "name_en": r.get("name_en") or "",
             "name_ar": arabic_for(r.get("name_en")) or r.get("name_en") or "",
-            "tags_en": ",".join(r.get("tags_en") or []),
-            "tags_ar": ",".join(r.get("tags_ar") or []),
+            # الوسم متشال: معاينة المفاهيم طلعت مضلّلة (brain → ذكاء-اصطناعي،
+            # و١٢ من ٢٩ بلا وسم). الأصول بتترفع بالاسم بس؛ الوسم يتأجل.
             "meta": json.dumps(dict(r.get("meta") or {}, kind="traced",
                                     animation="fade", set=(r.get("meta") or {}).get("set", "traced-pilot")),
                                ensure_ascii=False),
