@@ -118,15 +118,17 @@ async function loadLib(){
   const j=await r.json();
   if(j.error){$('#libgrid').innerHTML='<p class="muted">المكتبة مش متاحة دلوقتي: '+j.detail+'</p>';return;}
   const s=j.stats;
+  const f=n=>Number(n).toLocaleString('en-US').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   $('#libstats').innerHTML=`
-    <div class="stat"><b>${s.svg_total.toLocaleString('ar-EG')}</b><span>إجمالي SVG</span></div>
-    <div class="stat"><b class="ours">${s.ours}</b><span>بتاعتنا (OURS)</span></div>
-    <div class="stat"><b>${s.licensed.toLocaleString('ar-EG')}</b><span>مرخّصة (Lucide/Tabler)</span></div>
-    <div class="stat"><b>${j.count}</b><span>نتايج البحث</span></div>`;
+    <div class="stat"><b>${f(s.svg_total)}</b><span>إجمالي SVG</span></div>
+    <div class="stat"><b class="ours">${f(s.ours)}</b><span>بتاعتنا (OURS)</span></div>
+    <div class="stat"><b>${f(s.licensed)}</b><span>مرخّصة (Lucide/Tabler)</span></div>
+    <div class="stat"><b>${f(j.count)}</b><span>نتايج البحث</span></div>`;
   $('#libgrid').innerHTML=j.assets.map(a=>`<div class="card">
      <img loading="lazy" src="${a.url}">
-     <b class="${a.ours?'ours':''}">${a.name_ar||a.id}</b>
-     <small>${a.ours?'بتاعتنا':'مرخّص'} · ${a.id}</small></div>`).join('');
+     <b class="${a.ours?'ours':''}">${a.title}</b>
+     <small dir="ltr">${a.sub}</small>
+     <small>${a.ours?'بتاعتنا':'مرخّص'}</small></div>`).join('');
 }
 $('#q').oninput=()=>{clearTimeout(window._t);window._t=setTimeout(loadLib,250);};
 $('#tabC').onclick=()=>{$('#tabC').classList.add('on');$('#tabL').classList.remove('on');$('#conv').hidden=false;$('#lib').hidden=true;};

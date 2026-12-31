@@ -12,6 +12,8 @@ GET  /jobs/<id>.png        المعاينة
 GET  /api/library?q=       بحث في مكتبة الأصول (assets.allama.online) + الأعداد
 """
 import json, os, re, sys, threading, time, urllib.request, uuid
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arabic_name import arabic_for
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -73,9 +75,14 @@ def search_library(q, limit=60):
                         " ".join(a.get("tags_ar") or []), " ".join(a.get("tags_en") or [])]).lower()
         if ql and ql not in hay:
             continue
-        out.append({"id": a["id"], "type": a["type"], "name_ar": a.get("name_ar"),
-                    "name_en": a.get("name_en"), "license": a.get("license"),
-                    "ours": a.get("license") == "OURS", "url": a.get("url")})
+        ours = a.get("license") == "OURS"
+        en = a.get("name_en") or a["id"].split("_", 1)[-1].replace("-", " ")
+        # الاسم العربي: لأصولنا بنثق في الاسم المحرَّر، ولغيرنا بنولّده من الإنجليزي.
+        # لو التوليد مش متأكد، بنعرض الإنجليزي — الإنجليزي الغلط أهون من العربي الغلط.
+        title = (a.get("name_ar") or en) if ours else (arabic_for(en) or en)
+        out.append({"id": a["id"], "type": a["type"], "title": title, "sub": en,
+                    "name_ar": a.get("name_ar"), "name_en": en,
+                    "license": a.get("license"), "ours": ours, "url": a.get("url")})
         if len(out) >= limit:
             break
     return {"query": ql, "count": len(out), "stats": st, "assets": out}
