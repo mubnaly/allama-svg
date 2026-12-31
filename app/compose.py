@@ -163,7 +163,7 @@ ANCHORS = {
 }
 
 
-def compose(plan, data_dir, ink=None, stroke=None):
+def compose(plan, data_dir, ink=None, stroke=None, require_anchor=True):
     size = int(plan.get("size", 512))
     keep_fills = bool(plan.get("keep_fills", True))
     cls = plan.get("class", "s1")
@@ -183,9 +183,21 @@ def compose(plan, data_dir, ink=None, stroke=None):
         ap = p.get("anchor_point")
         if ap and len(ap) == 2:
             ax, ay = float(ap[0]), float(ap[1])   # نقطة صريحة بإحداثيات الجزء نفسه
+        elif require_anchor:
+            # الـbbox بيغلط لو الجزء فيه أكتر من جسم — بنرفض بدل ما نخمّن
+            return {"ok": False, "error": "missing_anchor_point", "svg": None,
+                    "parts": used, "missing": [pid] + missing,
+                    "note": "الجزء %s بلا anchor_point — الارتكاز من الميتاداتا، مش من الحدود" % pid}
         else:
             ax, ay = ANCHORS.get(p.get("anchor", "bottom-center"), ANCHORS["bottom-center"])(b)
-        sc = float(p.get("scale", 1.0))
+        # المقياس: من المقاس الحقيقي لو موجود، وإلا من scale المكتوب
+        rs = p.get("real_size_cm")
+        world = plan.get("world_height_cm")
+        if rs and world:
+            bh = max(1e-6, b[3] - b[1])
+            sc = (float(rs) / float(world) * size) / bh
+        else:
+            sc = float(p.get("scale", 1.0))
         sx = -sc if p.get("mirror") else sc
         sy = sc
         tx = float(p.get("x", size / 2)) - ax * sx
