@@ -2833,6 +2833,37 @@
    ],
    "real_size_cm": 170,
    "note": "مرجع تجربة — مش أساس للمستوى التاني"
+  },
+  {
+   "id": "person-standing-l15",
+   "concept": "person-standing",
+   "level": "level-1.5",
+   "name_ar": "شخصية واقفة (مستوى ١.٥)",
+   "name_en": "standing person (level 1.5)",
+   "group": "عام",
+   "tags_ar": [
+    "شخصية",
+    "واقف",
+    "مستوى ١.٥",
+    "person",
+    "standing"
+   ],
+   "kind": "line-lite",
+   "animation": "draw",
+   "bytes": 6874,
+   "paths": 30,
+   "colors": 1,
+   "bbox": [
+    186.0,
+    64.0,
+    326.0,
+    466.0
+   ],
+   "anchor_point": [
+    256.0,
+    464.0
+   ],
+   "real_size_cm": 170
   }
  ]
 }

@@ -15,6 +15,7 @@ SHAPES = ("path", "circle", "ellipse", "rect", "line", "polyline", "polygon")
 # حدود العقد — نوعين line: أيقونة صغيرة ورسمة كاملة
 CAPS = {
     "line-icon":         {"paths": 12,   "colors": 3},
+    "line-lite":         {"paths": 35,   "colors": 1},   # مستوى ١.٥
     "line-illustration": {"paths": 400,  "colors": 3},
     "traced":            {"paths": 2000, "colors": 32},
 }
