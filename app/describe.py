@@ -64,7 +64,7 @@ def score(entry, qt):
     for q in qt:
         if q in name_t or any(q in n or n in q for n in name_t if len(n) > 3 and len(q) > 3):
             s += 3; why.append("اسم:" + q)
-        elif q in tags_t:
+        elif q in tags_t or any(q in t or t in q for t in tags_t if len(t) > 3 and len(q) > 3):
             s += 2; why.append("وسم:" + q)
         elif q in grp_t:
             s += 1; why.append("مجموعة:" + q)

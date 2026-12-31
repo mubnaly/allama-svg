@@ -134,11 +134,20 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
         res["ok"] = False
         return res
     if wants_person and not has_person:
-        res["missing"] = unmatched + ["شخصية"]
-        res["reason"] = "الوصف عن شخص، ومفيش جزء شخصية في المكتبة"
-        res["reason_code"] = "no_person_part"
-        res["ok"] = False
-        return res
+        # مفيش مطابقة لشخصية، بس المكتبة فيها شخصيات: ناخد أقرب وضعية ونكمّل
+        index = D.load_index(data_dir)
+        by_id = {e["id"]: e for e in index}
+        low_p = D.norm(desc)
+        pose = "person-standing"
+        if any(w in low_p for w in ("قاعد", "قاعده", "جالس", "seated", "sitting")):
+            pose = "person-seated"
+        elif any(w in low_p for w in ("بيشاور", "يشاور", "بيشير", "pointing")):
+            pose = "person-pointing"
+        if pose in by_id:
+            chosen["__generic__"] = {"pos": 0, "entry": by_id[pose],
+                                     "kind": "name", "tokens": set()}
+            has_person = True
+            res["generic_person"] = True
     res["missing"] = unmatched
     if unmatched:
         res["missing_note"] = "مش عندنا: " + "، ".join(unmatched)
@@ -154,14 +163,23 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
             name_tokens |= c["tokens"]
     # دقة أهم من تغطية: جزء الوسم بيتشال إلا لو هو الشخصية
     keep = [c for c in chosen.values()
-            if c["kind"] == "name" or c["entry"]["id"] == "person-standing"]
-    # وضعية واحدة بس: «قاعد» مع «واقف» في نفس الوصف → نختار اللي الوصف قاله
+            if c["kind"] == "name" or c["entry"]["id"].startswith("person-")]
+    # وضعية واحدة بس: أي وضعية محددة (قاعد/بيشاور) تشيل «واقف» الافتراضية
+    POSES = {"person-seated", "person-pointing", "person-holding"}
     ids = {c["entry"]["id"] for c in keep}
-    if "person-seated" in ids and "person-standing" in ids:
+    specific = ids & POSES
+    if specific and "person-standing" in ids:
+        keep = [c for c in keep if c["entry"]["id"] != "person-standing"]
+        ids = {c["entry"]["id"] for c in keep}
+    # وأكتر من وضعية محددة مع بعض: نختار اللي كلماته ظاهرة في الوصف
+    if len(ids & POSES) > 1:
         low_ = D.norm(desc)
-        seated_hit = any(w in low_ for w in ("قاعد", "قاعده", "جالس", "seated", "sitting"))
-        drop = "person-standing" if seated_hit else "person-seated"
-        keep = [c for c in keep if c["entry"]["id"] != drop]
+        words = {"person-seated": ("قاعد", "قاعده", "جالس", "seated", "sitting"),
+                 "person-pointing": ("بيشاور", "يشاور", "بيشير", "pointing"),
+                 "person-holding": ("ماسك", "بيمسك", "holding")}
+        ranked = sorted(ids & POSES,
+                        key=lambda i: -sum(1 for w in words.get(i, ()) if w in low_))
+        keep = [c for c in keep if c["entry"]["id"] not in ranked[1:]]
     keep.sort(key=lambda c: (c["pos"], c["entry"]["id"]))
     # وأي جزء كلماته مغطّية بالكامل بجزء تاني بيتشال («دورق مخبري» = دورق واحد)
     covered, picked = set(), []
