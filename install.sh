@@ -26,7 +26,11 @@ sudo mkdir -p "$WEB" "$APP/jobs" "$APP/venv"
 # and the page kept answering from whatever was already on the box.
 APPSRC="$SRC/app"
 [ -d "$APPSRC" ] || APPSRC="$SRC"
-sudo cp "$APPSRC/server.py" "$APPSRC/convert.py" "$APPSRC/strokepath.py" "$APPSRC/index.html" "$WEB/"
+# Every .py in app/, not a list. The list was missing arabic_name.py, and the
+# service died on "ModuleNotFoundError: No module named 'arabic_name'" while
+# looking perfectly installed.
+sudo cp "$APPSRC"/*.py "$WEB/"
+sudo cp "$APPSRC/index.html" "$WEB/"
 sudo cp "$APPSRC/requirements.txt" "$WEB/"
 sudo chown -R www-data:www-data "$WEB" "$APP" 2>/dev/null || true
 
