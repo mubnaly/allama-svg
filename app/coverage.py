@@ -18,7 +18,7 @@ ELEMENTS = {
                     "person-standing"),
     "lab-coat":    (["بالطو", "معطف", "lab coat"], None),
     # أشياء
-    "mug":         (["كوباية", "كوب", "فنجان", "mug", "cup"], None),
+    "mug":         (["كوباية", "كوب", "فنجان", "mug", "cup"], "mug"),
     "desk":        (["مكتب", "طاولة", "desk", "table"], "desk"),
     "chair":       (["كرسي", "chair"], None),
     "phone":       (["تليفون", "هاتف", "موبايل", "phone", "call"], None),
@@ -42,9 +42,9 @@ ELEMENTS = {
     "walking":     (["ماشي", "بيمشي", "walking"], None),
     "pointing":    (["بيشاور", "يشاور", "بيشير", "pointing"], "person-pointing"),
     "waving":      (["بيحرك ايده", "بيلوّح", "waving"], None),
-    "holding":     (["ماسك", "بيمسك", "شايل", "holding", "carrying"], None),
+    "holding":     (["ماسك", "بيمسك", "شايل", "holding", "carrying"], "person-holding"),
     "leaning":     (["متسند", "leaning"], None),
-    "thinking":    (["بيفكر", "thinking", "chin on"], None),
+    "thinking":    (["بيفكر", "تفكير", "thinking", "chin on"], "person-thinking"),
     "two-people":  (["اتنين", "two people"], "person-standing"),
 }
 

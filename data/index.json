@@ -2432,6 +2432,98 @@
     475.0
    ],
    "real_size_cm": 170
+  },
+  {
+   "id": "person-holding",
+   "name_ar": "شخصية ماسكة كوباية",
+   "name_en": "person holding a mug",
+   "group": "عام",
+   "tags_ar": [
+    "ماسك",
+    "بيمسك",
+    "شايل",
+    "holding",
+    "holding a mug",
+    "شخصية",
+    "كوباية"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 2457,
+   "paths": 11,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    69.0,
+    365.0,
+    475.0
+   ],
+   "anchor_point": [
+    256.0,
+    475.0
+   ],
+   "real_size_cm": 170
+  },
+  {
+   "id": "mug",
+   "name_ar": "كوباية",
+   "name_en": "mug",
+   "group": "عام",
+   "tags_ar": [
+    "كوباية",
+    "كوب",
+    "فنجان",
+    "مج",
+    "mug",
+    "cup"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 1192,
+   "paths": 2,
+   "colors": 1,
+   "bbox": [
+    211.0,
+    370.0,
+    320.0,
+    473.0
+   ],
+   "anchor_point": [
+    256.0,
+    473.0
+   ],
+   "real_size_cm": 9
+  },
+  {
+   "id": "person-thinking",
+   "name_ar": "شخصية بتفكر",
+   "name_en": "thinking person",
+   "group": "عام",
+   "tags_ar": [
+    "بيفكر",
+    "تفكير",
+    "thinking",
+    "شخصية",
+    "قاعد",
+    "كف تحت الذقن",
+    "chin on hand"
+   ],
+   "kind": "line-icon",
+   "animation": "draw",
+   "bytes": 2180,
+   "paths": 10,
+   "colors": 1,
+   "bbox": [
+    180.0,
+    122.0,
+    400.0,
+    472.0
+   ],
+   "anchor_point": [
+    240.0,
+    472.0
+   ],
+   "real_size_cm": 130
   }
  ]
 }

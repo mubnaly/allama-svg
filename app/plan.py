@@ -143,6 +143,10 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
             pose = "person-seated"
         elif any(w in low_p for w in ("بيشاور", "يشاور", "بيشير", "pointing")):
             pose = "person-pointing"
+        elif any(w in low_p for w in ("بيفكر", "تفكير", "thinking", "chin on")):
+            pose = "person-thinking"
+        elif any(w in low_p for w in ("ماسك", "بيمسك", "holding")):
+            pose = "person-holding"
         if pose in by_id:
             chosen["__generic__"] = {"pos": 0, "entry": by_id[pose],
                                      "kind": "name", "tokens": set()}
@@ -165,9 +169,13 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
     keep = [c for c in chosen.values()
             if c["kind"] == "name" or c["entry"]["id"].startswith("person-")]
     # وضعية واحدة بس: أي وضعية محددة (قاعد/بيشاور) تشيل «واقف» الافتراضية
-    POSES = {"person-seated", "person-pointing", "person-holding"}
+    POSES = {"person-seated", "person-pointing", "person-holding", "person-thinking"}
     ids = {c["entry"]["id"] for c in keep}
     specific = ids & POSES
+    # «ماسكة كوباية» فيها الكوباية: منحطّش كوباية تانية لوحدها
+    if "person-holding" in ids and "mug" in ids:
+        keep = [c for c in keep if c["entry"]["id"] != "mug"]
+        ids = {c["entry"]["id"] for c in keep}
     if specific and "person-standing" in ids:
         keep = [c for c in keep if c["entry"]["id"] != "person-standing"]
         ids = {c["entry"]["id"] for c in keep}
@@ -176,9 +184,13 @@ def plan(desc, data_dir, max_parts=4, min_score=2):
         low_ = D.norm(desc)
         words = {"person-seated": ("قاعد", "قاعده", "جالس", "seated", "sitting"),
                  "person-pointing": ("بيشاور", "يشاور", "بيشير", "pointing"),
-                 "person-holding": ("ماسك", "بيمسك", "holding")}
+                 "person-holding": ("ماسك", "بيمسك", "holding"),
+                 "person-thinking": ("بيفكر", "تفكير", "thinking", "chin on")}
+        PRIORITY = {"person-thinking": 4, "person-holding": 3,
+                    "person-pointing": 2, "person-seated": 1}
         ranked = sorted(ids & POSES,
-                        key=lambda i: -sum(1 for w in words.get(i, ()) if w in low_))
+                        key=lambda i: (-sum(1 for w in words.get(i, ()) if w in low_),
+                                       -PRIORITY.get(i, 0)))
         keep = [c for c in keep if c["entry"]["id"] not in ranked[1:]]
     keep.sort(key=lambda c: (c["pos"], c["entry"]["id"]))
     # وأي جزء كلماته مغطّية بالكامل بجزء تاني بيتشال («دورق مخبري» = دورق واحد)

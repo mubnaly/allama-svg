@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<style>.s1{stroke:var(--chalk,#F6F2E7)}.s2{stroke:var(--accent,#F2D06B)}.s3{stroke:var(--accent2,#7FD1C1)}.s4{stroke:var(--accent3,#F08A8A)}.s5{stroke:var(--accent4,#9BB7F0)}.s6{stroke:var(--accent5,#C9A227)}.f1{fill:var(--chalk,#F6F2E7)}.f2{fill:var(--accent,#F2D06B)}.f3{fill:var(--accent2,#7FD1C1)}.f4{fill:var(--accent3,#F08A8A)}.f5{fill:var(--accent4,#9BB7F0)}.f6{fill:var(--accent5,#C9A227)}</style>
+<defs><filter id="chalk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#chalk)">
+<path d="M218 372 L294 372 C297 372 299 375 299 378 L294 462 C293 468 288 471 282 471 L230 471 C224 471 219 468 218 462 L213 378 C213 375 215 372 218 372 Z" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299 392 C324 392 324 442 299 442" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<style>.s1{stroke:var(--chalk,#F6F2E7)}.s2{stroke:var(--accent,#F2D06B)}.s3{stroke:var(--accent2,#7FD1C1)}.s4{stroke:var(--accent3,#F08A8A)}.s5{stroke:var(--accent4,#9BB7F0)}.s6{stroke:var(--accent5,#C9A227)}.f1{fill:var(--chalk,#F6F2E7)}.f2{fill:var(--accent,#F2D06B)}.f3{fill:var(--accent2,#7FD1C1)}.f4{fill:var(--accent3,#F08A8A)}.f5{fill:var(--accent4,#9BB7F0)}.f6{fill:var(--accent5,#C9A227)}</style>
+<defs><filter id="chalk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#chalk)">
+<path d="M223 104 a33 33 0 1 0 66 0 a33 33 0 1 0 -66 0" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 135 L256 158" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 158 C212 148 300 148 300 158 L292 262 L220 262 Z" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 164 C194 196 192 240 198 276" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M191 284 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 164 C318 198 322 238 322 262" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 262 L344 262 C348 262 350 265 350 269 L350 300 C350 304 347 307 343 307 L307 307 C303 307 300 304 300 300 L300 269 C300 265 302 262 300 262 Z" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350 272 C364 272 364 296 350 296" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349 284 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 262 C222 316 216 400 212 470 L182 473" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284 262 C290 316 296 400 300 470 L330 473" fill="none" class="s1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
