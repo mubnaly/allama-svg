@@ -120,3 +120,30 @@ def arabic_for(name_en, max_len=40):
     if not re.search(r"[\u0600-\u06FF]", out):   # مفيش عربي في الناتج → سيب الإنجليزي
         return None
     return out if len(out) <= max_len else None
+
+# مفردات الصور المتتبَّعة (traced) — بتتولّد من الإنجليزي زي الباقي
+NOUN.update({
+    "laboratory": "معمل", "glassware": "أدوات زجاجية", "microscope": "ميكروسكوب",
+    "pencil": "قلم رصاص", "skeleton": "هيكل عظمي", "turbine": "توربين",
+    "wind": "رياح", "bacteria": "بكتيريا", "classroom": "فصل دراسي",
+    "desert": "صحراء", "flower": "زهرة", "gear": "ترس", "gears": "تروس",
+    "human": "بشري", "brain": "مخ", "library": "مكتبة", "books": "كتب",
+    "magnifying": "مكبّر", "glass": "زجاج", "magnet": "مغناطيس",
+    "mountain": "جبل", "range": "سلسلة", "ocean": "محيط", "wave": "موجة",
+    "waves": "أمواج", "river": "نهر", "ruler": "مسطرة", "solar": "شمسي",
+    "panel": "لوح", "panels": "ألواح", "telescope": "تلسكوب", "tree": "شجرة",
+    "cycle": "دورة", "anatomy": "تشريح", "portrait": "بورتريه",
+})
+
+# تراكيب من كلمتين — الترتيب في العربي معكوس، فبنكتبها كاملة
+PHRASE.update({
+    "laboratory glassware": "أدوات معمل زجاجية",
+    "wind turbine": "توربين هوائي",
+    "human brain": "مخ بشري",
+    "water cycle": "دورة الماء",
+    "ocean waves": "أمواج المحيط",
+    "solar panels": "ألواح شمسية",
+    "magnifying glass": "عدسة مكبّرة",
+    "mountain range": "سلسلة جبال",
+    "library books": "كتب مكتبة",
+})

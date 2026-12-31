@@ -34,8 +34,15 @@ def check(svg_text, kind="line-illustration"):
         root = ET.fromstring(svg_text)
         vb = root.get("viewBox", "")
         nums = [float(x) for x in re.split(r"[ ,]+", vb.strip()) if x]
-        square = len(nums) == 4 and abs(nums[2] - nums[3]) < 1 and nums[2] > 0
-        add("viewBox 512 مربّع", square, vb or "مفيش", "0 0 512 512")
+        if kind == "traced":
+            ok_vb = (len(nums) == 4 and nums[2] > 0 and nums[3] > 0
+                     and max(nums[2], nums[3]) <= 1024)
+            lim = "أي نسبة، أقصى ضلع 1024"
+        else:
+            ok_vb = len(nums) == 4 and abs(nums[2] - nums[3]) < 1 and nums[2] > 0
+            lim = "0 0 512 512"
+        add("viewBox مربّع 512" if kind != "traced" else "viewBox صالح (traced)",
+            ok_vb, vb or "مفيش", lim)
     except Exception as e:
         add("viewBox 512 مربّع", False, "XML غير صالح: %s" % e, "0 0 512 512")
         for n in ("مفيش عناصر ممنوعة", "سقف المسارات", "الحدّ والتعبئة",
@@ -86,7 +93,8 @@ def check(svg_text, kind="line-illustration"):
     for e in shapes:
         if _tag(e) == "path":
             d = (e.get("d") or "").strip()
-            if len(d) < 8 or d.count("L") + d.count("C") + d.count("A") < 1:
+            # أوامر SVG بتبقى كبيرة أو صغيرة (vtracer بيطلع نسبية: h v l c)
+            if len(d) < 8 or not re.search(r"[LlHhVvCcSsQqTtAa]", d):
                 empty += 1
     add("كل شكل له رسم", empty == 0, empty, "0 مسار فاضي")
 
