@@ -538,7 +538,7 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8100
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8100"))
     os.makedirs(JOBS, exist_ok=True)
     print("svg.allama.online on :%d · data %s" % (port, DATA))
     # 127.0.0.1 is unreachable from the nginx container that proxies this name, and
