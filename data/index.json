@@ -16,15 +16,16 @@
   "min_feature": 12,
   "wobble": 1.4
  },
- "count": 139,
+ "count": 149,
  "by_kind": {
-  "color": 21,
+  "color": 25,
   "line": 100,
   "line-icon": 8,
+  "line-variant": 6,
   "traced": 10
  },
  "by_group": {
-  "color": 2,
+  "color": 12,
   "traced": 29,
   "رياضيات": 31,
   "عام": 34,
@@ -54,7 +55,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "angle"
+   "concept": "angle",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_angle",
+    "at": "2027-01-01T12:06:43+0200"
+   }
   },
   {
    "id": "atom",
@@ -79,7 +101,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "atom"
+   "concept": "atom",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_atom_2",
+    "at": "2027-01-01T12:06:44+0200"
+   }
   },
   {
    "id": "axes",
@@ -104,7 +147,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "axes"
+   "concept": "axes",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_coordinate-axes_2",
+    "at": "2027-01-01T12:06:44+0200"
+   }
   },
   {
    "id": "backpack",
@@ -129,7 +193,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "backpack"
+   "concept": "backpack",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_backpack",
+    "at": "2027-01-01T12:06:44+0200"
+   }
   },
   {
    "id": "bacteria",
@@ -154,7 +239,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "bacteria"
+   "concept": "bacteria",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_bacteria_2",
+    "at": "2027-01-01T12:06:44+0200"
+   }
   },
   {
    "id": "balance-scale",
@@ -179,7 +285,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "balance-scale"
+   "concept": "balance-scale",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_balance-scale",
+    "at": "2027-01-01T12:06:45+0200"
+   }
   },
   {
    "id": "bar-chart",
@@ -204,7 +331,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "bar-chart"
+   "concept": "bar-chart",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_bar-chart",
+    "at": "2027-01-01T12:06:45+0200"
+   }
   },
   {
    "id": "battery",
@@ -229,7 +377,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "battery"
+   "concept": "battery",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_battery_2",
+    "at": "2027-01-01T12:06:45+0200"
+   }
   },
   {
    "id": "beaker",
@@ -254,7 +423,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "beaker"
+   "concept": "beaker",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_beaker_2",
+    "at": "2027-01-01T12:06:46+0200"
+   }
   },
   {
    "id": "bell",
@@ -279,7 +469,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "bell"
+   "concept": "bell",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_bell",
+    "at": "2027-01-01T12:06:46+0200"
+   }
   },
   {
    "id": "bone",
@@ -304,7 +515,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "bone"
+   "concept": "bone",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_bone",
+    "at": "2027-01-01T12:06:46+0200"
+   }
   },
   {
    "id": "book",
@@ -329,7 +561,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "book"
+   "concept": "book",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_open-book_2",
+    "at": "2027-01-01T12:06:46+0200"
+   }
   },
   {
    "id": "brain",
@@ -354,7 +607,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "brain"
+   "concept": "brain",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_brain_2",
+    "at": "2027-01-01T12:06:46+0200"
+   }
   },
   {
    "id": "bunsen-burner",
@@ -379,7 +653,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "bunsen-burner"
+   "concept": "bunsen-burner",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_bunsen-burner",
+    "at": "2027-01-01T12:06:47+0200"
+   }
   },
   {
    "id": "calculator",
@@ -404,7 +699,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "calculator"
+   "concept": "calculator",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_calculator",
+    "at": "2027-01-01T12:06:47+0200"
+   }
   },
   {
    "id": "cell",
@@ -429,7 +745,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cell"
+   "concept": "cell",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_cell_2",
+    "at": "2027-01-01T12:06:47+0200"
+   }
   },
   {
    "id": "certificate",
@@ -454,7 +791,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "certificate"
+   "concept": "certificate",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_certificate",
+    "at": "2027-01-01T12:06:47+0200"
+   }
   },
   {
    "id": "chalkboard",
@@ -481,7 +839,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "chalkboard"
+   "concept": "chalkboard",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_chalkboard",
+    "at": "2027-01-01T12:06:47+0200"
+   }
   },
   {
    "id": "checkmark",
@@ -506,7 +885,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "checkmark"
+   "concept": "checkmark",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_check-mark",
+    "at": "2027-01-01T12:06:47+0200"
+   }
   },
   {
    "id": "circle-radius",
@@ -531,7 +931,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "circle-radius"
+   "concept": "circle-radius",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_circle-and-radius",
+    "at": "2027-01-01T12:06:47+0200"
+   }
   },
   {
    "id": "circuit",
@@ -556,7 +977,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "circuit"
+   "concept": "circuit",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_electric-circuit",
+    "at": "2027-01-01T12:06:48+0200"
+   }
   },
   {
    "id": "clock",
@@ -581,7 +1023,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "clock"
+   "concept": "clock",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_clock_2",
+    "at": "2027-01-01T12:06:48+0200"
+   }
   },
   {
    "id": "cloud-rain",
@@ -606,7 +1069,377 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cloud-rain"
+   "concept": "cloud-rain",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_cloud-and-rain",
+    "at": "2027-01-01T12:06:48+0200"
+   }
+  },
+  {
+   "id": "clr_hand",
+   "concept": "hand",
+   "kind": "color",
+   "animation": "fade",
+   "usage": "background",
+   "group": "color",
+   "name_ar": "إيد بتشاور",
+   "name_en": "pointing hand",
+   "tags_ar": [
+    "إيد",
+    "كف",
+    "سيبابة",
+    "بتشاور",
+    "صورة",
+    "لون"
+   ],
+   "tags_en": [
+    "hand",
+    "pointing",
+    "finger",
+    "color",
+    "generated"
+   ],
+   "license": "OURS",
+   "source_url": null,
+   "paths": 22,
+   "bytes": 24867,
+   "colors": 21,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "لون كامل — ترسيم صورة مولّدة بـvtracer، مش رسم بإيد",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "layer_difference": 16,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.15,
+     "source_image": "gen-hand-v1.png",
+     "source_size": "1254x1254",
+     "traced_at_size": 1024
+    }
+   },
+   "source": "generated",
+   "variant_scan": {
+    "body": "#eeaf7b",
+    "coverage": 0.2337,
+    "family": 0,
+    "files": 0,
+    "why": "skin_body"
+   },
+   "classification": {
+    "cls": "body-part",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "body-part · إيد (بشرة) — اللون المقاس بشرة أو مساحة صغيرة، مفيش هدف آمن",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_pointing-hand",
+    "at": "2027-01-01T12:06:48+0200"
+   }
+  },
+  {
+   "id": "clr_hand__line",
+   "kind": "line-variant",
+   "variant_of": "clr_hand",
+   "colour": "line",
+   "colour_hex": "#111111",
+   "coverage": 0.2337,
+   "source": "generated",
+   "note": "fills removed, stroke #111111 2px",
+   "name_en": "clr_hand line",
+   "name_ar": "إيد بتشاور — خط",
+   "group": "color",
+   "tags_ar": [
+    "إيد",
+    "كف",
+    "سيبابة",
+    "بتشاور",
+    "صورة",
+    "لون"
+   ],
+   "bytes": 25593,
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "نسخة خط بس لرسمة مولّدة — مسموحة",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_pointing-hand-line-only",
+    "at": "2027-01-01T12:06:48+0200"
+   }
+  },
+  {
+   "id": "clr_labcoat",
+   "concept": "labcoat",
+   "kind": "color",
+   "animation": "fade",
+   "usage": "background",
+   "group": "color",
+   "name_ar": "دكتور بالبالطو",
+   "name_en": "doctor in lab coat",
+   "tags_ar": [
+    "دكتور",
+    "بالطو",
+    "سماعة",
+    "معمل",
+    "صورة",
+    "لون"
+   ],
+   "tags_en": [
+    "doctor",
+    "lab-coat",
+    "stethoscope",
+    "color",
+    "generated"
+   ],
+   "license": "OURS",
+   "source_url": null,
+   "paths": 258,
+   "bytes": 132854,
+   "colors": 231,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "لون كامل — ترسيم صورة مولّدة بـvtracer، مش رسم بإيد",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "layer_difference": 16,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.19,
+     "source_image": "gen-labcoat-v1.png",
+     "source_size": "1254x1254",
+     "traced_at_size": 1024
+    }
+   },
+   "source": "generated",
+   "variant_scan": {
+    "body": "#f9ba8a",
+    "coverage": 0.0166,
+    "family": 0,
+    "files": 0,
+    "why": "skin_body"
+   },
+   "classification": {
+    "cls": "figure",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "figure · معطف أبيض — اللون المقاس بشرة أو مساحة صغيرة، مفيش هدف آمن",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_doctor-in-lab-coat",
+    "at": "2027-01-01T12:06:49+0200"
+   }
+  },
+  {
+   "id": "clr_labcoat__line",
+   "kind": "line-variant",
+   "variant_of": "clr_labcoat",
+   "colour": "line",
+   "colour_hex": "#111111",
+   "coverage": 0.0166,
+   "source": "generated",
+   "note": "fills removed, stroke #111111 2px",
+   "name_en": "clr_labcoat line",
+   "name_ar": "دكتور بالبالطو — خط",
+   "group": "color",
+   "tags_ar": [
+    "دكتور",
+    "بالطو",
+    "سماعة",
+    "معمل",
+    "صورة",
+    "لون"
+   ],
+   "bytes": 141368,
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "نسخة خط بس لرسمة مولّدة — مسموحة",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_doctor-in-lab-coat-line-only",
+    "at": "2027-01-01T12:06:49+0200"
+   }
+  },
+  {
+   "id": "clr_laptop",
+   "concept": "laptop",
+   "kind": "color",
+   "animation": "fade",
+   "usage": "background",
+   "group": "color",
+   "name_ar": "لابتوب مفتوح",
+   "name_en": "open laptop",
+   "tags_ar": [
+    "لابتوب",
+    "كمبيوتر",
+    "شاشة",
+    "صورة",
+    "لون"
+   ],
+   "tags_en": [
+    "laptop",
+    "computer",
+    "screen",
+    "color",
+    "generated"
+   ],
+   "license": "OURS",
+   "source_url": null,
+   "paths": 223,
+   "bytes": 154543,
+   "colors": 97,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "لون كامل — ترسيم صورة مولّدة بـvtracer، مش رسم بإيد",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "layer_difference": 16,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.28,
+     "source_image": "gen-laptop-v1.png",
+     "source_size": "1254x1254",
+     "traced_at_size": 1024
+    }
+   },
+   "source": "generated",
+   "variant_scan": {
+    "body": "#8eb8ed",
+    "coverage": 0.0208,
+    "family": 0,
+    "files": 0,
+    "why": "body_too_small"
+   },
+   "classification": {
+    "cls": "object",
+    "variants": "yes",
+    "line_only": "generated",
+    "reason": "جسم أداة (شاشة اللابتوب) — ياخد نسخ",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_open-laptop",
+    "at": "2027-01-01T12:06:49+0200"
+   }
+  },
+  {
+   "id": "clr_laptop__line",
+   "kind": "line-variant",
+   "variant_of": "clr_laptop",
+   "colour": "line",
+   "colour_hex": "#111111",
+   "coverage": 0.0208,
+   "source": "generated",
+   "note": "fills removed, stroke #111111 2px",
+   "name_en": "clr_laptop line",
+   "name_ar": "لابتوب مفتوح — خط",
+   "group": "color",
+   "tags_ar": [
+    "لابتوب",
+    "كمبيوتر",
+    "شاشة",
+    "صورة",
+    "لون"
+   ],
+   "bytes": 161902,
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "نسخة خط بس لرسمة مولّدة — مسموحة",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_open-laptop-line-only",
+    "at": "2027-01-01T12:06:50+0200"
+   }
   },
   {
    "id": "clr_student",
@@ -633,7 +1466,7 @@
    "animation": "fade",
    "usage": "background",
    "group": "color",
-   "license": "generated-own",
+   "license": "OURS",
    "source_url": null,
    "paths": 429,
    "bytes": 220422,
@@ -671,6 +1504,60 @@
      "traced_at_size": 1024,
      "approved_by": "محمد عبر الماين 2026-12-31"
     }
+   },
+   "source": "generated",
+   "variant_scan": {
+    "body": "#f9c9a9",
+    "coverage": 0.0092,
+    "family": 0,
+    "files": 0,
+    "why": "skin_body"
+   },
+   "classification": {
+    "cls": "figure",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "figure · طالب — اللون المقاس بشرة أو مساحة صغيرة، مفيش هدف آمن",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_student-in-uniform-with-backpack",
+    "at": "2027-01-01T12:06:50+0200"
+   }
+  },
+  {
+   "id": "clr_student__line",
+   "kind": "line-variant",
+   "variant_of": "clr_student",
+   "colour": "line",
+   "colour_hex": "#111111",
+   "coverage": 0.0092,
+   "source": "generated",
+   "note": "fills removed, stroke #111111 2px",
+   "name_en": "clr_student line",
+   "name_ar": "طالب — خط",
+   "group": "color",
+   "tags_ar": [
+    "طالب",
+    "تلميذ",
+    "حقيبة",
+    "زي مدرسي",
+    "صورة",
+    "لون"
+   ],
+   "bytes": 234579,
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "نسخة خط بس لرسمة مولّدة — مسموحة",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_student-in-uniform-with-backpack-line-on",
+    "at": "2027-01-01T12:06:50+0200"
    }
   },
   {
@@ -696,7 +1583,7 @@
    "animation": "fade",
    "usage": "background",
    "group": "color",
-   "license": "generated-own",
+   "license": "OURS",
    "source_url": null,
    "paths": 403,
    "bytes": 197858,
@@ -734,6 +1621,175 @@
      "traced_at_size": 1024,
      "approved_by": "محمد عبر الماين 2026-12-31"
     }
+   },
+   "source": "generated",
+   "variant_scan": {
+    "body": "#b8d2f0",
+    "coverage": 0.0275,
+    "family": 0,
+    "files": 0,
+    "why": "body_too_small"
+   },
+   "classification": {
+    "cls": "figure",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "figure · مدرس وسبورة — اللون المقاس بشرة أو مساحة صغيرة، مفيش هدف آمن",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_teacher-standing-at-the-blackboard",
+    "at": "2027-01-01T12:06:51+0200"
+   }
+  },
+  {
+   "id": "clr_teacher-board__line",
+   "kind": "line-variant",
+   "variant_of": "clr_teacher-board",
+   "colour": "line",
+   "colour_hex": "#111111",
+   "coverage": 0.0275,
+   "source": "generated",
+   "note": "fills removed, stroke #111111 2px",
+   "name_en": "clr_teacher board line",
+   "name_ar": "مدرّس عند السبورة — خط",
+   "group": "color",
+   "tags_ar": [
+    "مدرس",
+    "سبورة",
+    "فصل",
+    "صورة",
+    "لون"
+   ],
+   "bytes": 211157,
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "نسخة خط بس لرسمة مولّدة — مسموحة",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_teacher-standing-at-the-blackboard-line-",
+    "at": "2027-01-01T12:06:51+0200"
+   }
+  },
+  {
+   "id": "clr_walking",
+   "concept": "walking",
+   "kind": "color",
+   "animation": "fade",
+   "usage": "background",
+   "group": "color",
+   "name_ar": "راجل بيمشي",
+   "name_en": "man walking",
+   "tags_ar": [
+    "ماشي",
+    "بيمشي",
+    "راجل",
+    "وقفة",
+    "صورة",
+    "لون"
+   ],
+   "tags_en": [
+    "walking",
+    "man",
+    "pose",
+    "color",
+    "generated"
+   ],
+   "license": "OURS",
+   "source_url": null,
+   "paths": 130,
+   "bytes": 81365,
+   "colors": 123,
+   "bbox": [
+    0.0,
+    0.0,
+    512.0,
+    512.0
+   ],
+   "anchor_point": [
+    256.0,
+    512.0
+   ],
+   "real_size_cm": null,
+   "note": "لون كامل — ترسيم صورة مولّدة بـvtracer، مش رسم بإيد",
+   "meta": {
+    "trace": {
+     "mode": "spline",
+     "hierarchical": "stacked",
+     "clustering": "color-cluster",
+     "filter_speckle": 6,
+     "color_precision": 6,
+     "layer_difference": 16,
+     "corner_threshold": 60,
+     "length_threshold": 4.0,
+     "splice_threshold": 45,
+     "path_precision": 2,
+     "optimize": 1,
+     "tool": "vtracer",
+     "version": "1.1.0",
+     "seconds": 0.15,
+     "source_image": "gen-walking-v1.png",
+     "source_size": "1254x1254",
+     "traced_at_size": 1024
+    }
+   },
+   "source": "generated",
+   "variant_scan": {
+    "body": "#98cffb",
+    "coverage": 0.046,
+    "files": 0,
+    "why": "body_too_small"
+   },
+   "classification": {
+    "cls": "figure",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "figure · شخص ماشي — اللون المقاس بشرة أو مساحة صغيرة، مفيش هدف آمن",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_man-walking",
+    "at": "2027-01-01T12:06:51+0200"
+   }
+  },
+  {
+   "id": "clr_walking__line",
+   "kind": "line-variant",
+   "variant_of": "clr_walking",
+   "colour": "line",
+   "colour_hex": "#111111",
+   "coverage": 0.046,
+   "source": "generated",
+   "note": "fills removed, stroke #111111 2px",
+   "name_en": "clr_walking line",
+   "name_ar": "راجل بيمشي — خط",
+   "group": "color",
+   "tags_ar": [
+    "ماشي",
+    "بيمشي",
+    "راجل",
+    "وقفة",
+    "صورة",
+    "لون"
+   ],
+   "bytes": 85655,
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "generated",
+    "reason": "نسخة خط بس لرسمة مولّدة — مسموحة",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_man-walking-line-only",
+    "at": "2027-01-01T12:06:51+0200"
    }
   },
   {
@@ -759,7 +1815,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cone"
+   "concept": "cone",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_cone_2",
+    "at": "2027-01-01T12:06:52+0200"
+   }
   },
   {
    "id": "convex-lens",
@@ -784,7 +1861,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "convex-lens"
+   "concept": "convex-lens",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_convex-lens",
+    "at": "2027-01-01T12:06:52+0200"
+   }
   },
   {
    "id": "coordinate-point",
@@ -809,7 +1907,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "coordinate-point"
+   "concept": "coordinate-point",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_coordinate-point",
+    "at": "2027-01-01T12:06:52+0200"
+   }
   },
   {
    "id": "cross-mark",
@@ -834,7 +1953,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cross-mark"
+   "concept": "cross-mark",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_cross-mark",
+    "at": "2027-01-01T12:06:52+0200"
+   }
   },
   {
    "id": "cube",
@@ -859,7 +1999,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cube"
+   "concept": "cube",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_cube_2",
+    "at": "2027-01-01T12:06:52+0200"
+   }
   },
   {
    "id": "cycle-arrows",
@@ -884,7 +2045,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cycle-arrows"
+   "concept": "cycle-arrows",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_cycle-arrows",
+    "at": "2027-01-01T12:06:52+0200"
+   }
   },
   {
    "id": "cylinder",
@@ -909,7 +2091,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "cylinder"
+   "concept": "cylinder",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_cylinder_2",
+    "at": "2027-01-01T12:06:53+0200"
+   }
   },
   {
    "id": "desk",
@@ -934,7 +2137,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "desk"
+   "concept": "desk",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_desk",
+    "at": "2027-01-01T12:06:53+0200"
+   }
   },
   {
    "id": "desk-lamp",
@@ -959,7 +2183,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "desk-lamp"
+   "concept": "desk-lamp",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_desk-lamp",
+    "at": "2027-01-01T12:06:53+0200"
+   }
   },
   {
    "id": "dna",
@@ -984,7 +2229,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "dna"
+   "concept": "dna",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_dna-helix_2",
+    "at": "2027-01-01T12:06:53+0200"
+   }
   },
   {
    "id": "drawing-compass",
@@ -1009,7 +2275,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "drawing-compass"
+   "concept": "drawing-compass",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_drawing-compass",
+    "at": "2027-01-01T12:06:53+0200"
+   }
   },
   {
    "id": "envelope",
@@ -1034,7 +2321,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "envelope"
+   "concept": "envelope",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_envelope",
+    "at": "2027-01-01T12:06:53+0200"
+   }
   },
   {
    "id": "eye",
@@ -1059,7 +2367,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "eye"
+   "concept": "eye",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_eye_2",
+    "at": "2027-01-01T12:06:53+0200"
+   }
   },
   {
    "id": "flower",
@@ -1084,7 +2413,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "flower"
+   "concept": "flower",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_flower",
+    "at": "2027-01-01T12:06:54+0200"
+   }
   },
   {
    "id": "folder",
@@ -1109,7 +2459,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "folder"
+   "concept": "folder",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_folder",
+    "at": "2027-01-01T12:06:54+0200"
+   }
   },
   {
    "id": "fraction",
@@ -1134,7 +2505,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "fraction"
+   "concept": "fraction",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_fraction_2",
+    "at": "2027-01-01T12:06:54+0200"
+   }
   },
   {
    "id": "funnel",
@@ -1159,7 +2551,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "funnel"
+   "concept": "funnel",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_funnel",
+    "at": "2027-01-01T12:06:54+0200"
+   }
   },
   {
    "id": "gear",
@@ -1184,7 +2597,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "gear"
+   "concept": "gear",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_gear_2",
+    "at": "2027-01-01T12:06:54+0200"
+   }
   },
   {
    "id": "globe",
@@ -1209,7 +2643,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "globe"
+   "concept": "globe",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_globe",
+    "at": "2027-01-01T12:06:54+0200"
+   }
   },
   {
    "id": "graduated-cylinder",
@@ -1234,7 +2689,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "graduated-cylinder"
+   "concept": "graduated-cylinder",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_graduated-cylinder",
+    "at": "2027-01-01T12:06:54+0200"
+   }
   },
   {
    "id": "graduation-cap",
@@ -1259,7 +2735,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "graduation-cap"
+   "concept": "graduation-cap",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_graduation-cap_2",
+    "at": "2027-01-01T12:06:55+0200"
+   }
   },
   {
    "id": "heart",
@@ -1284,7 +2781,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "heart"
+   "concept": "heart",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_heart_2",
+    "at": "2027-01-01T12:06:55+0200"
+   }
   },
   {
    "id": "hexagon",
@@ -1309,7 +2827,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "hexagon"
+   "concept": "hexagon",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_hexagon_2",
+    "at": "2027-01-01T12:06:55+0200"
+   }
   },
   {
    "id": "histogram",
@@ -1334,7 +2873,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "histogram"
+   "concept": "histogram",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_histogram",
+    "at": "2027-01-01T12:06:55+0200"
+   }
   },
   {
    "id": "hourglass",
@@ -1359,7 +2919,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "hourglass"
+   "concept": "hourglass",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_hourglass",
+    "at": "2027-01-01T12:07:58+0200"
+   }
   },
   {
    "id": "inclined-plane",
@@ -1384,7 +2965,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "inclined-plane"
+   "concept": "inclined-plane",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_inclined-plane",
+    "at": "2027-01-01T12:07:59+0200"
+   }
   },
   {
    "id": "laboratory-flask",
@@ -1409,7 +3011,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "laboratory-flask"
+   "concept": "laboratory-flask",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_laboratory-flask_2",
+    "at": "2027-01-01T12:07:59+0200"
+   }
   },
   {
    "id": "leaf-photosynthesis",
@@ -1434,7 +3057,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "leaf-photosynthesis"
+   "concept": "leaf-photosynthesis",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_leaf_2",
+    "at": "2027-01-01T12:07:59+0200"
+   }
   },
   {
    "id": "lever",
@@ -1459,7 +3103,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "lever"
+   "concept": "lever",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_lever",
+    "at": "2027-01-01T12:07:59+0200"
+   }
   },
   {
    "id": "lightbulb",
@@ -1484,7 +3149,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "lightbulb"
+   "concept": "lightbulb",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_light-bulb_2",
+    "at": "2027-01-01T12:07:59+0200"
+   }
   },
   {
    "id": "lungs",
@@ -1509,7 +3195,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "lungs"
+   "concept": "lungs",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_lungs_2",
+    "at": "2027-01-01T12:07:59+0200"
+   }
   },
   {
    "id": "magnet",
@@ -1534,7 +3241,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "magnet"
+   "concept": "magnet",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_magnet_2",
+    "at": "2027-01-01T12:08:00+0200"
+   }
   },
   {
    "id": "magnetic-compass",
@@ -1559,7 +3287,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "magnetic-compass"
+   "concept": "magnetic-compass",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_magnetic-compass",
+    "at": "2027-01-01T12:08:00+0200"
+   }
   },
   {
    "id": "magnifier",
@@ -1584,7 +3333,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "magnifier"
+   "concept": "magnifier",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_magnifier",
+    "at": "2027-01-01T12:08:00+0200"
+   }
   },
   {
    "id": "matrix",
@@ -1609,7 +3379,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "matrix"
+   "concept": "matrix",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_matrix",
+    "at": "2027-01-01T12:08:00+0200"
+   }
   },
   {
    "id": "medal",
@@ -1634,7 +3425,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "medal"
+   "concept": "medal",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_medal",
+    "at": "2027-01-01T12:08:00+0200"
+   }
   },
   {
    "id": "microscope",
@@ -1659,7 +3471,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "microscope"
+   "concept": "microscope",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_microscope_2",
+    "at": "2027-01-01T12:08:00+0200"
+   }
   },
   {
    "id": "moon-phases",
@@ -1684,7 +3517,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "moon-phases"
+   "concept": "moon-phases",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_moon-phases",
+    "at": "2027-01-01T12:08:01+0200"
+   }
   },
   {
    "id": "mug",
@@ -1716,7 +3570,28 @@
    ],
    "real_size_cm": 9,
    "level": "icon",
-   "concept": "mug"
+   "concept": "mug",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_mug",
+    "at": "2027-01-01T12:08:01+0200"
+   }
   },
   {
    "id": "number-line",
@@ -1741,7 +3616,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "number-line"
+   "concept": "number-line",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_number-line",
+    "at": "2027-01-01T12:08:01+0200"
+   }
   },
   {
    "id": "parabola",
@@ -1766,7 +3662,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "parabola"
+   "concept": "parabola",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_parabola",
+    "at": "2027-01-01T12:08:01+0200"
+   }
   },
   {
    "id": "parallelogram",
@@ -1791,7 +3708,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "parallelogram"
+   "concept": "parallelogram",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_parallelogram",
+    "at": "2027-01-01T12:08:01+0200"
+   }
   },
   {
    "id": "pencil",
@@ -1816,7 +3754,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "pencil"
+   "concept": "pencil",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_pencil_2",
+    "at": "2027-01-01T12:08:01+0200"
+   }
   },
   {
    "id": "pendulum",
@@ -1841,7 +3800,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "pendulum"
+   "concept": "pendulum",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_pendulum_2",
+    "at": "2027-01-01T12:08:02+0200"
+   }
   },
   {
    "id": "pentagon",
@@ -1866,7 +3846,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "pentagon"
+   "concept": "pentagon",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_pentagon_2",
+    "at": "2027-01-01T12:08:02+0200"
+   }
   },
   {
    "id": "person-holding",
@@ -1899,7 +3900,28 @@
    ],
    "real_size_cm": 170,
    "level": "icon",
-   "concept": "person-holding"
+   "concept": "person-holding",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_person-holding-a-mug",
+    "at": "2027-01-01T12:08:02+0200"
+   }
   },
   {
    "id": "person-on-phone",
@@ -1932,7 +3954,28 @@
    ],
    "real_size_cm": 170,
    "level": "icon",
-   "concept": "person-on-phone"
+   "concept": "person-on-phone",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_person-on-the-phone",
+    "at": "2027-01-01T12:08:02+0200"
+   }
   },
   {
    "id": "person-pointing",
@@ -1964,7 +4007,28 @@
    ],
    "real_size_cm": 170,
    "level": "icon",
-   "concept": "person-pointing"
+   "concept": "person-pointing",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_pointing-person",
+    "at": "2027-01-01T12:08:02+0200"
+   }
   },
   {
    "id": "person-seated",
@@ -1998,7 +4062,28 @@
    ],
    "real_size_cm": 130,
    "level": "icon",
-   "concept": "person-seated"
+   "concept": "person-seated",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_seated-person",
+    "at": "2027-01-01T12:08:03+0200"
+   }
   },
   {
    "id": "person-standing",
@@ -2042,7 +4127,28 @@
    ],
    "real_size_cm": 170,
    "level": "icon",
-   "concept": "person-standing"
+   "concept": "person-standing",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_standing-person",
+    "at": "2027-01-01T12:08:03+0200"
+   }
   },
   {
    "id": "person-thinking",
@@ -2075,7 +4181,28 @@
    ],
    "real_size_cm": 130,
    "level": "icon",
-   "concept": "person-thinking"
+   "concept": "person-thinking",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_thinking-person",
+    "at": "2027-01-01T12:08:03+0200"
+   }
   },
   {
    "id": "petri-dish",
@@ -2100,7 +4227,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "petri-dish"
+   "concept": "petri-dish",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_petri-dish",
+    "at": "2027-01-01T12:08:03+0200"
+   }
   },
   {
    "id": "phone",
@@ -2132,7 +4280,28 @@
    ],
    "real_size_cm": 15,
    "level": "icon",
-   "concept": "phone"
+   "concept": "phone",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_phone",
+    "at": "2027-01-01T12:08:03+0200"
+   }
   },
   {
    "id": "pie-chart",
@@ -2157,7 +4326,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "pie-chart"
+   "concept": "pie-chart",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_pie-chart",
+    "at": "2027-01-01T12:08:04+0200"
+   }
   },
   {
    "id": "pipette",
@@ -2182,7 +4372,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "pipette"
+   "concept": "pipette",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_pipette",
+    "at": "2027-01-01T12:08:04+0200"
+   }
   },
   {
    "id": "plant-root",
@@ -2207,7 +4418,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "plant-root"
+   "concept": "plant-root",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_plant-and-roots",
+    "at": "2027-01-01T12:08:04+0200"
+   }
   },
   {
    "id": "prism",
@@ -2232,7 +4464,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "prism"
+   "concept": "prism",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_prism",
+    "at": "2027-01-01T12:08:04+0200"
+   }
   },
   {
    "id": "protractor",
@@ -2257,7 +4510,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "protractor"
+   "concept": "protractor",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_protractor",
+    "at": "2027-01-01T12:08:04+0200"
+   }
   },
   {
    "id": "pulley",
@@ -2282,7 +4556,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "pulley"
+   "concept": "pulley",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_pulley",
+    "at": "2027-01-01T12:08:04+0200"
+   }
   },
   {
    "id": "pyramid",
@@ -2307,7 +4602,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "pyramid"
+   "concept": "pyramid",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_pyramid",
+    "at": "2027-01-01T12:08:04+0200"
+   }
   },
   {
    "id": "resistor",
@@ -2332,7 +4648,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "resistor"
+   "concept": "resistor",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_resistor",
+    "at": "2027-01-01T12:08:05+0200"
+   }
   },
   {
    "id": "right-triangle",
@@ -2357,7 +4694,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "right-triangle"
+   "concept": "right-triangle",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_right-triangle",
+    "at": "2027-01-01T12:08:05+0200"
+   }
   },
   {
    "id": "ruler",
@@ -2382,7 +4740,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "ruler"
+   "concept": "ruler",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_ruler_2",
+    "at": "2027-01-01T12:08:05+0200"
+   }
   },
   {
    "id": "scatter",
@@ -2407,7 +4786,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "scatter"
+   "concept": "scatter",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_scatter-plot",
+    "at": "2027-01-01T12:08:05+0200"
+   }
   },
   {
    "id": "sigma",
@@ -2432,7 +4832,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "sigma"
+   "concept": "sigma",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_sigma",
+    "at": "2027-01-01T12:08:05+0200"
+   }
   },
   {
    "id": "sine-wave",
@@ -2457,7 +4878,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "sine-wave"
+   "concept": "sine-wave",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_sine-wave",
+    "at": "2027-01-01T12:08:05+0200"
+   }
   },
   {
    "id": "solar-system",
@@ -2482,7 +4924,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "solar-system"
+   "concept": "solar-system",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_solar-system",
+    "at": "2027-01-01T12:08:06+0200"
+   }
   },
   {
    "id": "speech-bubble",
@@ -2507,7 +4970,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "speech-bubble"
+   "concept": "speech-bubble",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_speech-bubble_2",
+    "at": "2027-01-01T12:08:06+0200"
+   }
   },
   {
    "id": "sphere",
@@ -2532,7 +5016,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "sphere"
+   "concept": "sphere",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_sphere",
+    "at": "2027-01-01T12:08:06+0200"
+   }
   },
   {
    "id": "spring",
@@ -2557,7 +5062,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "spring"
+   "concept": "spring",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_spring",
+    "at": "2027-01-01T12:08:06+0200"
+   }
   },
   {
    "id": "square",
@@ -2582,7 +5108,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "square"
+   "concept": "square",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_square_2",
+    "at": "2027-01-01T12:08:06+0200"
+   }
   },
   {
    "id": "star",
@@ -2607,7 +5154,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "star"
+   "concept": "star",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_star_2",
+    "at": "2027-01-01T12:08:06+0200"
+   }
   },
   {
    "id": "sun",
@@ -2632,7 +5200,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "sun"
+   "concept": "sun",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_sun_2",
+    "at": "2027-01-01T12:08:06+0200"
+   }
   },
   {
    "id": "target",
@@ -2657,7 +5246,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "target"
+   "concept": "target",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_target_2",
+    "at": "2027-01-01T12:08:07+0200"
+   }
   },
   {
    "id": "test-tube",
@@ -2682,7 +5292,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "test-tube"
+   "concept": "test-tube",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_test-tube_2",
+    "at": "2027-01-01T12:08:07+0200"
+   }
   },
   {
    "id": "thermometer",
@@ -2707,7 +5338,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "thermometer"
+   "concept": "thermometer",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_thermometer_2",
+    "at": "2027-01-01T12:08:07+0200"
+   }
   },
   {
    "id": "trapezoid",
@@ -2732,7 +5384,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "trapezoid"
+   "concept": "trapezoid",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_trapezoid",
+    "at": "2027-01-01T12:08:07+0200"
+   }
   },
   {
    "id": "trc_bacteria-2",
@@ -2798,6 +5471,26 @@
      "psnr": 21.9,
      "replaced_psnr": 20.2
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_bacteria_3",
+    "at": "2027-01-01T12:08:08+0200"
    }
   },
   {
@@ -2864,6 +5557,26 @@
      "psnr": 23.0,
      "replaced_psnr": 20.9
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#a28353",
+    "coverage": 0.1103,
+    "family": 155,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_classroom",
+    "at": "2027-01-01T12:08:08+0200"
    }
   },
   {
@@ -2908,7 +5621,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#bda189",
+    "coverage": 0.1888,
+    "family": 7,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_classroom_2",
+    "at": "2027-01-01T12:08:08+0200"
+   }
   },
   {
    "id": "trc_desert",
@@ -2952,7 +5685,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#596999",
+    "coverage": 0.2994,
+    "family": 2,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_desert_2",
+    "at": "2027-01-01T12:08:08+0200"
+   }
   },
   {
    "id": "trc_desert-2",
@@ -3018,6 +5771,26 @@
      "psnr": 23.2,
      "replaced_psnr": 21.2
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#8f9cc2",
+    "coverage": 0.4575,
+    "family": 2,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_desert",
+    "at": "2027-01-01T12:08:09+0200"
    }
   },
   {
@@ -3084,6 +5857,26 @@
      "psnr": 21.2,
      "replaced_psnr": 19.3
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#86a272",
+    "coverage": 0.0529,
+    "family": 312,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_flower_2",
+    "at": "2027-01-01T12:08:09+0200"
    }
   },
   {
@@ -3128,7 +5921,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#6a8f33",
+    "coverage": 0.0797,
+    "family": 6,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_gears",
+    "at": "2027-01-01T12:08:09+0200"
+   }
   },
   {
    "id": "trc_human-brain",
@@ -3174,7 +5987,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#af624a",
+    "coverage": 0.2947,
+    "family": 8,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_human-brain",
+    "at": "2027-01-01T12:09:12+0200"
+   }
   },
   {
    "id": "trc_laboratory-glassware",
@@ -3218,7 +6051,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#92231e",
+    "coverage": 0.0026,
+    "family": 0,
+    "files": 0,
+    "why": "body_too_small"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_laboratory-glassware",
+    "at": "2027-01-01T12:09:12+0200"
+   }
   },
   {
    "id": "trc_library-books-2",
@@ -3286,6 +6139,26 @@
      "psnr": 23.3,
      "replaced_psnr": 20.0
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_library-books",
+    "at": "2027-01-01T12:09:12+0200"
    }
   },
   {
@@ -3353,6 +6226,26 @@
      "psnr": 22.7,
      "replaced_psnr": 20.7
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_magnet_3",
+    "at": "2027-01-01T12:09:12+0200"
    }
   },
   {
@@ -3398,7 +6291,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_magnifying-glass",
+    "at": "2027-01-01T12:09:13+0200"
+   }
   },
   {
    "id": "trc_magnifying-glass-2",
@@ -3465,6 +6378,26 @@
      "psnr": 24.4,
      "replaced_psnr": 21.4
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#775424",
+    "coverage": 0.043,
+    "family": 0,
+    "files": 0,
+    "why": "body_too_small"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_magnifying-glass_2",
+    "at": "2027-01-01T12:09:13+0200"
    }
   },
   {
@@ -3509,7 +6442,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_microscope_3",
+    "at": "2027-01-01T12:09:13+0200"
+   }
   },
   {
    "id": "trc_mountain-range-2",
@@ -3575,6 +6528,26 @@
      "psnr": 22.9,
      "replaced_psnr": 21.1
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#1f345d",
+    "coverage": 0.3308,
+    "family": 40,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_mountain-range",
+    "at": "2027-01-01T12:09:14+0200"
    }
   },
   {
@@ -3642,6 +6615,26 @@
      "psnr": 23.2,
      "replaced_psnr": 22.1
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_ocean-waves",
+    "at": "2027-01-01T12:09:14+0200"
    }
   },
   {
@@ -3710,6 +6703,26 @@
      "psnr": 24.4,
      "replaced_psnr": 21.9
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#8f6b37",
+    "coverage": 0.1904,
+    "family": 1003,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_pencil_3",
+    "at": "2027-01-01T12:09:14+0200"
    }
   },
   {
@@ -3756,7 +6769,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_pencil_4",
+    "at": "2027-01-01T12:09:15+0200"
+   }
   },
   {
    "id": "trc_river",
@@ -3822,6 +6855,26 @@
      "psnr": 22.5,
      "replaced_psnr": 21.9
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_river",
+    "at": "2027-01-01T12:09:15+0200"
    }
   },
   {
@@ -3865,7 +6918,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#6e2d23",
+    "coverage": 0.0979,
+    "family": 8,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_river_2",
+    "at": "2027-01-01T12:09:15+0200"
+   }
   },
   {
    "id": "trc_ruler-2",
@@ -3909,7 +6982,27 @@
     512.0
    ],
    "real_size_cm": null,
-   "note": "traced-pilot — مش رسم بإيد"
+   "note": "traced-pilot — مش رسم بإيد",
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#d2926f",
+    "coverage": 0.0259,
+    "family": 0,
+    "files": 0,
+    "why": "body_too_small"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_ruler_3",
+    "at": "2027-01-01T12:09:15+0200"
+   }
   },
   {
    "id": "trc_skeleton",
@@ -3977,6 +7070,26 @@
      "psnr": 26.5,
      "replaced_psnr": 25.4
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_skeleton",
+    "at": "2027-01-01T12:09:16+0200"
    }
   },
   {
@@ -4045,6 +7158,26 @@
      "psnr": 26.0,
      "replaced_psnr": 23.1
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_skeleton_2",
+    "at": "2027-01-01T12:09:16+0200"
    }
   },
   {
@@ -4112,6 +7245,26 @@
      "psnr": 23.2,
      "replaced_psnr": 21.6
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#375387",
+    "coverage": 0.0451,
+    "family": 0,
+    "files": 0,
+    "why": "body_too_small"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_solar-panels",
+    "at": "2027-01-01T12:09:17+0200"
    }
   },
   {
@@ -4178,6 +7331,26 @@
      "psnr": 23.7,
      "replaced_psnr": 23.1
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#f5e7c7",
+    "coverage": 0.1148,
+    "family": 55,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_telescope_2",
+    "at": "2027-01-01T12:09:17+0200"
    }
   },
   {
@@ -4244,6 +7417,26 @@
      "psnr": 23.6,
      "replaced_psnr": 21.8
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#b7a28c",
+    "coverage": 0.0125,
+    "family": 0,
+    "files": 0,
+    "why": "body_too_small"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_tree",
+    "at": "2027-01-01T12:09:17+0200"
    }
   },
   {
@@ -4312,6 +7505,26 @@
      "psnr": 23.1,
      "replaced_psnr": 21.0
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#b2b988",
+    "coverage": 0.1345,
+    "family": 874,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_water-cycle_2",
+    "at": "2027-01-01T12:09:18+0200"
    }
   },
   {
@@ -4380,6 +7593,26 @@
      "psnr": 23.6,
      "replaced_psnr": 21.2
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#4767c6",
+    "coverage": 0.0385,
+    "family": 0,
+    "files": 0,
+    "why": "body_too_small"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_water-cycle_3",
+    "at": "2027-01-01T12:09:18+0200"
    }
   },
   {
@@ -4448,6 +7681,26 @@
      "psnr": 26.7,
      "replaced_psnr": 26.1
     }
+   },
+   "source": "photo-cc0",
+   "variant_scan": {
+    "body": "#96abc4",
+    "coverage": 0.1017,
+    "family": 3,
+    "files": 9,
+    "why": "ok"
+   },
+   "classification": {
+    "cls": "photograph",
+    "variants": "no",
+    "line_only": "skipped",
+    "reason": "صورة فوتوغرافية مترسمة (مشهد/غرفة/جسم) — تلوينها تخريب",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "ingested": {
+    "id": "ilu_wind-turbine",
+    "at": "2027-01-01T12:09:18+0200"
    }
   },
   {
@@ -4473,7 +7726,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "tree"
+   "concept": "tree",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_tree_2",
+    "at": "2027-01-01T12:09:18+0200"
+   }
   },
   {
    "id": "triangle-area",
@@ -4498,7 +7772,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "triangle-area"
+   "concept": "triangle-area",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_triangle-area",
+    "at": "2027-01-01T12:09:19+0200"
+   }
   },
   {
    "id": "trophy",
@@ -4523,7 +7818,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "trophy"
+   "concept": "trophy",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_trophy",
+    "at": "2027-01-01T12:09:19+0200"
+   }
   },
   {
    "id": "venn",
@@ -4548,7 +7864,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "venn"
+   "concept": "venn",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_venn-diagram",
+    "at": "2027-01-01T12:09:19+0200"
+   }
   },
   {
    "id": "virus",
@@ -4573,7 +7910,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "virus"
+   "concept": "virus",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_virus",
+    "at": "2027-01-01T12:09:19+0200"
+   }
   },
   {
    "id": "water-cycle",
@@ -4598,7 +7956,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "water-cycle"
+   "concept": "water-cycle",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_water-cycle_4",
+    "at": "2027-01-01T12:09:19+0200"
+   }
   },
   {
    "id": "water-molecule",
@@ -4623,7 +8002,28 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "water-molecule"
+   "concept": "water-molecule",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_water-molecule",
+    "at": "2027-01-01T12:09:20+0200"
+   }
   },
   {
    "id": "wave",
@@ -4648,7 +8048,33 @@
    ],
    "issues": [],
    "level": "icon",
-   "concept": "wave"
+   "concept": "wave",
+   "source": "drawn",
+   "variant_scan": {
+    "body": null,
+    "coverage": 0,
+    "family": 0,
+    "files": 0,
+    "why": "no_chromatic_fill"
+   },
+   "classification": {
+    "cls": "drawing-line",
+    "variants": "no",
+    "line_only": "already_line",
+    "reason": "رسمة خط حبر، مفيش لون يتغيّر",
+    "by": "vision",
+    "at": "2027-01-01T12:06:37+0200"
+   },
+   "license": "OURS",
+   "ingested": {
+    "id": "ilu_wave",
+    "at": "2027-01-01T12:09:20+0200"
+   }
   }
- ]
+ ],
+ "by_source": {
+  "drawn": 108,
+  "generated": 12,
+  "photo-cc0": 29
+ }
 }
