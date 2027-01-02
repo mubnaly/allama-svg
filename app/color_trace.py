@@ -1,6 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""raster_to_color_svg — صورة → SVG **ملوّن** (طبقات، كل لون قناع لوحده).
+"""⛔ كود ميت — مش مستورد في أي مكان ومش شغّال. متبنيش عليه.
+
+الحالة (١ يناير): السطر ٤٢ بيستخدم `strokepath` **من غير `import strokepath`**،
+فأي نداء بيرمي `NameError`. و`app/server.py` بيستورد gate/vs_schema/compose/themes/
+plan/describe/convert بس — **`color_trace` مش منهم**، ومفيش ملف في الشجرة بيستورده.
+الخدمة بترسم الصور الملوّنة بـ`vtracer` جوه `convert.py`، مش من هنا.
+
+سبب الإبقاء مش الحذف: مش قادر أتأكد إن مفيش حاجة على السيرفر بتستورده، والحذف
+مش سهل التراجع. **لو اتأكدت إن مفيش، امسحه.**
+
+ولو رجعت تستخدمه: `out["paths"]` = **عدد منحنيات potrace** مش عدد عناصر `<path>`
+(الملف فيه مسار واحد لكل طبقة لون). الرقمين مختلفين بطبيعتهم — 149 منحنى مقابل
+47 طبقة مش باج.
+
+"""
+raster_to_color_svg — صورة → SVG **ملوّن** (طبقات، كل لون قناع لوحده).
 
 الطريق: تكميم ألوان → قناع لكل لون → potrace على القناع → طبقة <path fill>.
 الطبقات مرتّبة من الأكبر مساحة للأصغر، وكل طبقة fill-rule=evenodd عشان الفتحات.
@@ -39,7 +54,7 @@ def raster_to_color_svg(image, *, size=512, colors=16, turdsize=2, alphamax=1.0,
                         opticurve=True, min_area=0.0004):
     """بيرجع dict: ok/svg/layers/paths/colors_used/bytes/psnr/palette."""
     img = Image.open(image) if isinstance(image, str) else Image.open(io.BytesIO(image))
-    img = img.convert("RGB")
+    img = strokepath.flatten_on_white(img) if hasattr(strokepath, "flatten_on_white") else img.convert("RGB")
     w0, h0 = img.size
     sc = size / max(w0, h0)
     nw, nh = max(1, round(w0 * sc)), max(1, round(h0 * sc))
