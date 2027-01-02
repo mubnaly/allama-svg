@@ -1,0 +1,4 @@
+# data/ لازم تكون في الريبو — /api/generate بيقرا data/index.json
+*.pyc
+__pycache__/
+.venv/

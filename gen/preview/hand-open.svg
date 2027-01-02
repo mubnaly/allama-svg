@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<style>.s1{stroke:var(--chalk,#F6F2E7)}.s2{stroke:var(--accent,#F2D06B)}.s3{stroke:var(--accent2,#7FD1C1)}.s4{stroke:var(--accent3,#F08A8A)}.s5{stroke:var(--accent4,#9BB7F0)}.s6{stroke:var(--accent5,#C9A227)}.f1{fill:var(--chalk,#F6F2E7)}.f2{fill:var(--accent,#F2D06B)}.f3{fill:var(--accent2,#7FD1C1)}.f4{fill:var(--accent3,#F08A8A)}.f5{fill:var(--accent4,#9BB7F0)}.f6{fill:var(--accent5,#C9A227)}</style>
+<defs><filter id="chalk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#chalk)">
+<path d="M 192.00 330.00 C 188.80 310.80 188.80 288.40 192.00 272.40 L 320.00 272.40 C 323.20 288.40 323.20 310.80 320.00 330.00 C 320.00 349.20 310.40 362.00 291.20 365.20 C 272.00 368.40 240.00 368.40 220.80 365.20 C 201.60 362.00 192.00 349.20 192.00 330.00 Z" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 208.00 269.20 C 204.80 243.60 204.80 182.80 208.00 182.80 C 211.20 182.80 211.20 243.60 208.00 269.20" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 243.20 269.20 C 240.00 243.60 240.00 163.60 243.20 163.60 C 246.40 163.60 246.40 243.60 243.20 269.20" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 278.40 269.20 C 275.20 243.60 275.20 170.00 278.40 170.00 C 281.60 170.00 281.60 243.60 278.40 269.20" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 310.40 269.20 C 307.20 243.60 307.20 192.40 310.40 192.40 C 313.60 192.40 313.60 243.60 310.40 269.20" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 193.60 298.00 C 169.60 294.80 150.40 275.60 152.00 253.20 C 153.60 234.00 172.80 227.60 184.00 240.40 C 195.20 253.20 198.40 275.60 196.80 291.60" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 217.60 384.40 L 297.60 384.40" fill="none" class="s1" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
