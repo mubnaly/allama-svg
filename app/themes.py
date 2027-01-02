@@ -33,6 +33,11 @@ def apply(svg_text, theme=DEFAULT):
     m = re.search(r"<svg\b([^>]*)>", svg_text)
     if not m:
         return svg_text
+    # resvg مش بيفسّر var()، فبنكتب لون الثيم مكان اللون الثابت في الـ<style> كمان.
+    # في المتصفح الـvar بتغلب، فالنتيجة نفس اللون في الحالتين.
+    svg_text = re.sub(r'\.s1\{stroke:#F6F2E7\}', '.s1{stroke:%s}' % t["chalk"], svg_text)
+    svg_text = re.sub(r'\.f1\{fill:#F6F2E7\}', '.f1{fill:%s}' % t["chalk"], svg_text)
+    m = re.search(r"<svg\b([^>]*)>", svg_text)
     attrs = m.group(1)
     if re.search(r'style="', attrs):
         new = re.sub(r'style="([^"]*)"', lambda mm: 'style="%s;%s"' % (mm.group(1).rstrip(";"), decl), attrs, count=1)

@@ -11,6 +11,20 @@ from skimage.filters import threshold_otsu
 SIZE = 512
 
 
+def flatten_on_white(im):
+    """أي صورة → RGB مسطّح على أبيض.
+
+    مهم: `convert("RGB")` لوحده بيرمي الـalpha ويسيب الـRGB تحته — وصورة شفافة
+    الـRGB بتاعها أسود بتبقى كلها سودا، والـmask بيتقلب. بنركّب على أبيض الأول.
+    """
+    if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[-1])
+        return bg
+    return im.convert("RGB")
+
+
 def ink_mask(img, kind="line", min_obj=40, size=None, edge_pct=88):
     S = size or SIZE
     g = np.asarray(img.convert("L").resize((S, S), Image.LANCZOS), np.float32)
@@ -130,9 +144,12 @@ def to_svg(lines, width, ink=None, size=512, chalk=True, cls="s1"):
         s += "".join(" L%.1f %.1f" % (x, y) for x, y in pts[1:])
         style = ' stroke="%s"' % ink if ink else ''
         klass = ' class="%s"' % cls if cls else ''
-        d.append('<path d="%s" fill="none"%s%s stroke-width="%s" '
+        # fallback: لو مفيش لون صريح، نحط اللون الافتراضي للكلاس كسمة
+        # (resvg مش بيفسّر var()؛ في المتصفح قاعدة CSS بتغلب السمة فالthemes شغالة)
+        fb = "" if ink else chalkstyle.fallback_attrs(cls)
+        d.append('<path d="%s" fill="none"%s%s%s stroke-width="%s" '
                  'stroke-linecap="round" stroke-linejoin="round"/>'
-                 % (s, klass, style, width))
+                 % (s, klass, style, fb, width))
     return chalkstyle.document(d, size=size, chalk=chalk)
 
 
@@ -185,7 +202,7 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
                        work=3, cap_len=9000, cap_paths=None,
                        min_cover=0.98, min_iou=0.35, max_spur=0.45,
                        tol=0.5, min_obj=8, chalk=True, cls="s1", return_png=False,
-                       mask_kind="line", edge_pct=88):
+                       mask_kind="line", edge_pct=88, pre_dilate=0):
     """صورة (bytes أو مسار) → SVG خطي بعقد `line`، أو رفض برقم.
 
     image : bytes | str (مسار ملف)
@@ -202,7 +219,8 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
       paths     int           عدد المسارات بعد السقف
       length    int           طول الحبر الكلي بالوحدات
       coverage  float         تغطية الهيكل  (>= min_cover)
-      ink_iou   float         تطابق الحبر   (>= min_iou)
+      ink_iou   float         تطابق الحبر مقابل الحبر الأصلي (>= min_iou) — ده الحكم
+      ink_iou_dilated  float  نفس الرقم على الـmask المتخن (تشخيص بس، مش حكم)
       spur      float         نسبة المسارات الأقصر من 25 وحدة (<= max_spur)
       raw_paths int           قبل تطبيق السقف
       stroke, fill, view_box  ثوابت العقد
@@ -210,8 +228,8 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
     """
     import io as _io
     from PIL import Image as _Image
-    img = _Image.open(image).convert("RGB") if isinstance(image, str) else \
-        _Image.open(_io.BytesIO(image)).convert("RGB")
+    img = flatten_on_white(_Image.open(image) if isinstance(image, str) else
+                           _Image.open(_io.BytesIO(image)))
     if cap_paths is None:
         cap_paths = 12 if kind == "line-icon" else 400
     if stroke is None:
@@ -223,7 +241,13 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
     sq = _Image.new("RGB", (S, S), (255, 255, 255))
     sq.paste(img, ((S - img.size[0]) // 2, (S - img.size[1]) // 2))
     img = sq
-    mask = ink_mask(img, mask_kind, min_obj=min_obj * work, size=S, edge_pct=edge_pct)
+    mask_raw = ink_mask(img, mask_kind, min_obj=min_obj * work, size=S, edge_pct=edge_pct)
+    # pre_dilate: بنخن الحبر قبل الهيكل — بيمنع الخط الرفيع إنه يضيع في median_filter،
+    # وبيقرّب الـIoU من سُمك المكتبة. الافتراضي ٠ = السلوك القديم بالحرف.
+    if pre_dilate and pre_dilate > 0:
+        mask = ndi.binary_dilation(mask_raw, np.ones((3, 3)), iterations=int(pre_dilate))
+    else:
+        mask = mask_raw
     sk = prune_spurs(skeletonize(ndi.median_filter(mask.astype(np.uint8), size=3).astype(bool)),
                      max_len=12 * work)
     lines = trace_skeleton(sk, tol=tol * work)
@@ -255,22 +279,26 @@ def raster_to_line_svg(image, *, size=512, ink="#1F2937",
         rr = np.asarray(_render(sv, S).convert("L")) < 200
         dd = ndi.binary_dilation(rr, np.ones((3, 3)))
         cv = float(np.logical_and(dd, sk).sum()) / max(1, sk.sum())
-        io_ = float(np.logical_and(rr, mask).sum()) / max(1, np.logical_or(rr, mask).sum())
-        return sv, cv, io_
+        # ⚠️ الحكم على الحبر الأصلي (mask_raw) مش على اللي الهيكل اتولد منه.
+        # الـmask المتخن بيرفع الرقم من غير ما يحسّن التطابق الحقيقي.
+        io_ = float(np.logical_and(rr, mask_raw).sum()) / max(1, np.logical_or(rr, mask_raw).sum())
+        io_dil = float(np.logical_and(rr, mask).sum()) / max(1, np.logical_or(rr, mask).sum())
+        return sv, cv, io_, io_dil
 
     if stroke == "auto":
         best = None
         for w in (3, 4, 5, 6, 7):
-            sv, cv, io_ = _score(w)
+            sv, cv, io_, io_dil = _score(w)
             if best is None or io_ > best[2]:
-                best = (w, sv, io_, cv)
-        stroke, raw_svg, iou, cover = best[0], best[1], best[2], best[3]
+                best = (w, sv, io_, cv, io_dil)
+        stroke, raw_svg, iou, cover, iou_dil = best[0], best[1], best[2], best[3], best[4]
     else:
-        raw_svg, cover, iou = _score(stroke)
+        raw_svg, cover, iou, iou_dil = _score(stroke)
     lens = np.array([plen(l) for l in lines])
     spur = float((lens < 25).sum()) / len(lens)
     out.update(coverage=round(cover, 3), ink_iou=round(iou, 3), spur=round(spur, 3),
-               raw_paths=len(lines))
+               raw_paths=len(lines), ink_iou_dilated=round(iou_dil, 3),
+               pre_dilate=int(pre_dilate or 0), stroke=stroke)
     if cover < min_cover:
         out["rejected"] = "coverage"; return out
     if iou < min_iou:

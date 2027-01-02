@@ -17,6 +17,16 @@ if [ -z "$PORT" ]; then
   fi
   PORT="${PORT:-8100}"
 fi
+# nginx on this host is the NPM container: its vhosts live under
+# /srv/docker/npm/data/nginx/proxy_host, not /etc/nginx/conf.d. Read the port from
+# whichever vhost actually names this domain, so a reinstall cannot move the service
+# onto a port another service already holds.
+for NPM in /srv/docker/npm/data/nginx/proxy_host/*.conf; do
+  [ -f "$NPM" ] || continue
+  grep -qE "server_name[[:space:]]+${DOMAIN};" "$NPM" 2>/dev/null || continue
+  NP="$(grep -oE 'proxy_pass[[:space:]]+http://[0-9.]+:[0-9]+' "$NPM" | grep -oE '[0-9]+$' | head -1 || true)"
+  [ -n "$NP" ] && { PORT="$NP"; echo "== NPM vhost · بيوجّه على بورت: $PORT"; }
+done
 echo "== البورت: $PORT"
 
 echo "== الملفات → $WEB و $APP"
@@ -30,17 +40,25 @@ if [ -d "$SRC/data" ]; then
   sudo cp -r "$SRC/data/." "$WEB/data/"
   echo "== data: $(ls "$WEB/data/svg" 2>/dev/null | wc -l) رسمة + index.json"
 fi
-sudo cp "$SRC/requirements.txt" "$WEB/"
+# requirements.txt مكانه app/ — النسخة القديمة كانت بتدور عليه في الجذر فتفشل
+REQ="$SRC/app/requirements.txt"; [ -f "$REQ" ] || REQ="$SRC/requirements.txt"
+if [ -f "$REQ" ]; then sudo cp "$REQ" "$WEB/requirements.txt"; else
+  echo "!! مفيش requirements.txt — التحويل هيرجع missing_deps"; fi
 sudo chown -R www-data:www-data "$WEB" "$APP" 2>/dev/null || true
 
 echo "== بيئة بايثون (deps التحويل)"
 if [ ! -x "$APP/venv/bin/python" ]; then sudo python3 -m venv "$APP/venv"; fi
 sudo "$APP/venv/bin/pip" install --quiet --upgrade pip
-sudo "$APP/venv/bin/pip" install --quiet -r "$WEB/requirements.txt" || {
+[ -f "$WEB/requirements.txt" ] && sudo "$APP/venv/bin/pip" install --quiet -r "$WEB/requirements.txt" || {
   echo "!! pip فشل — الصفحة هتشتغل بتبويب المكتبة بس، والتحويل هيرجّع «مش متسطّب»"; }
 
 echo "== الخدمة"
-sudo tee /etc/systemd/system/allama-svg-page.service >/dev/null <<UNIT
+UNIT_FILE=/etc/systemd/system/allama-svg-page.service
+if [ -f "$UNIT_FILE" ]; then
+  echo "   اليونت موجود — مش هكتبه من جديد. اللي شغال: $(systemctl show -p ExecStart --value allama-svg-page 2>/dev/null)"
+  echo "   (لو عايز تغيّر البورت، drop-in أو عدّل الملف بنفسك)"
+else
+sudo tee "$UNIT_FILE" >/dev/null <<UNIT
 [Unit]
 Description=Allama SVG page (${DOMAIN})
 After=network.target
@@ -55,8 +73,27 @@ User=www-data
 [Install]
 WantedBy=multi-user.target
 UNIT
+fi
+# ملكية data/ — التوليد بيكتب في data/generated وdata/jobs، والديبلوي نسخهم بـroot قبل كده
+sudo install -d -o www-data -g www-data -m 0755 "${WEB}/data" "${WEB}/data/generated" "${WEB}/data/jobs" \
+  || echo "!! ملكية data/ فشلت — الـdrop-in هيحاول تاني عند كل قيام"
+sudo chown -R www-data:www-data "${WEB}/data" || echo "!! chown فشل"
+# الضمان بعد كل restart: drop-in بيملك data/ لـwww-data قبل ما الخدمة تقوم
+sudo mkdir -p /etc/systemd/system/allama-svg-page.service.d || echo "!! مش قادر ينشئ مجلد الـdrop-in"
+sudo tee /etc/systemd/system/allama-svg-page.service.d/10-data-owner.conf >/dev/null <<DROPIN
+[Service]
+ExecStartPre=+/usr/bin/install -d -o www-data -g www-data -m 0755 ${WEB}/data/generated
+ExecStartPre=+/usr/bin/install -d -o www-data -g www-data -m 0755 ${WEB}/data/jobs
+ExecStartPre=+/bin/chown -R www-data:www-data ${WEB}/data
+DROPIN
+
 sudo systemctl daemon-reload
-sudo systemctl enable --now allama-svg-page
+# enable --now لا يعيد تشغيل خدمة شغالة، فالكود الجديد يفضل على الديسك والقديم في الذاكرة.
+if systemctl is-active --quiet allama-svg-page; then
+  sudo systemctl restart allama-svg-page && echo "   الخدمة كانت شغالة — اتعملها restart"
+else
+  sudo systemctl enable --now allama-svg-page
+fi
 
 if [ "$WITH_NGINX" = "1" ]; then
   CONF="/etc/nginx/conf.d/${DOMAIN}.conf"

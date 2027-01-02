@@ -17,7 +17,7 @@ POST /api/gate             JSON {"svg": "...", "kind": "line|traced"} → الس
 GET  /api/generated        اللي اتولّد واتحفظ
 GET  /generated/<id>.svg   ملف رسمة متولّدة
 """
-import json, os, re, sys, threading, time, urllib.request, uuid
+import getpass, json, os, pwd, re, sys, threading, time, urllib.request, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arabic_name import arabic_for
 import gate as gate_mod
@@ -54,6 +54,33 @@ _cache = {"manifest": None, "at": 0.0, "index": None, "index_at": None, "index_e
 # حماية ديسك بس: سقف حجم (٢٠ ميجا) + سقف تحويلات في الساعة لكل IP.
 MAX_PER_HOUR = int(os.environ.get("MAX_PER_HOUR", "30"))
 _hits = {}
+
+
+def _owner(path):
+    """اسم مالك المسار — عشان الخطأ يقول مين مالك المجلد مش بس «مرفوض»."""
+    try:
+        return pwd.getpwuid(os.stat(path).st_uid).pw_name
+    except Exception:
+        return "?"
+
+
+def _perm(path):
+    try:
+        return oct(os.stat(path).st_mode & 0o777)
+    except Exception:
+        return "?"
+
+
+def _writable(path):
+    return os.path.isdir(path) and os.access(path, os.W_OK)
+
+
+def write_error(e, target):
+    """رد واضح بدل 500 مبهم: المسار والمالك والوضع واليوزر."""
+    return {"error": "data_not_writable", "path": getattr(e, "filename", None) or target,
+            "data_dir": DATA, "dir_owner": _owner(DATA), "dir_mode": _perm(DATA),
+            "run_as": getpass.getuser(),
+            "hint": "data/ و data/generated لازم يكونوا ملك يوزر الخدمة (www-data) وmode 0755"}
 
 
 def allowed(ip):
@@ -348,18 +375,21 @@ class H(BaseHTTPRequestHandler):
             res["reason"] = "الرسمة رسبت في الستة نقاط"
             return self._json(200, res)
         gid = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
-        os.makedirs(GEN, exist_ok=True)
-        with open(os.path.join(GEN, gid + ".svg"), "w", encoding="utf-8") as f:
-            f.write(r["svg"])
-        items = self._gen_list()
-        items.insert(0, {"id": gid, "asset": r["id"], "name_ar": r["name_ar"],
-                         "name_en": r["name_en"], "desc": desc,
-                         "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-                         "paths": next((x["value"] for x in g["points"]
-                                        if x["name"] == "سقف المسارات"), 0)})
-        with _lock:
-            with open(GEN_INDEX, "w", encoding="utf-8") as f:
-                json.dump(items[:500], f, ensure_ascii=False, indent=1)
+        try:
+            os.makedirs(GEN, exist_ok=True)
+            with open(os.path.join(GEN, gid + ".svg"), "w", encoding="utf-8") as f:
+                f.write(r["svg"])
+            items = self._gen_list()
+            items.insert(0, {"id": gid, "asset": r["id"], "name_ar": r["name_ar"],
+                             "name_en": r["name_en"], "desc": desc,
+                             "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                             "paths": next((x["value"] for x in g["points"]
+                                            if x["name"] == "سقف المسارات"), 0)})
+            with _lock:
+                with open(GEN_INDEX, "w", encoding="utf-8") as f:
+                    json.dump(items[:500], f, ensure_ascii=False, indent=1)
+        except OSError as e:
+            return self._json(500, write_error(e, GEN))
         res["generated_id"] = gid
         res["svg_url"] = "/generated/%s.svg" % gid
         res["svg"] = r["svg"]
@@ -539,11 +569,13 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8100
-    os.makedirs(JOBS, exist_ok=True)
+    for d in (JOBS, GEN):
+        try:
+            os.makedirs(d, exist_ok=True)
+        except OSError as e:
+            print("!! مجلد مش قابل للإنشاء: %s (%s) — التوليد هيفشل" % (d, e))
+    if not _writable(DATA):
+        print("!! %s مش قابل للكتابة لـ%s (مالكه %s, mode %s) — التوليد هيفشل"
+              % (DATA, getpass.getuser(), _owner(DATA), _perm(DATA)))
     print("svg.allama.online on :%d · data %s" % (port, DATA))
-    # 127.0.0.1 is unreachable from the nginx container that proxies this name, and
-    # the vhost answers 502 while the service looks healthy on the box. SVG_HOST
-    # lets install.sh choose; the default is the address the proxy can actually use.
-    host = os.environ.get("SVG_HOST", "0.0.0.0")
-    print("binding %s:%d" % (host, port))
-    ThreadingHTTPServer((host, port), H).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()

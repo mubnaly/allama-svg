@@ -23,10 +23,12 @@ def main():
     not_indexed = sorted(on_disk - set(ids))
     by_kind = collections.Counter(a.get("kind", "line") for a in assets)
     by_group = collections.Counter(a.get("group", "عام") for a in assets)
+    by_source = collections.Counter(a.get("source", "?") for a in assets)
     new = {"count": len(assets), "by_kind": dict(sorted(by_kind.items())),
-           "by_group": dict(sorted(by_group.items()))}
+           "by_group": dict(sorted(by_group.items())), "by_source": dict(sorted(by_source.items()))}
     drift = {k: (idx.get(k), v) for k, v in new.items() if idx.get(k) != v}
-    print("count=%d · by_kind=%s · by_group=%s" % (new["count"], new["by_kind"], new["by_group"]))
+    print("count=%d · by_kind=%s · by_group=%s · by_source=%s" % (
+        new["count"], new["by_kind"], new["by_group"], new["by_source"]))
     print("على الديسك %d · في الفهرس %d · بلا ملف %d · مش في الفهرس %d · مكرر %d"
           % (len(on_disk), len(assets), len(no_file), len(not_indexed), len(dup)))
     if no_file or not_indexed or dup:
